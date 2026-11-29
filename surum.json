@@ -1,6 +1,6 @@
 {
-  "kod": 53,
-  "ad": "4.9",
-  "enAz": 53,
-  "not": "Çağrıyı kabul edince diğer uygulamalar hemen değil, sen konumu açıp yola çıkınca meşgule alınır. Yolculuk başlamadan bir uygulamayı sen kapatırsan Oto Kabul bunu görür, ona dokunmaz; unutursan kendisi kapatır. Gece 23:00 ile sabah 06:00 arası çağrıya daha da hızlı basar. Her gün seçtiğin saatte telefonu kendiliğinden yeniden başlatabilir (yolcu varken bekler, 10 saniye geri sayım). Güncelleme penceresinde aşamalar ve dolan çubuk görünür. Aynı anda gelen iki çağrı alt alta gösterilir, kutu hep yeni gelen çağrıyı gösterir. Üyeler ekranı yenilendi."
+  "kod": 54,
+  "ad": "5.0",
+  "enAz": 54,
+  "not": "Gece 23:00'ten sonraki ekstra hızlı tıklama kaldırıldı; gece hızı biraz yavaşlatıldı (daha güvenli). Tıklayıcı'da yeni \"Gece tıklama hızı\" çubuğu: 21:00 ile 06:00 arası hızı sağa sola kaydırarak kendin seçersin, üstünde yüzdesi yazar. Uygulamaları açarken açma komutu gecikirse daha erken yinelenir."
 }
