@@ -1,6 +1,6 @@
 {
-  "kod": 6,
-  "ad": "1.5",
-  "enAz": 6,
-  "not": "1.5: Asistan insan gibi konuşuyor, gruplar tek yerde, sesli okuma gelişti.\n• Alttaki “Sohbetler” artık “WhatsApp”. Üstte iki sekme var: Sohbetler ve Gruplar. İş grupları burada: solda sıra numarası, Açık / Kapalı, ⏱ bekleme süresi, oklar, ✕. “+ Grup” ile arayıp eklersin.\n• Konuşma: selama aynı selamla karşılık verir, “hoş geldin” demez, hal hatırı bir kere sorar, anlamadığına gülmez; anlamaya çalışır, olmazsa düz sorar.\n• Elle “yakın arkadaş / aile / tanıdık / müşteri” diye işaretlediğin kişi kendiliğinden şoför ya da müşteri sayılmaz.\n• Seviye: müşteri, şoför, yakın arkadaş, aile ve tanıdık için ayrı ayrı seçilir (Ayarlar > Temel).\n• Asistan artık kendi WhatsApp sohbetine rapor yazmaz; haberler uygulamada ve telefon bildiriminde görünür (Ayarlar > Gelişmiş > Bildirimler’den açılır).\n• Sesli okuma: hız 0,5x – 3x, durdurunca kaldığı yerden devam, üstte ilerleme çubuğu (ileri / geri sar, başa al), ses ve ton seçimi (Ayarlar > Temel > Sesli okuma)."
+  "kod": 7,
+  "ad": "1.5.1",
+  "enAz": 7,
+  "not": "1.5.1: Gruplar düzeltmeleri.\n• Bir listeye istediğin kadar grup eklenir (40 grup sınırı kalktı).\n• İlan hızı: saniyede 1, 2 ya da 3 grup (WhatsApp > Gruplar). Aynı anda birden fazla iş atılıyorsa kendiliğinden hızlanır.\n• “Yenile” düğmesi: yeni girdiğin ya da çıkarıldığın gruplar hemen görünür.\n• Adı çıkmayan gruplar tek tek sorulup öğrenilir; bilinen ad bir daha kaybolmaz."
 }
