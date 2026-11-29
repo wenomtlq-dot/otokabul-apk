@@ -1,6 +1,6 @@
 {
-  "kod": 4,
-  "ad": "1.3",
-  "enAz": 3,
-  "not": "1.3: Asistanla konuş.\n• Asistanla konuş: uygulamadan düz yazıyla sor ve öğret. “Bugün işler nasıl gitti?” de, anlatsın. “Şöyle konuşma” de, öğrensin. Ekran görüntüsü atıp “böyle konuşulur” de, örnek alsın. Yaptığı her değişiklik tek dokunuşla geri alınır.\n• Takıldığı yerler: asistan emin olamadığı yerleri sana tek tek sorar; doğrusunu yazınca bir daha öyle yapar.\n• Kimlerle konuşsun: müşteri, şoför, tanıdık, yakın arkadaş, aile; tek sayfada kutucuklarla. Kişiyi sohbetin içinden ⋮ > Kişi türü ile işaretlersin.\n• Tanıdık, arkadaş ve aileye müşteri gibi yazmaz: senin ağzından kısa cevap verir, söz vermez, karar gereken yerde sana haber verir. Günlük sınır dolunca o gün kapanır.\n• Gece öğrenme: gece sessiz bir vakitte günün sohbetlerini okur, kişi notu çıkarır. Asistanın defteri: öğrendikleri, kişi notları, değişiklikler."
+  "kod": 5,
+  "ad": "1.4",
+  "enAz": 5,
+  "not": "1.4: Asistan artık iş de yapıyor, sesle konuşuluyor.\n• Altta ortada Asistan düğmesi: buradan yaz ya da mikrofona söyle. Cevabı sesli dinleyebilir, kopyalayabilir, paylaşabilirsin.\n• İş ver: “şu numaraya GBT yap”, “Ahmet’e yaz, akşam geliyorum”, “şu kişiyi gruplardan çıkar”, “şu kişiyle konuş, şunu sor”, “bu işi gruplara at”. Mesaj atmadan ve gruptan çıkarmadan önce onayını alır.\n• Bilmediği şeyi sana sorar, anlatınca öğrenir. Öğrendikleri ve kurallar Asistan > Defter’de.\n• Sohbetin en üstünde “Asistan bu kişiyle konuşsun” düğmesi: tek kişiyi açıp kapatırsın. Sohbetlerde arama, yazışmadığın kişileri de bulur.\n• Ekran sadeleşti: bölümler yukarıda sekme oldu. Ayarlar: Temel ve Gelişmiş. Çoğu ayarı Asistan’a söyleyerek de değiştirebilirsin.\n• Giriş: telefon numarasıyla giriş, yeni görünüş."
 }
