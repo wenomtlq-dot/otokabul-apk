@@ -1,6 +1,6 @@
 {
-  "kod": 7,
-  "ad": "1.5.1",
-  "enAz": 7,
-  "not": "1.5.1: Gruplar düzeltmeleri.\n• Bir listeye istediğin kadar grup eklenir (40 grup sınırı kalktı).\n• İlan hızı: saniyede 1, 2 ya da 3 grup (WhatsApp > Gruplar). Aynı anda birden fazla iş atılıyorsa kendiliğinden hızlanır.\n• “Yenile” düğmesi: yeni girdiğin ya da çıkarıldığın gruplar hemen görünür.\n• Adı çıkmayan gruplar tek tek sorulup öğrenilir; bilinen ad bir daha kaybolmaz."
+  "kod": 8,
+  "ad": "1.6",
+  "enAz": 8,
+  "not": "1.6: Büyük güncelleme.\n• Gruplar: çıkarıldığın ve sadece yöneticilerin yazabildiği gruplar listeden kendiliğinden çıkar, ortada bilgi gelir. Grup seç'te Yeni ve Gizli sekmeleri; istemediğin grubu gizle. Uzun grup adına basılı tutunca tam adı.\n• Süslü harfli grup adları aramada bulunur (\"bus\" yazınca Business Plus).\n• Asistan sohbetinden: grup listesini sırala / aç kapa / süre ver, gruba kişi ekle, grup linklerini sor. Asistan grup linklerini kendisi öğrenir.\n• Konuşma: üst üste selamda insan gibi (Buyurun, dinliyorum…), vedalaşma bitince yazmaz, anlamadığında kısa soru sorar.\n• Harcama sayfası: bugün, dün, son 7 gün, bu ay, geçen ay ya da istediğin tarih aralığı. Dolar kuru kendiliğinden güncellenir.\n• Yönetici üyeye anahtar verebilir, sınır koyabilir ve harcamasını görebilir.\n• Kayıt: telefon 0 (555) 509 59 22 biçiminde, ülke kodu seçilir; kullanıcı adı zorunlu.\n• Alt pencereler aşağı çekilince kapanır; bildirim kartları düzgün."
 }
