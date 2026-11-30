@@ -1,6 +1,6 @@
 {
-  "kod": 10,
-  "ad": "1.7.1",
-  "enAz": 10,
-  "not": "1.7.1: Grup listesi artık kendiliğinden bozulmaz.\n• Numara değişince ya da bir gruba şu an yazılamayınca (grupta değilsin / sadece yöneticiler yazıyor) grup listeden ÇIKMAZ; sırası ve ayarı durur, o gruba iş atılırken sadece atlanır. Yazılabilir olunca (ör. yönetici yapılınca) kendiliğinden devam eder.\n• Listede bu gruplar \"Şu an yazılamıyor · atlanıyor\" diye görünür. Sadece yöneticilerin yazdığı grubu da listeye ekleyebilirsin; yönetici olunca iş atılır."
+  "kod": 11,
+  "ad": "1.8",
+  "enAz": 11,
+  "not": "1.8: Asistan daha az susar, işleri daha iyi takip eder.\n• Şoför \"İHL\", \"Gitti mi?\", \"Bağcılar olan\" gibi kısa yazınca susmaz: açık işi sorar (\"… işi duruyor, alıyor musunuz?\") ya da \"Buyurun?\" der. Sadece \"tamam / eyvallah / 👍\" gibi kapanışta susar.\n• Uygulamadaki asistana \"şu işi komisyonsuz paylaş\" deyince doğru işi bulur ve yeniden paylaşır; yol + fiyat yazınca yeni iş açar.\n• İşi WhatsApp'tan elle bir şoföre verdiysen (\"sende\" yazınca ya da müşteri numarasını gönderince) iş \"verildi\" olur, müşteriye haber gider.\n• Araç beklerken müşteriye arada bilgi verilir; müşteri numarası gizliyse bir kez sorulur, havalimanı işinde kişi / bavul sorulur.\n• Aynı gün aynı yol için verilen fiyat unutulmaz, daha yükseği söylenmez. Tekrar gelen müşteriye \"bu sefer nereye gidiyorsunuz?\" denir.\n• Asistan durmuşsa (sınır / kredi) yazan müşteriye bir kez \"birazdan dönüş yapacağız\" gider, sana haber gelir.\n• Müşteri her yazdığında uygulamadan bildirim gelir (Ayarlar > Müşteri yazınca bildirim). Bildirime basınca o sohbet açılır.\n• Gruplar sayfası açılınca liste hemen görünür, yenileme arka planda olur."
 }
