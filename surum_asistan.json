@@ -1,6 +1,6 @@
 {
-  "kod": 8,
-  "ad": "1.6",
-  "enAz": 8,
-  "not": "1.6: Büyük güncelleme.\n• Gruplar: çıkarıldığın ve sadece yöneticilerin yazabildiği gruplar listeden kendiliğinden çıkar, ortada bilgi gelir. Grup seç'te Yeni ve Gizli sekmeleri; istemediğin grubu gizle. Uzun grup adına basılı tutunca tam adı.\n• Süslü harfli grup adları aramada bulunur (\"bus\" yazınca Business Plus).\n• Asistan sohbetinden: grup listesini sırala / aç kapa / süre ver, gruba kişi ekle, grup linklerini sor. Asistan grup linklerini kendisi öğrenir.\n• Konuşma: üst üste selamda insan gibi (Buyurun, dinliyorum…), vedalaşma bitince yazmaz, anlamadığında kısa soru sorar.\n• Harcama sayfası: bugün, dün, son 7 gün, bu ay, geçen ay ya da istediğin tarih aralığı. Dolar kuru kendiliğinden güncellenir.\n• Yönetici üyeye anahtar verebilir, sınır koyabilir ve harcamasını görebilir.\n• Kayıt: telefon 0 (555) 509 59 22 biçiminde, ülke kodu seçilir; kullanıcı adı zorunlu.\n• Alt pencereler aşağı çekilince kapanır; bildirim kartları düzgün."
+  "kod": 9,
+  "ad": "1.7",
+  "enAz": 9,
+  "not": "1.7: Önemli güncelleme.\n• Kime cevap verir: ana sayfadaki mavi kısayoldan açılır. Şoförler, Müşteriler, Tanıdıklar, Rehber kodu olanlar, Yakın arkadaşlar, Aile; her birine ayrı seviye. Hiçbirini işaretlemezsen kimseye yazmaz. \"Herkese açık / siteden / deneme\" seçenekleri kalktı: asistan ya açık ya kapalı. Deneme modunda olan kurulumlar kapalı başlar; ana sayfadaki düğmeyle açılır.\n• Rehberde kayıtlı kişi tanıdık sayılır (ortak grup olsa da); adında rehber kodu olan müşteri gibi konuşulur. İlana \"alıyorum\" diyene iş verme her durumda çalışır.\n• Akıllılık: önce seviye, istersen altında o seviyenin modeli. Genel seviye ana sayfadaki sarı kısayolda. Anahtarın firması kendiliğinden anlaşılır.\n• Yolculukla ilgisi olmayan mesaja susmaz, kısa cevap verir ve sana not bırakır. \"Grubumuzu listeden çıkar\" diyen grup yöneticisiyse grup listede kapatılır.\n• Sonradan değişen ayar geri alınmaz (\"sonradan değişti\" yazar).\n• Asistan ekranında Ses düğmesi (okuma hızı, ton, ses). Gruplarda atılma süresi dakika ve saniyeyle, beklemeler dahil."
 }
