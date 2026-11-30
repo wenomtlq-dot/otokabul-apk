@@ -1,6 +1,6 @@
 {
-  "kod": 9,
-  "ad": "1.7",
-  "enAz": 9,
-  "not": "1.7: Önemli güncelleme.\n• Kime cevap verir: ana sayfadaki mavi kısayoldan açılır. Şoförler, Müşteriler, Tanıdıklar, Rehber kodu olanlar, Yakın arkadaşlar, Aile; her birine ayrı seviye. Hiçbirini işaretlemezsen kimseye yazmaz. \"Herkese açık / siteden / deneme\" seçenekleri kalktı: asistan ya açık ya kapalı. Deneme modunda olan kurulumlar kapalı başlar; ana sayfadaki düğmeyle açılır.\n• Rehberde kayıtlı kişi tanıdık sayılır (ortak grup olsa da); adında rehber kodu olan müşteri gibi konuşulur. İlana \"alıyorum\" diyene iş verme her durumda çalışır.\n• Akıllılık: önce seviye, istersen altında o seviyenin modeli. Genel seviye ana sayfadaki sarı kısayolda. Anahtarın firması kendiliğinden anlaşılır.\n• Yolculukla ilgisi olmayan mesaja susmaz, kısa cevap verir ve sana not bırakır. \"Grubumuzu listeden çıkar\" diyen grup yöneticisiyse grup listede kapatılır.\n• Sonradan değişen ayar geri alınmaz (\"sonradan değişti\" yazar).\n• Asistan ekranında Ses düğmesi (okuma hızı, ton, ses). Gruplarda atılma süresi dakika ve saniyeyle, beklemeler dahil."
+  "kod": 10,
+  "ad": "1.7.1",
+  "enAz": 10,
+  "not": "1.7.1: Grup listesi artık kendiliğinden bozulmaz.\n• Numara değişince ya da bir gruba şu an yazılamayınca (grupta değilsin / sadece yöneticiler yazıyor) grup listeden ÇIKMAZ; sırası ve ayarı durur, o gruba iş atılırken sadece atlanır. Yazılabilir olunca (ör. yönetici yapılınca) kendiliğinden devam eder.\n• Listede bu gruplar \"Şu an yazılamıyor · atlanıyor\" diye görünür. Sadece yöneticilerin yazdığı grubu da listeye ekleyebilirsin; yönetici olunca iş atılır."
 }
