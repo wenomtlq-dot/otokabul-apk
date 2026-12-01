@@ -1,6 +1,6 @@
 {
-  "kod": 56,
-  "ad": "5.5",
-  "enAz": 56,
-  "not": "Ayarlar'da \"Kaçar kaçar\"ın altında, güvenli gönderim hızı düşürdüyse şu an aynı anda kaç alıcıya gideceği yazar. Kayıtta WhatsApp numarası, bir telefonda tek hesap, güvenli gönderim ve listelerden kendiliğinden çıkan gruplar önceki sürümdeki gibi sürer."
+  "kod": 57,
+  "ad": "5.6",
+  "enAz": 57,
+  "not": "WhatsApp gece eski sürümle bağlanan cihazları kabul etmemeye başladı; bağlantı kopuyor, numarayla bağlama da çalışmıyordu. Oto Mesaj artık her bağlanışta WhatsApp'ın güncel sürümünü alıp onunla bağlanıyor. WhatsApp yine eski sürüm derse sürümü yeniden alıp kendisi tekrar bağlanıyor."
 }
