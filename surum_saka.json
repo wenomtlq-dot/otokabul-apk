@@ -1,6 +1,6 @@
 {
-  "kod": 7,
-  "ad": "2.0",
-  "enAz": 7,
-  "not": "Yeni sade ekran: Kamera | Konum | Durum sekmeleri. Kamera şakası tek düğmeyle, tüm uygulamalarda. Konum şakası: yer seç, ŞAKAYI AÇ — telefonun tamamı o konumda görünür. Vector ve modülleri uygulama kendisi ayarlar; Durum sekmesinde \"Hepsini kontrol et ve düzelt\"."
+  "kod": 8,
+  "ad": "2.0.1",
+  "enAz": 8,
+  "not": "Konum şakası düzeltildi: \"ayar dosyası yazılamadı: NO_UID\" hatası giderildi. Konum ayarı artık doğru yere yazılıyor."
 }
