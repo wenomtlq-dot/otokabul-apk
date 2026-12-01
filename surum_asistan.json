@@ -1,6 +1,6 @@
 {
-  "kod": 12,
-  "ad": "1.9",
-  "enAz": 12,
-  "not": "1.9: İkinci numara.\n• Ayarlar > WhatsApp numaraları > 2. numara: numarayı yaz, çıkan kodu o telefonda WhatsApp > Bağlı cihazlar > Telefon numarasıyla bağla'ya yaz.\n• İşi gruplara hangi numaranın paylaşacağını seçersin (1. ya da 2. numara); şoförler o numaraya yazar. 2. numara koparsa işler 1. numaradan paylaşılır.\n• Kime cevap verir: her numaranın ayrı listesi (üstten 1. numara / 2. numara). 2. numara başta sadece şoförlere cevap verir.\n• Her mesaja geldiği numaradan cevap verilir. Asistana \"2. numara müşterilere yazmasın\" gibi söyleyerek de değiştirebilirsin."
+  "kod": 13,
+  "ad": "1.9.1",
+  "enAz": 13,
+  "not": "1.9.1: WhatsApp bağlantısı düzeldi.\n• 1 Aralık gecesinden beri WhatsApp eski sürümle bağlananı kabul etmiyordu (bağlantı kopuyor, eşleştirme kodu çalışmıyordu). Asistan artık her bağlanışta WhatsApp'ın güncel sürümünü alıp öyle bağlanır; WhatsApp reddederse sürümü yeniden alıp tekrar dener.\n• 1. ve 2. numara için geçerli."
 }
