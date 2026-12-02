@@ -1,6 +1,6 @@
 {
-  "kod": 13,
-  "ad": "1.9.1",
-  "enAz": 13,
-  "not": "1.9.1: WhatsApp bağlantısı düzeldi.\n• 1 Aralık gecesinden beri WhatsApp eski sürümle bağlananı kabul etmiyordu (bağlantı kopuyor, eşleştirme kodu çalışmıyordu). Asistan artık her bağlanışta WhatsApp'ın güncel sürümünü alıp öyle bağlanır; WhatsApp reddederse sürümü yeniden alıp tekrar dener.\n• 1. ve 2. numara için geçerli."
+  "kod": 14,
+  "ad": "1.9.2",
+  "enAz": 14,
+  "not": "1.9.2: Gece tek başına daha güvenli çalışır.\n• WhatsApp'ın bekleyen mesajları tutup asistanı \"bağlı ama sağır\" bırakması düzeldi (1. ve 2. numara).\n• Asistanı kapatıp açınca, kapalıyken yazılmış mesajlara ve senin zaten cevap verdiğin mesajlara cevap vermez. Geç gelen mesaj sınırı 2 dakika.\n• Asistan bir sohbette takılırsa 30 dakika susmaz; 2 dakika sonra kendiliğinden yeniden dener.\n• WhatsApp'tan arayan cevapsız kalırsa \"Buyurun, yazabilir misiniz?\" yazar (aynı kişiye 15 dk'da bir; Ayarlar > Cevapsız aramaya mesaj).\n• Müşteri bildiriminde \"Okundu\" ve \"Bugün sessize al\" tuşları. Sohbet menüsünden de \"Bugün bildirim gelmesin\".\n• İşi paylaşan numara hiçbir gruba yazamazsa iş diğer numaradan paylaşılır, sana haber gelir.\n• Şoför işi alıp hemen bırakırsa müşteriye boşuna \"aksilik\" mesajı gitmez. Aynı şoför günde 2. kez bırakırsa sana haber gelir.\n• Ayarlarda arama her sekmede; \"Gelişmiş\" artık \"Diğer ayarlar\"."
 }
