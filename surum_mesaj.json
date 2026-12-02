@@ -1,6 +1,6 @@
 {
-  "kod": 57,
-  "ad": "5.6",
-  "enAz": 57,
-  "not": "WhatsApp gece eski sürümle bağlanan cihazları kabul etmemeye başladı; bağlantı kopuyor, numarayla bağlama da çalışmıyordu. Oto Mesaj artık her bağlanışta WhatsApp'ın güncel sürümünü alıp onunla bağlanıyor. WhatsApp yine eski sürüm derse sürümü yeniden alıp kendisi tekrar bağlanıyor."
+  "kod": 58,
+  "ad": "5.7",
+  "enAz": 58,
+  "not": "İş ver yenilendi: işi alana \"PAS yazınız\" yerine \"İşin sorumluluğu sizdedir\" gider; IBAN ve ad soyad ayrı mesajda (kolay kopyalanır). Gruplara giden özel yazı 📌 sabitlenebilir. Enter ile kutudan kutuya geçilir, sonunda onay penceresi: Gönder · Düzenle · Vazgeç. Komisyon takibi: iş verildikten 3 saat sonra \"komisyon geldi mi\" bildirimi (Aldım · 3 saat ertele · Bildirimi kapat · İptal), İşler'de bekleyen, gelen, günlük ve toplam kazanç, komisyonu alınmayanlar listesi ve Hatırlat. Numarası gizli isteyene de iş bilgisi gider; gidemezse \"özelden yazınız\" denir. Cevaplar'dan elle gönderilen hazır cevap da işi gitti sayar."
 }
