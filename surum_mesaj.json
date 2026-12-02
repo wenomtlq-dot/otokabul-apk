@@ -1,6 +1,6 @@
 {
-  "kod": 58,
-  "ad": "5.7",
-  "enAz": 58,
-  "not": "İş ver yenilendi: işi alana \"PAS yazınız\" yerine \"İşin sorumluluğu sizdedir\" gider; IBAN ve ad soyad ayrı mesajda (kolay kopyalanır). Gruplara giden özel yazı 📌 sabitlenebilir. Enter ile kutudan kutuya geçilir, sonunda onay penceresi: Gönder · Düzenle · Vazgeç. Komisyon takibi: iş verildikten 3 saat sonra \"komisyon geldi mi\" bildirimi (Aldım · 3 saat ertele · Bildirimi kapat · İptal), İşler'de bekleyen, gelen, günlük ve toplam kazanç, komisyonu alınmayanlar listesi ve Hatırlat. Numarası gizli isteyene de iş bilgisi gider; gidemezse \"özelden yazınız\" denir. Cevaplar'dan elle gönderilen hazır cevap da işi gitti sayar."
+  "kod": 59,
+  "ad": "5.8",
+  "enAz": 59,
+  "not": "Sıraya ekle: bir iş giderken yeni işi gönderince sıraya girer, o bitince ya da biri işi alınca kendiliğinden gider (Mesaj'da \"Sıraya ekle\", sıradakiler listede, istenen çıkarılır). İş ver: verilmiş işte \"Başkasına ver\" işi hemen alıp sıradakine verir; 15 dakika sonra iş kesinleşir. Verilmemiş iş elle \"Verildi\" yapılınca kimseye kendiliğinden verilmez. Mesaj kutularında Kes geri geldi, çift dokununca tüm yazı seçilir. İş ver'de telefon kutusuna gelince \"Yapıştır\" kendiliğinden çıkar."
 }
