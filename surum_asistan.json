@@ -1,6 +1,6 @@
 {
-  "kod": 14,
-  "ad": "1.9.2",
-  "enAz": 14,
-  "not": "1.9.2: Gece tek başına daha güvenli çalışır.\n• WhatsApp'ın bekleyen mesajları tutup asistanı \"bağlı ama sağır\" bırakması düzeldi (1. ve 2. numara).\n• Asistanı kapatıp açınca, kapalıyken yazılmış mesajlara ve senin zaten cevap verdiğin mesajlara cevap vermez. Geç gelen mesaj sınırı 2 dakika.\n• Asistan bir sohbette takılırsa 30 dakika susmaz; 2 dakika sonra kendiliğinden yeniden dener.\n• WhatsApp'tan arayan cevapsız kalırsa \"Buyurun, yazabilir misiniz?\" yazar (aynı kişiye 15 dk'da bir; Ayarlar > Cevapsız aramaya mesaj).\n• Müşteri bildiriminde \"Okundu\" ve \"Bugün sessize al\" tuşları. Sohbet menüsünden de \"Bugün bildirim gelmesin\".\n• İşi paylaşan numara hiçbir gruba yazamazsa iş diğer numaradan paylaşılır, sana haber gelir.\n• Şoför işi alıp hemen bırakırsa müşteriye boşuna \"aksilik\" mesajı gitmez. Aynı şoför günde 2. kez bırakırsa sana haber gelir.\n• Ayarlarda arama her sekmede; \"Gelişmiş\" artık \"Diğer ayarlar\"."
+  "kod": 15,
+  "ad": "1.9.3",
+  "enAz": 15,
+  "not": "1.9.3: Kişiye özel kapatma ve şoför istekleri düzeldi.\n• Sohbetten \"Asistan bu kişiyle konuşsun\"u kapattığın kişi sen açana kadar kapalı kalır; numarası gizli / kullanıcı adıyla görünen kişilerde de çalışır. Genel ayarı sonradan açsan da açılmaz.\n• Konuşması kapalı kişiye grup linki, \"seni soruyor\" gibi hazır cevaplar da gitmez; sadece sana haber gelir.\n• Şoför ilanı alıntılamadan \"ver bana\", \"bende\", \"alayım\", \"noktayım\", \"35 dk\" gibi yazarsa (şoförlerle konuşma kapalı olsa da) \"Esenyurt → Halkalı işi duruyor, alıyor musunuz?\" ya da \"… işi mi, … işi mi?\" diye sorar; emin olunca işi verir. Açık iş yoksa \"Şu an açık iş yok\" der; şoförü müşteri sanmaz.\n• Asistanın yazdığı sohbet uygulamada 12 saat tam görünür (sonraki mesajlar eksik kalmaz); cevapsız arama da sohbette görünür.\n• Cevapsız aramaya \"Buyurun, yazabilir misiniz?\" aynı kişiye iki kez gitmez.\n• Kendi adı görünmeyen kişi uygulamada WhatsApp'taki gibi \"@kullanıcıadı\" görünür.\n• Gruba attığın sohbet mesajı (fiyat / saat yok) ilan sanılmaz."
 }
