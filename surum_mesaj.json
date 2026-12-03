@@ -1,6 +1,6 @@
 {
-  "kod": 59,
-  "ad": "5.8",
-  "enAz": 59,
-  "not": "Sıraya ekle: bir iş giderken yeni işi gönderince sıraya girer, o bitince ya da biri işi alınca kendiliğinden gider (Mesaj'da \"Sıraya ekle\", sıradakiler listede, istenen çıkarılır). İş ver: verilmiş işte \"Başkasına ver\" işi hemen alıp sıradakine verir; 15 dakika sonra iş kesinleşir. Verilmemiş iş elle \"Verildi\" yapılınca kimseye kendiliğinden verilmez. Mesaj kutularında Kes geri geldi, çift dokununca tüm yazı seçilir. İş ver'de telefon kutusuna gelince \"Yapıştır\" kendiliğinden çıkar."
+  "kod": 60,
+  "ad": "5.9",
+  "enAz": 60,
+  "not": "Saatli gönder: \"Şimdi gönder\"in altında. Kutulardaki mesajların hepsi (İş ver işi de) seçtiğin saatte gider; sadece saati ve günü (Bugün / Yarın / Öbür gün) seçersin. İş ver onayında da var. Kurulanlar listede, düzenlenip silinebilir. Gidemezse bildirim gelir. İş ver'de yazdığın kutu yeşil çerçeveyle belli olur, imleç kalın; telefon kutusunda \"Yapıştır\" anında çıkar."
 }
