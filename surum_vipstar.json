@@ -1,7 +1,7 @@
 {
-  "kod": 4,
-  "ad": "1.3",
-  "enAz": 4,
+  "kod": 5,
+  "ad": "1.4",
+  "enAz": 5,
   "apk": "https://raw.githubusercontent.com/wenomtlq-dot/otokabul-apk/main/VIPSTARPanel.apk",
-  "not": "1.3: Yeni kayıt olan hesap artık yöneticinin üye listesine düşüyor (Oto Asistan paneli ve VIP STAR Yönetim).\n• Daha önce kayıt olup listede görünmeyen hesap, uygulama açılınca listeye kendiliğinden eklenir.\n• Onay verilince sistem kendiliğinden açılır, tekrar giriş gerekmez."
+  "not": "1.4: Müşteri konum atınca \"Nereye gideceksiniz, kaç kişisiniz?\" sorulmuyor; \"Hemen efendim ilgileniyorum\" denip iş hemen şoföre gidiyor.\n• Sıradaki şoför tekrar \"boş\" yazınca, iş aldıktan sonra ona yanlışlıkla \"Konum atar mısın?\" gitmiyor.\n• Müşteri sonradan şehir dışı bir yer yazarsa iş yetkiliye kalıyor, şoför sırasını kaybetmiyor.\n• Yönetici raporu ve anahtarlar artık takılmadan geliyor; telefonda bir sorun olursa yönetici ekranında sebebiyle görünüyor."
 }
