@@ -1,7 +1,7 @@
 {
-  "kod": 7,
-  "ad": "1.6",
-  "enAz": 7,
+  "kod": 8,
+  "ad": "1.7",
+  "enAz": 8,
   "apk": "https://raw.githubusercontent.com/wenomtlq-dot/otokabul-apk/main/VIPSTARPanel.apk",
-  "not": "1.6: Serbest yazılan mesajları anlama yeniden çalışıyor (gün boyu hata veriyordu). Bir daha bozulursa abiye bildirim gider, yönetici ekranında görünür.\n• Şoför \"İptal mi?\" ya da \"müşteri var mı\" yazınca iş artık iptal olmuyor.\n• \"Boşşş\" gibi uzatılmış yazılar boş sayılıyor; \"eve geçiyorum\" paydos sayılıyor; \"Yön ...\" varış yeri olarak işleniyor.\n• Hat bekçisi: bir hat uzun süre hiç mesaj almazsa kendiliğinden yenileniyor, düzelmezse \"Hat mesaj almıyor, yeniden bağla\" bildirimi geliyor.\n• Şoför olarak kaydedilen numaranın daha önce açılmış müşteri işi kapanıyor."
+  "not": "1.7: Hatların mesaj almaması düzeltildi (WhatsApp'ın yeni durum bildirimi hattı kilitliyordu).\n• Tarife artık kendiliğinden gitmiyor; sadece müşteri fiyat sorarsa gider.\n• \"İyi günler\", \"tamam\", \"teşekkürler\" gibi sözlere konum sorulmuyor; konum sorusu aynı kişiye 10 dakikada en çok bir kez.\n• İptalden sonra açık bir araç isteği yoksa yeni iş açılmıyor.\n• İşi elle verdiğinde müşteriye \"Araç geliyor\" mesajı kendiliğinden gidiyor.\n• İş verildikten sonra \"kaç dakika\" sorusu şoföre iletiliyor, yeni iş açılmıyor.\n• Antalya dışından gelen konuma araç aranmıyor."
 }
