@@ -1,7 +1,7 @@
 {
-  "kod": 5,
-  "ad": "1.4",
-  "enAz": 5,
+  "kod": 6,
+  "ad": "1.5",
+  "enAz": 6,
   "apk": "https://raw.githubusercontent.com/wenomtlq-dot/otokabul-apk/main/VIPSTARPanel.apk",
-  "not": "1.4: Müşteri konum atınca \"Nereye gideceksiniz, kaç kişisiniz?\" sorulmuyor; \"Hemen efendim ilgileniyorum\" denip iş hemen şoföre gidiyor.\n• Sıradaki şoför tekrar \"boş\" yazınca, iş aldıktan sonra ona yanlışlıkla \"Konum atar mısın?\" gitmiyor.\n• Müşteri sonradan şehir dışı bir yer yazarsa iş yetkiliye kalıyor, şoför sırasını kaybetmiyor.\n• Yönetici raporu ve anahtarlar artık takılmadan geliyor; telefonda bir sorun olursa yönetici ekranında sebebiyle görünüyor."
+  "not": "1.5: Yönetici, üyenin ekranının birebir aynısını görüp yönetebiliyor: harita ve şoförlerin canlı konumu, işler, şoförler, analiz, ayarlar.\n• Yöneticinin yaptığı değişiklik (ayar, şoför ekleme, sistemi açıp kapama, iş aktarma) üyenin telefonuna gidip orada uygulanıyor.\n• Yönetici izlerken bilgiler birkaç saniyede bir yenileniyor."
 }
