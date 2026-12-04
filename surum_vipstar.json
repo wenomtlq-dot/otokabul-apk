@@ -1,7 +1,7 @@
 {
-  "kod": 6,
-  "ad": "1.5",
-  "enAz": 6,
+  "kod": 7,
+  "ad": "1.6",
+  "enAz": 7,
   "apk": "https://raw.githubusercontent.com/wenomtlq-dot/otokabul-apk/main/VIPSTARPanel.apk",
-  "not": "1.5: Yönetici, üyenin ekranının birebir aynısını görüp yönetebiliyor: harita ve şoförlerin canlı konumu, işler, şoförler, analiz, ayarlar.\n• Yöneticinin yaptığı değişiklik (ayar, şoför ekleme, sistemi açıp kapama, iş aktarma) üyenin telefonuna gidip orada uygulanıyor.\n• Yönetici izlerken bilgiler birkaç saniyede bir yenileniyor."
+  "not": "1.6: Serbest yazılan mesajları anlama yeniden çalışıyor (gün boyu hata veriyordu). Bir daha bozulursa abiye bildirim gider, yönetici ekranında görünür.\n• Şoför \"İptal mi?\" ya da \"müşteri var mı\" yazınca iş artık iptal olmuyor.\n• \"Boşşş\" gibi uzatılmış yazılar boş sayılıyor; \"eve geçiyorum\" paydos sayılıyor; \"Yön ...\" varış yeri olarak işleniyor.\n• Hat bekçisi: bir hat uzun süre hiç mesaj almazsa kendiliğinden yenileniyor, düzelmezse \"Hat mesaj almıyor, yeniden bağla\" bildirimi geliyor.\n• Şoför olarak kaydedilen numaranın daha önce açılmış müşteri işi kapanıyor."
 }
