@@ -1,6 +1,6 @@
 {
-  "kod": 18,
-  "ad": "1.9.6",
-  "enAz": 18,
-  "not": "1.9.6: Gruplara iş daha hızlı gidiyor; müşteriye ve şoföre yazılanlar düzeldi; gün sonu raporu ve analiz dosyası geldi.\n• Gruplara iş atarken grup bilgileri telefonda tutuluyor, iş gruplara çok daha hızlı gidiyor. WhatsApp yavaşla derse 30 dakika ara verip yarı hızda devam ediyor.\n• Müşteriye \"aracınızı ayarladım\" bir kez yazılır. Şoför pas ya da iptal derse müşteriye söylenmez; 7 dakika içinde kimse almazsa bir kez \"araçta bir aksilik çıktı\" yazılır.\n• İşi alıp cevap vermeyen şoföre iş başkasına verilmez: iki sorudan sonra \"İşin sorumluluğu sizdedir, kolay gelsin\" yazılır.\n• Açık bir işin müşterisine sen yazarsan iş sende sayılır ve durur. Gelmeyen, telefonu açmayan müşteri işaretlenir; asistan önlemini kendisi alır.\n• \"Uygun mu?\" ya da \"Olur mu?\" artık tek başına gitmez. Hemen işlerde müşteriden konum istenir.\n• Her gece 04:00'te gün sonu raporu gelir: işler, kim aldı, komisyonu gelen ve gelmeyenler. Son yapılanlar'daki \"Analiz\" düğmesiyle analiz dosyası tek tuşla WhatsApp'tan gönderilir."
+  "kod": 19,
+  "ad": "1.9.7",
+  "enAz": 19,
+  "not": "1.9.7: Gruplara gönderim eski güvenli yöntemine döndü; işi alan şoföre bilgiler kesin gidiyor.\n• Gruplarda \"Mesaj bekleniyor\" (açılmayan mesaj) sorunu giderildi: gruplara gönderim 1.9.5'teki güvenli yönteme geri alındı.\n• İşi alan şoföre \"İŞ SENDE\" bilgileri ilk seferde gitmezse, gruplara atma biter bitmez bir kez daha gönderiliyor.\n• WhatsApp \"yavaşla\" derse 30 dakika ara verme devam ediyor."
 }
