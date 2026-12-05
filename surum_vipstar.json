@@ -1,7 +1,7 @@
 {
-  "kod": 9,
-  "ad": "1.8",
-  "enAz": 9,
+  "kod": 10,
+  "ad": "1.8.1",
+  "enAz": 10,
   "apk": "https://raw.githubusercontent.com/wenomtlq-dot/otokabul-apk/main/VIPSTARPanel.apk",
-  "not": "1.8: Güncellemeler artık arka planda kendiliğinden kurulur, sistem çalışmaya devam eder.\n• İş dağıtımı dakikaya göre: hedef 10 dk, üst sınır 15 dk; çok bekleyen şoför ancak müşteri az fazla bekleyecekse alır (gece 01-05 daha sıkı). 15 dk içinde kimse yoksa en yakın alır, müşteriye süre söylenmez.\n• Şoför \"pas / çok uzak / gidemem\" derse (kabul ettikten sonra da) iş sıradakine geçer. \"Müşteri iptal etti\" derse müşteriye sorulur (Ayarlar'dan kapatılabilir).\n• \"Gold düğün salonu yön\" yazan şoför yolda sayılır; varınca konum + boş. Paydosta \"Emeğine sağlık\".\n• Müşteriye ilk cevapta bir kez \"Merhaba\"; araç bulununca \"Aracınızı ayarladım, iyi yolculuklar\". Cevap müşterinin yazdığı hattan gider.\n• Kullanıcı adıyla yazan müşterinin numarası istenir, şoföre kullanıcı adı ya da numara gider.\n• Uzaktan rapor daha hızlı ve aşamaları görünür."
+  "not": "1.8.1 (acil): Kullanıcı adıyla yazan müşterinin işini elle verince sistem aynı işi başka şoförlere sormaya devam ediyordu, düzeltildi. Müşteri numarasını yazınca işi alan şoföre iletilir.\n\n1.8: Güncellemeler artık arka planda kendiliğinden kurulur, sistem çalışmaya devam eder.\n• İş dağıtımı dakikaya göre: hedef 10 dk, üst sınır 15 dk; çok bekleyen şoför ancak müşteri az fazla bekleyecekse alır (gece 01-05 daha sıkı). 15 dk içinde kimse yoksa en yakın alır, müşteriye süre söylenmez.\n• Şoför \"pas / çok uzak / gidemem\" derse (kabul ettikten sonra da) iş sıradakine geçer. \"Müşteri iptal etti\" derse müşteriye sorulur (Ayarlar'dan kapatılabilir).\n• \"Gold düğün salonu yön\" yazan şoför yolda sayılır; varınca konum + boş. Paydosta \"Emeğine sağlık\".\n• Müşteriye ilk cevapta bir kez \"Merhaba\"; araç bulununca \"Aracınızı ayarladım, iyi yolculuklar\". Cevap müşterinin yazdığı hattan gider.\n• Kullanıcı adıyla yazan müşterinin numarası istenir, şoföre kullanıcı adı ya da numara gider.\n• Uzaktan rapor daha hızlı ve aşamaları görünür."
 }
