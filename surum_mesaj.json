@@ -1,6 +1,6 @@
 {
-  "kod": 60,
-  "ad": "5.9",
-  "enAz": 60,
-  "not": "Saatli gönder: \"Şimdi gönder\"in altında. Kutulardaki mesajların hepsi (İş ver işi de) seçtiğin saatte gider; sadece saati ve günü (Bugün / Yarın / Öbür gün) seçersin. İş ver onayında da var. Kurulanlar listede, düzenlenip silinebilir. Gidemezse bildirim gelir. İş ver'de yazdığın kutu yeşil çerçeveyle belli olur, imleç kalın; telefon kutusunda \"Yapıştır\" anında çıkar."
+  "kod": 62,
+  "ad": "6.1",
+  "enAz": 62,
+  "not": "İş ver ekranında sekmeler altta: İş ver · İşler · Alana mesaj · Pas. İşler'de sadece bugünün işleri açık, önceki günler tarihine dokununca açılır. Verilmiş / süresi geçmiş / komisyonu gelmiş işte kişi sıralaması gözükmez. Komisyon: açık işlerde \"📩 Hatırlat\" (bildirimden de), \"Komisyonu aldım\" deyince karşıya \"Kesenize bereket 🙏\" gider, komisyonu bekleyen kişi özelden fotoğraf / belge atınca \"komisyon geldi mi?\" bildirimi çıkar."
 }
