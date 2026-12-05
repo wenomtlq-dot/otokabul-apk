@@ -1,6 +1,6 @@
 {
-  "kod": 17,
-  "ad": "1.9.5",
-  "enAz": 17,
-  "not": "1.9.5: Özelden attığın mesaja verilen cevaplar, \"Sıraya yazdım\" cevabı, kredi uyarısı ve giriş bilgisi düzeldi.\n• Biri özelden senin elle yazdığın mesajı alıntılayıp cevap verirse bu sana yazılmış sayılır: asistan cevap vermez, sana bildirim gelir.\n• Sadece senin telefondan gruba attığın ilan gibi mesajlar ilanın sayılır. Aynı numaradan başka programın attıkları, özel sohbetteki ve durumdaki mesajların ilan sayılmaz.\n• Alıntı yapmadan \"… işi duruyor mu\" diye sorana ve ilanını alıntılayıp istek olmayan bir şey yazana \"Sıraya yazdım\" denmez; sadece sana haber gelir.\n• Asistanla konuş'ta hata çıkarsa ayrıntısı da görünür. Ayarlar'a \"Aylık API kredisi\" ve \"Kredinin yenilendiği gün\" eklendi: kredi %80 dolunca uyarır, bitince yeni kredinin tarihini söyler.\n• Asistanla konuş'a \"kullanıcı adımı / şifremi unuttum\" yazınca giriş bilgilerin ekranda görünür (asistana ve kayda gitmez)."
+  "kod": 18,
+  "ad": "1.9.6",
+  "enAz": 18,
+  "not": "1.9.6: Gruplara iş daha hızlı gidiyor; müşteriye ve şoföre yazılanlar düzeldi; gün sonu raporu ve analiz dosyası geldi.\n• Gruplara iş atarken grup bilgileri telefonda tutuluyor, iş gruplara çok daha hızlı gidiyor. WhatsApp yavaşla derse 30 dakika ara verip yarı hızda devam ediyor.\n• Müşteriye \"aracınızı ayarladım\" bir kez yazılır. Şoför pas ya da iptal derse müşteriye söylenmez; 7 dakika içinde kimse almazsa bir kez \"araçta bir aksilik çıktı\" yazılır.\n• İşi alıp cevap vermeyen şoföre iş başkasına verilmez: iki sorudan sonra \"İşin sorumluluğu sizdedir, kolay gelsin\" yazılır.\n• Açık bir işin müşterisine sen yazarsan iş sende sayılır ve durur. Gelmeyen, telefonu açmayan müşteri işaretlenir; asistan önlemini kendisi alır.\n• \"Uygun mu?\" ya da \"Olur mu?\" artık tek başına gitmez. Hemen işlerde müşteriden konum istenir.\n• Her gece 04:00'te gün sonu raporu gelir: işler, kim aldı, komisyonu gelen ve gelmeyenler. Son yapılanlar'daki \"Analiz\" düğmesiyle analiz dosyası tek tuşla WhatsApp'tan gönderilir."
 }
