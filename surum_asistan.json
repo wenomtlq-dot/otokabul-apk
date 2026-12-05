@@ -1,6 +1,6 @@
 {
-  "kod": 20,
-  "ad": "1.9.8",
-  "enAz": 20,
-  "not": "1.9.8: Fiyatlandırma düzeldi.\n• Fiyat listesinde olmayan yollarda asistan artık semti doğru buluyor: \"Gürpınar\" haritada bir sokak sanılmıyor, Beylikdüzü'ndeki Gürpınar mahallesi alınıyor.\n• Listede doğrudan fiyat yoksa iki hesap yapılıyor: semtin ilçesinin liste fiyatı (Gürpınar → Beylikdüzü) ve haritadaki gerçek yol mesafesi. Hangisi yüksekse o fiyat veriliyor; böylece iş düşük fiyata gidip alıcısız kalmıyor.\n• Örnek: Gürpınar → Mall of İstanbul artık 800 değil, yaklaşık 1.200 TL.\n• Gece analiz dosyasına asistanın önemli kayıtları da ekleniyor; anahtar hatalarında sebep açıkça yazıyor."
+  "kod": 22,
+  "ad": "1.9.10",
+  "enAz": 22,
+  "not": "1.9.10: Pas sonrası ilan baştan atılmıyor; saat değişince ilan düzenleniyor; arkada kendiliğinden güncelleme.\n• Şoför işi bırakınca ilan gruplara baştan atılmıyor: önce sırada isteyene soruluyor, gönderim yarıda kaldıysa sadece gitmeyen gruplara devam ediyor; hepsine gittiyse 3 dk sonra aynı gruplara %10 kırpılmış ilan.\n• İş kimseye verilmeden müşteri saati değiştirirse son atılan ilanlar yeni saate düzenleniyor; iş verildiyse şoföre özelden \"Müşteri 10-15 dakikaya hazır olacağını söyledi. Bir konuş bakalım, ona göre bana söylersin.\"\n• Fiyat listede yoksa müşteriye önce \"Bakıyorum hemen\" gidiyor, sonra fiyat.\n• \"Asistanla konuş\"a \"Gürpınar Mall of İstanbul ne kadar\" yazınca müşteriye verilen fiyatın aynısını söylüyor.\n• Uygulama açılmasa da yeni sürümü kendisi indirip ilan atılmıyorken sessiz kuruyor.\n• Gruplara koordinat gitmiyor (ilçe ve mahalle yazıyor); müşteri yazarken acele cevap yok; şoföre yeni \"İŞİ SİZ ALDINIZ\" mesajı."
 }
