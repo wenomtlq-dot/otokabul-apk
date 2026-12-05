@@ -1,6 +1,6 @@
 {
-  "kod": 54,
-  "ad": "5.0",
-  "enAz": 54,
-  "not": "Gece 23:00'ten sonraki ekstra hızlı tıklama kaldırıldı; gece hızı biraz yavaşlatıldı (daha güvenli). Tıklayıcı'da yeni \"Gece tıklama hızı\" çubuğu: 21:00 ile 06:00 arası hızı sağa sola kaydırarak kendin seçersin, üstünde yüzdesi yazar. Uygulamaları açarken açma komutu gecikirse daha erken yinelenir."
+  "kod": 55,
+  "ad": "5.1",
+  "enAz": 55,
+  "not": "Gece tıklama hızı çubuğu yenilendi: sınır %250. %175 \"Gece normal\", %200 \"Güvenli hızlı\", %250 \"Uyarı gelme olasılığı var\". Çubuk artık kilitli durur: üstteki \"Düzenle\" ile açılır, alttaki \"Uygula\" ile kaydedilir. %200'ün üstünde yalnızca ekrana bakma sıklığı artar, dokunuş aynı kalır."
 }
