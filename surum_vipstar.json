@@ -1,7 +1,7 @@
 {
-  "kod": 8,
-  "ad": "1.7",
-  "enAz": 8,
+  "kod": 9,
+  "ad": "1.8",
+  "enAz": 9,
   "apk": "https://raw.githubusercontent.com/wenomtlq-dot/otokabul-apk/main/VIPSTARPanel.apk",
-  "not": "1.7: Hatların mesaj almaması düzeltildi (WhatsApp'ın yeni durum bildirimi hattı kilitliyordu).\n• Tarife artık kendiliğinden gitmiyor; sadece müşteri fiyat sorarsa gider.\n• \"İyi günler\", \"tamam\", \"teşekkürler\" gibi sözlere konum sorulmuyor; konum sorusu aynı kişiye 10 dakikada en çok bir kez.\n• İptalden sonra açık bir araç isteği yoksa yeni iş açılmıyor.\n• İşi elle verdiğinde müşteriye \"Araç geliyor\" mesajı kendiliğinden gidiyor.\n• İş verildikten sonra \"kaç dakika\" sorusu şoföre iletiliyor, yeni iş açılmıyor.\n• Antalya dışından gelen konuma araç aranmıyor."
+  "not": "1.8: Güncellemeler artık arka planda kendiliğinden kurulur, sistem çalışmaya devam eder.\n• İş dağıtımı dakikaya göre: hedef 10 dk, üst sınır 15 dk; çok bekleyen şoför ancak müşteri az fazla bekleyecekse alır (gece 01-05 daha sıkı). 15 dk içinde kimse yoksa en yakın alır, müşteriye süre söylenmez.\n• Şoför \"pas / çok uzak / gidemem\" derse (kabul ettikten sonra da) iş sıradakine geçer. \"Müşteri iptal etti\" derse müşteriye sorulur (Ayarlar'dan kapatılabilir).\n• \"Gold düğün salonu yön\" yazan şoför yolda sayılır; varınca konum + boş. Paydosta \"Emeğine sağlık\".\n• Müşteriye ilk cevapta bir kez \"Merhaba\"; araç bulununca \"Aracınızı ayarladım, iyi yolculuklar\". Cevap müşterinin yazdığı hattan gider.\n• Kullanıcı adıyla yazan müşterinin numarası istenir, şoföre kullanıcı adı ya da numara gider.\n• Uzaktan rapor daha hızlı ve aşamaları görünür."
 }
