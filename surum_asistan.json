@@ -1,6 +1,6 @@
 {
-  "kod": 19,
-  "ad": "1.9.7",
-  "enAz": 19,
-  "not": "1.9.7: Gruplara gönderim eski güvenli yöntemine döndü; işi alan şoföre bilgiler kesin gidiyor.\n• Gruplarda \"Mesaj bekleniyor\" (açılmayan mesaj) sorunu giderildi: gruplara gönderim 1.9.5'teki güvenli yönteme geri alındı.\n• İşi alan şoföre \"İŞ SENDE\" bilgileri ilk seferde gitmezse, gruplara atma biter bitmez bir kez daha gönderiliyor.\n• WhatsApp \"yavaşla\" derse 30 dakika ara verme devam ediyor."
+  "kod": 20,
+  "ad": "1.9.8",
+  "enAz": 20,
+  "not": "1.9.8: Fiyatlandırma düzeldi.\n• Fiyat listesinde olmayan yollarda asistan artık semti doğru buluyor: \"Gürpınar\" haritada bir sokak sanılmıyor, Beylikdüzü'ndeki Gürpınar mahallesi alınıyor.\n• Listede doğrudan fiyat yoksa iki hesap yapılıyor: semtin ilçesinin liste fiyatı (Gürpınar → Beylikdüzü) ve haritadaki gerçek yol mesafesi. Hangisi yüksekse o fiyat veriliyor; böylece iş düşük fiyata gidip alıcısız kalmıyor.\n• Örnek: Gürpınar → Mall of İstanbul artık 800 değil, yaklaşık 1.200 TL.\n• Gece analiz dosyasına asistanın önemli kayıtları da ekleniyor; anahtar hatalarında sebep açıkça yazıyor."
 }
