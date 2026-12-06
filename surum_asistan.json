@@ -1,6 +1,6 @@
 {
-  "kod": 24,
-  "ad": "1.9.12",
-  "enAz": 24,
-  "not": "1.9.12: Gece incelemesinde bulunan hatalar düzeltildi.\n• Müşteri, işi açıkken \"15-20 dakika geç kalırım / hemen gelmesin\" yazınca asistan onu şoför sanıp susuyordu; artık mesaj müşteri tarafında işleniyor (saat değişikliği şoföre iletilir).\n• Şoföre giden komisyon sorusunda konum rakamları yazmıyor (\"41.00230 İkitelli\" yerine semt adı).\n• \"Abi İbana\" gibi kendi IBAN'ına para isteyen kişiye artık bizim IBAN gönderilmiyor; \"IBAN atar mısın\" diyene yine gider.\n• Gün sonu raporunda verilip sonra kapattığın iş \"Alan olmadı\" sayılıyordu ve gelen komisyon görünmüyordu; düzeldi.\n• \"Gazi'den Yenikapı, oradan GOP\" gibi uğramalı yolda asistan eski fiyatı onaylamaz, uğramayla yeniden hesaplar."
+  "kod": 25,
+  "ad": "1.9.13",
+  "enAz": 25,
+  "not": "1.9.13: Analiz 4 saatte bir gidiyor; analiz anahtarı uygulamadan giriliyor.\n• Asistanın yaptıklarının özeti 4 saatte bir yazılımcıya gidiyor (asistan kapalıyken de). Hatalar oradan görülüp düzeltiliyor.\n• Analiz anahtarı artık uygulamadan giriliyor: Ayarlar > Anahtarlar > Analiz anahtarı.\n• Uygulama yeni sürüme 5 dakikada bir kendisi bakıyor."
 }
