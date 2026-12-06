@@ -1,6 +1,6 @@
 {
-  "kod": 23,
-  "ad": "1.9.11",
-  "enAz": 23,
-  "not": "1.9.11: Gruplara hızlı gönderim; bağlantı donunca kendini toparlıyor.\n• Gruplara ilan artık çok daha hızlı gidiyor (grup üyeleri her seferinde yeniden sorulmuyor). Alıcılarda sorun görülürse asistan kendiliğinden eski yönteme döner.\n• Bağlantı donup mesajlar gitmemeye başlarsa (art arda 3 grup) asistan bağlantıyı hemen yeniliyor ve ilanı kaldığı yerden sürdürüyor; dakikalarca boşa beklemiyor.\n• İlan önce, daha önce iş istenen ve alınan gruplara atılıyor; işi alacak şoför ilk saniyelerde görüyor.\n• Şoför dekont gönderince iş kendiliğinden bitiyor ve \"Biten\"e geçiyor; kartta \"Komisyon geldi ✅\" yazıyor."
+  "kod": 24,
+  "ad": "1.9.12",
+  "enAz": 24,
+  "not": "1.9.12: Gece incelemesinde bulunan hatalar düzeltildi.\n• Müşteri, işi açıkken \"15-20 dakika geç kalırım / hemen gelmesin\" yazınca asistan onu şoför sanıp susuyordu; artık mesaj müşteri tarafında işleniyor (saat değişikliği şoföre iletilir).\n• Şoföre giden komisyon sorusunda konum rakamları yazmıyor (\"41.00230 İkitelli\" yerine semt adı).\n• \"Abi İbana\" gibi kendi IBAN'ına para isteyen kişiye artık bizim IBAN gönderilmiyor; \"IBAN atar mısın\" diyene yine gider.\n• Gün sonu raporunda verilip sonra kapattığın iş \"Alan olmadı\" sayılıyordu ve gelen komisyon görünmüyordu; düzeldi.\n• \"Gazi'den Yenikapı, oradan GOP\" gibi uğramalı yolda asistan eski fiyatı onaylamaz, uğramayla yeniden hesaplar."
 }
