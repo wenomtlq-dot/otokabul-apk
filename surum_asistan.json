@@ -1,6 +1,6 @@
 {
-  "kod": 22,
-  "ad": "1.9.10",
-  "enAz": 22,
-  "not": "1.9.10: Pas sonrası ilan baştan atılmıyor; saat değişince ilan düzenleniyor; arkada kendiliğinden güncelleme.\n• Şoför işi bırakınca ilan gruplara baştan atılmıyor: önce sırada isteyene soruluyor, gönderim yarıda kaldıysa sadece gitmeyen gruplara devam ediyor; hepsine gittiyse 3 dk sonra aynı gruplara %10 kırpılmış ilan.\n• İş kimseye verilmeden müşteri saati değiştirirse son atılan ilanlar yeni saate düzenleniyor; iş verildiyse şoföre özelden \"Müşteri 10-15 dakikaya hazır olacağını söyledi. Bir konuş bakalım, ona göre bana söylersin.\"\n• Fiyat listede yoksa müşteriye önce \"Bakıyorum hemen\" gidiyor, sonra fiyat.\n• \"Asistanla konuş\"a \"Gürpınar Mall of İstanbul ne kadar\" yazınca müşteriye verilen fiyatın aynısını söylüyor.\n• Uygulama açılmasa da yeni sürümü kendisi indirip ilan atılmıyorken sessiz kuruyor.\n• Gruplara koordinat gitmiyor (ilçe ve mahalle yazıyor); müşteri yazarken acele cevap yok; şoföre yeni \"İŞİ SİZ ALDINIZ\" mesajı."
+  "kod": 23,
+  "ad": "1.9.11",
+  "enAz": 23,
+  "not": "1.9.11: Gruplara hızlı gönderim; bağlantı donunca kendini toparlıyor.\n• Gruplara ilan artık çok daha hızlı gidiyor (grup üyeleri her seferinde yeniden sorulmuyor). Alıcılarda sorun görülürse asistan kendiliğinden eski yönteme döner.\n• Bağlantı donup mesajlar gitmemeye başlarsa (art arda 3 grup) asistan bağlantıyı hemen yeniliyor ve ilanı kaldığı yerden sürdürüyor; dakikalarca boşa beklemiyor.\n• İlan önce, daha önce iş istenen ve alınan gruplara atılıyor; işi alacak şoför ilk saniyelerde görüyor.\n• Şoför dekont gönderince iş kendiliğinden bitiyor ve \"Biten\"e geçiyor; kartta \"Komisyon geldi ✅\" yazıyor."
 }
