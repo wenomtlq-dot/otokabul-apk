@@ -1,6 +1,6 @@
 {
-  "kod": 62,
-  "ad": "6.1",
-  "enAz": 62,
-  "not": "İş ver ekranında sekmeler altta: İş ver · İşler · Alana mesaj · Pas. İşler'de sadece bugünün işleri açık, önceki günler tarihine dokununca açılır. Verilmiş / süresi geçmiş / komisyonu gelmiş işte kişi sıralaması gözükmez. Komisyon: açık işlerde \"📩 Hatırlat\" (bildirimden de), \"Komisyonu aldım\" deyince karşıya \"Kesenize bereket 🙏\" gider, komisyonu bekleyen kişi özelden fotoğraf / belge atınca \"komisyon geldi mi?\" bildirimi çıkar."
+  "kod": 63,
+  "ad": "6.2",
+  "enAz": 63,
+  "not": "İş ver ekranında \"🧹 Temizle\": yazdıklarını tek dokunuşla siler (8 saniye içinde geri alınır). İşler'de \"🔁 Tekrar\": eski işin bilgileri İş ver ekranına hazır gelir, yeniden yazmazsın. Güncelleme artık 5 dakikada bir kontrol edilir ve arka planda sessizce kurulur, uygulama çalışmaya devam eder."
 }
