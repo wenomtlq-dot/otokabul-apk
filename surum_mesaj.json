@@ -1,6 +1,6 @@
 {
-  "kod": 63,
-  "ad": "6.2",
-  "enAz": 63,
-  "not": "İş ver ekranında \"🧹 Temizle\": yazdıklarını tek dokunuşla siler (8 saniye içinde geri alınır). İşler'de \"🔁 Tekrar\": eski işin bilgileri İş ver ekranına hazır gelir, yeniden yazmazsın. Güncelleme artık 5 dakikada bir kontrol edilir ve arka planda sessizce kurulur, uygulama çalışmaya devam eder."
+  "kod": 64,
+  "ad": "6.3",
+  "enAz": 64,
+  "not": "Mesaj ekranında altta sekmeler: Mesaj · Gönderilenler · Ayarlar. Cevaplar ekranında altta: Cevaplar · Hazır cevaplar. Uygulama açılınca hep soldaki sekmeden başlar. İşler'de \"Birine ver\" ile numara yazarak işi istediğin kişiye verebilirsin; iş önceki kişiden alınır."
 }
