@@ -1,6 +1,6 @@
 {
-  "kod": 28,
-  "ad": "1.9.16",
-  "enAz": 28,
-  "not": "1.9.16: Yeni numarada ilk ilan gruplara gidiyor; yeni kurulumda şoförlerle konuşma kapalı başlıyor.\n• Yeni bağlanan numara bir gruba ilk kez yazarken daha uzun bekleniyor; bağlantı \"donmuş\" sanılıp kesilmiyor.\n• Yeni kurulumda \"Şoförlerle konuşma\" kapalı, \"Ben yazınca sussun\" açık başlar (eski kullanıcıların ayarı değişmez).\n• Aynı numarada başka bir program ilan atıyorsa, o ilana yazan şoföre \"açık iş yok\" denmiyor.\n• Aracı sen ayarladıysan rehberdeki kişiye asistan cevap yazmıyor, sana kısa haber geliyor.\n• Aynı konuda üst üste \"Sana not\" gelmiyor; gün sonunda devraldığın ve devam eden işler ayrı yazıyor."
+  "kod": 30,
+  "ad": "1.9.18",
+  "enAz": 30,
+  "not": "1.9.18: 90 km'den uzun yollarda yeni fiyat kuralı; sen müşteriyle yazışırken asistan araya girmiyor.\n• 90 km'den uzun yolda fiyat yol km'si x km fiyatıyla hesaplanıyor (104 km gece 2.700, gündüz 2.800, yoğun saatte 2.900; 250 km 5.500; 500 km 10.000; 1000 km 18.000). Saat farkı sadece 90-150 km arası, km arttıkça azalarak. 90 km'ye kadar liste aynen.\n• Büyük ilçelerde (Silivri, Çatalca, Şile, Pendik …) uzun yolda mahalle bir kez soruluyor; söylenmezse en yakın ve en uzak mahallenin ortası tek fiyat olarak veriliyor. Şehir dışında \"Otoyol ve köprü ücretleri fiyata dahil değildir.\" deniyor.\n• Asistanın konuşmadığı bir müşteriyle sen yazışıyorsan asistan araya girmiyor (\"Ben yazınca sussun\" kapalı olsa da). Girsin istersen o sohbete \"asistan devam\" yaz.\n• Müşteri \"yanlış anladınız\" deyince iş iptal sayılmıyor, asistan doğru yolu soruyor. Sohbete yazdığın \"Asistan mı …\" gibi cümle komut sanılıp silinmiyor."
 }
