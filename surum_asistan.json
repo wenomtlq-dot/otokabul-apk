@@ -1,6 +1,6 @@
 {
-  "kod": 27,
-  "ad": "1.9.15",
-  "enAz": 27,
-  "not": "1.9.15: Sesli mesajlar yabancı dile dönmüyor; dönüş yolunda da geçen fiyata kadar pazarlık.\n• Kısa sesli mesaj bazen anlamsız yabancı yazıya dönüyordu; artık Türkçe olarak yeniden çevriliyor.\n• Müşteri daha önce gittiği yolun dönüşünü isterse (ör. Sapanca → Sultanbeyli) geçen fiyat hatırlanıyor; itiraz ederse kademeli iniliyor.\n• Şoför \"IBAN'a atıyorum / attım\" yazınca hesap bilgisi kendiliğinden gitmiyor; \"IBAN at\" deyince yine gidiyor.\n• \"Sana not\" bildiriminde müşterinin kendi mesajı görünüyor."
+  "kod": 28,
+  "ad": "1.9.16",
+  "enAz": 28,
+  "not": "1.9.16: Yeni numarada ilk ilan gruplara gidiyor; yeni kurulumda şoförlerle konuşma kapalı başlıyor.\n• Yeni bağlanan numara bir gruba ilk kez yazarken daha uzun bekleniyor; bağlantı \"donmuş\" sanılıp kesilmiyor.\n• Yeni kurulumda \"Şoförlerle konuşma\" kapalı, \"Ben yazınca sussun\" açık başlar (eski kullanıcıların ayarı değişmez).\n• Aynı numarada başka bir program ilan atıyorsa, o ilana yazan şoföre \"açık iş yok\" denmiyor.\n• Aracı sen ayarladıysan rehberdeki kişiye asistan cevap yazmıyor, sana kısa haber geliyor.\n• Aynı konuda üst üste \"Sana not\" gelmiyor; gün sonunda devraldığın ve devam eden işler ayrı yazıyor."
 }
