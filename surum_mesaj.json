@@ -1,6 +1,6 @@
 {
-  "kod": 64,
-  "ad": "6.3",
-  "enAz": 64,
-  "not": "Mesaj ekranında altta sekmeler: Mesaj · Gönderilenler · Ayarlar. Cevaplar ekranında altta: Cevaplar · Hazır cevaplar. Uygulama açılınca hep soldaki sekmeden başlar. İşler'de \"Birine ver\" ile numara yazarak işi istediğin kişiye verebilirsin; iş önceki kişiden alınır."
+  "kod": 65,
+  "ad": "6.4",
+  "enAz": 65,
+  "not": "İşi İşler'den elle birine verdiysen, gruptan sonra yazan kişiye artık 1. cevap gitmez; 2. cevaptan başlar. Üstte sekme değiştirince alttaki sekmeler hep en soldan açılır (İş ver, Cevaplar, Mesaj)."
 }
