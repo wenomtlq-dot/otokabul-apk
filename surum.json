@@ -1,6 +1,6 @@
 {
-  "kod": 55,
-  "ad": "5.1",
-  "enAz": 55,
-  "not": "Gece tıklama hızı çubuğu yenilendi: sınır %250. %175 \"Gece normal\", %200 \"Güvenli hızlı\", %250 \"Uyarı gelme olasılığı var\". Çubuk artık kilitli durur: üstteki \"Düzenle\" ile açılır, alttaki \"Uygula\" ile kaydedilir. %200'ün üstünde yalnızca ekrana bakma sıklığı artar, dokunuş aynı kalır."
+  "kod": 56,
+  "ad": "5.2",
+  "enAz": 56,
+  "not": "Yandex'te taksimetreli yolculuk sonundaki ödeme ekranı (\"Nakit\", \"Taksimetre göstergesini girin\", \"Tamam\") artık tanınıyor: bu ekranda yolculuk sürüyor sayılır, diğer uygulamalar kapalı kalır, bilgi kutusu durur. \"Tamam\"dan sonra yolculuk bitti sayılır."
 }
