@@ -1,6 +1,6 @@
 {
-  "kod": 65,
-  "ad": "6.4",
-  "enAz": 65,
-  "not": "İşi İşler'den elle birine verdiysen, gruptan sonra yazan kişiye artık 1. cevap gitmez; 2. cevaptan başlar. Üstte sekme değiştirince alttaki sekmeler hep en soldan açılır (İş ver, Cevaplar, Mesaj)."
+  "kod": 66,
+  "ad": "6.5",
+  "enAz": 66,
+  "not": "Yeni: İş ver ekranının altında 🚫 Kara liste sekmesi. Kara listedeki biri iş isterse iş verilmez; istersen hiç cevap verilmez (yok say), istersen gruptan alıntılayarak ve / veya özelden kendi yazdığın mesaj gider. Kişileri rehberden toplu seçerek, numaraları virgülle yazarak, WhatsApp'tan kişi kartını “Paylaş → Kara listeye ekle” ile ya da İşler'de isteyene basılı tutarak ekleyebilirsin. Elle iş verirken kişi kara listedeyse uyarı çıkar."
 }
