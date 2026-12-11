@@ -1,7 +1,7 @@
 {
-  "kod": 37,
-  "ad": "1.9.26",
-  "enAz": 37,
+  "kod": 38,
+  "ad": "1.9.27",
+  "enAz": 38,
   "apk": "https://raw.githubusercontent.com/wenomtlq-dot/otokabul-apk/main/VIPSTARPanel.apk",
-  "not": "1.9.26:\n• Müşteri \"kaç dakika\", \"ne zaman gelecek\" ya da şikâyet yazarsa artık cevapsız kalmaz; \"bekliyoruz / konumdayız\" gibi sözler ve araç tercihi doğru anlaşılır.\n• Müşterinin güzergâh değiştirmesi iptal sayılmaz; \"sadece fiyat soruyorum\", \"hemen istemiyorum\", \"taksiye bindik\" gibi sözler doğru işlenir, iptalden sonra şoföre iş kartı gitmez.\n• Hal hatır sözleri (\"kolay gelsin\", \"nasılsın\") adres sanılmaz; sen müşteriyle yazışırken bulunamayan adres şoförlere dağıtılmaz.\n• Şoförün \"Aldım da\", \"yolcum var\", \"mola\", \"araba arıza\", \"km ne yazıyor\" gibi sözleri doğru anlaşılır; kapanış sözleri şoföre gitmez.\n• Şoför adayının \"çalışmak için / haftalık kira\" sözü başvuru sayılır; \"saat 10.30\" gibi yakın saatli istek kartta saatle görünür.\n• Atanmış işte müşteriye \"ilettim\" bilgisi ve gerekirse ikinci araç bilgisi gider."
+  "not": "1.9.27:\n• Şoför \"müşteri açmıyor\" dedikten sonra \"Aldım\" yazarsa müşteriyi aldı sayılır, iş kapanmaz; \"Alıp yazayım\", \"konum yanlış\" gibi sözleri varış yeri sanılmaz.\n• Senin elle verdiğin işte müşterinin yazdıkları şoföre iletilir; yeni iş açılmaz, sana \"son yolculuk\" diye gelmez.\n• Yolculuğu biten müşteri \"araç var mı\", \"başka araç yönlendirin\" yazarsa yeni araç isteği sayılır.\n• \"Hallettik\" yanlış yazılsa da (\"haletik\") vazgeçme anlaşılır; \"ne kadar yazarsınız\" ücret sorusu sayılır; \"Antalya'da mısınız?\" gibi şehir sorusuna \"Şu an sadece Antalya'da hizmet veriyoruz.\" yazılır, boşuna konum istenmez.\n• Bağlantı koptuğu için şoföre ya da müşteriye gidemeyen yazı, hat açılınca bir kez daha gönderilir; kendiliğinden düzelen okunamayan mesaj için sana boşuna uyarı gelmez.\n• Uzun beklemeden sonra müşteriye yersiz \"Tabiki efendim\" gitmez."
 }
