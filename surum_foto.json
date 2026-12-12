@@ -1,6 +1,6 @@
 {
-  "kod": 10,
-  "ad": "10",
-  "enAz": 10,
-  "not": "Silinecekler yenilendi: her fotoğrafın altında günü (Bugün, Dün, Çarşamba…) ve saati yazar, renkli çizgi silinmesine ne kadar kaldığını gösterir. Fotoğrafa basınca büyük açılır; sağa sola kaydırarak geçersin, iki parmakla büyütürsün, aşağı çekince kapanır. Soru artık fotoğraf çekilir çekilmez gelir. Ayarlar'da yeni seçim: soru üstten bildirim olarak ya da ekranın ortasında kart olarak gelsin."
+  "kod": 11,
+  "ad": "11",
+  "enAz": 11,
+  "not": "Yeni koyu görünüm, altta 4 sekme. Kurallar: her tür için Sor / Sormadan temizle / Dokunma seçersin. QR kodlu resimleri (ödeme, bilet, Wi-Fi) kendi tanır, sormaz, 1 gün sonra Silinecekler'e gider. Son yapılanlar: hangi dosyaya ne olduğu tek tek yazar. Ana sayfada bu ay ne kadar yer açıldığı görünür. Güncelleme penceresi yüzdeyle dolar."
 }
