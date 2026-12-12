@@ -1,6 +1,6 @@
 {
-  "kod": 15,
-  "ad": "15",
-  "enAz": 15,
-  "not": "Kutu yine sağ üst köşeye bitişik ve küçük. Küçültme için artık kutunun sol kenarındaki ince şeride dokunulur; sağ kenarda kalan kulakçığa dokununca kutu geri gelir. Şeride dokunmak altındaki TAG düğmelerine geçmez. Her satırda süre en az 1 dk, mesafe en az 1 km sayılır (ör. \"2 dk (1 m)\" → 2 dk, 1 km)."
+  "kod": 16,
+  "ad": "16",
+  "enAz": 16,
+  "not": "İşler artık 4 seviyede: kötü, orta, iyi, çok iyi. Kutunun kenarı ve şeridi seviyenin renginde olur, sağ altta çubuklar ve seviyenin adı yazar. Sınırları ana sayfadan sen girersin; girmezsen son 7 günün ortalaması kullanılır. İyi işte tek, çok iyi işte çift titreşim. Yeni \"Son yapılanlar\" sekmesinde gördüğün çağrılar ve günün özeti var. Servis kapanırsa bildirim gelir. Ana ekran yenilendi; güncelleme artık ortada yüzdeyle dolan pencerede görünür."
 }
