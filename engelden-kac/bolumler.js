@@ -909,7 +909,270 @@ const santiye = {
   ],
 };
 
-export const BOLUMLER = [sahil, yaris, uzay, dinozor, korsan, orman, denizalti, kis, ciftlik, santiye];
+// ------------------------------------------------------------ 11. Oyuncak odası
+const oyuncak = {
+  id: 'oyuncak', ad: 'Oyuncak odası', renk: '#F472B6', ses: 'oyuncak',
+  arka(c, W, H) {
+    // duvar
+    c.fillStyle = dogrusal(c, 0, 0, 0, H * 0.7, [[0, '#F5D0FE'], [1, '#FBCFE8']]); c.fillRect(0, 0, W, H * 0.7);
+    // duvar kâğıdı: küçük noktalar ve yıldızlar
+    const r = tohum(23);
+    for (let y = H * 0.05, sira = 0; y < H * 0.66; y += H * 0.085, sira++) {
+      for (let x = (sira % 2) * W * 0.035; x < W; x += W * 0.07) {
+        if (r() < 0.5) { daire(c, x, y, H * 0.007); doldur(c, 'rgba(255,255,255,0.7)'); }
+        else {
+          c.save(); c.translate(x, y); c.beginPath();
+          for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = (i % 2 ? 0.006 : 0.014) * H; i ? c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : c.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+          c.closePath(); doldur(c, 'rgba(255,255,255,0.55)'); c.restore();
+        }
+      }
+    }
+    // pencere
+    const px = W * 0.6, py = H * 0.1, pw = W * 0.24, ph = H * 0.36;
+    c.fillStyle = dogrusal(c, 0, py, 0, py + ph, [[0, '#7DD3FC'], [1, '#E0F2FE']]); c.fillRect(px, py, pw, ph);
+    bulut(c, px + pw * 0.32, py + ph * 0.32, H * 0.035);
+    gunes(c, px + pw * 0.8, py + ph * 0.2, H * 0.025);
+    c.strokeStyle = '#FFFFFF'; c.lineWidth = H * 0.014; c.strokeRect(px, py, pw, ph);
+    c.beginPath(); c.moveTo(px + pw / 2, py); c.lineTo(px + pw / 2, py + ph); c.moveTo(px, py + ph / 2); c.lineTo(px + pw, py + ph / 2); c.lineWidth = H * 0.009; c.stroke();
+    c.fillStyle = '#FFFFFF'; c.fillRect(px - W * 0.01, py + ph, pw + W * 0.02, H * 0.018);
+    // perdeler
+    for (const s of [-1, 1]) {
+      const x0 = s < 0 ? px - W * 0.035 : px + pw + W * 0.035;
+      c.beginPath(); c.moveTo(x0, py - H * 0.04); c.lineTo(x0 - s * W * 0.06, py - H * 0.04);
+      for (let i = 0; i <= 6; i++) c.lineTo(x0 - s * (W * 0.05 + Math.sin(i * 1.4) * W * 0.008), py - H * 0.04 + i * H * 0.075);
+      c.lineTo(x0, py + H * 0.41); c.closePath();
+      dc(c, '#99F6E4', H * 0.004);
+    }
+    c.fillStyle = '#A78BFA'; c.fillRect(px - W * 0.06, py - H * 0.055, pw + W * 0.12, H * 0.016);
+    // raf
+    const rx = W * 0.07, ry = H * 0.34, rw = W * 0.3;
+    c.fillStyle = '#FDE68A'; c.fillRect(rx, ry, rw, H * 0.022);
+    c.fillStyle = '#D97706'; c.fillRect(rx, ry + H * 0.022, rw, H * 0.006);
+    for (const x of [rx + rw * 0.12, rx + rw * 0.88]) { cokgen(c, [[x - H * 0.01, ry + H * 0.028], [x + H * 0.01, ry + H * 0.028], [x - H * 0.01, ry + H * 0.07]]); doldur(c, '#D97706'); }
+    const kitap = ['#F87171', '#60A5FA', '#34D399', '#FBBF24', '#A78BFA'];
+    for (let i = 0; i < 5; i++) { const h = H * (0.09 + (i % 3) * 0.015); c.fillStyle = kitap[i]; c.fillRect(rx + rw * 0.06 + i * W * 0.016, ry - h, W * 0.013, h); }
+    yuvarlakDort(c, rx + rw * 0.45, ry - H * 0.07, W * 0.06, H * 0.07, H * 0.008); dc(c, '#93C5FD', H * 0.004);
+    daire(c, rx + rw * 0.45 + W * 0.03, ry - H * 0.035, H * 0.016); doldur(c, '#FDE68A');
+    // saksı ve bitki
+    const sx = rx + rw * 0.8;
+    cokgen(c, [[sx - H * 0.025, ry - H * 0.05], [sx + H * 0.025, ry - H * 0.05], [sx + H * 0.018, ry], [sx - H * 0.018, ry]]); dc(c, '#FB923C', H * 0.004);
+    for (const a of [-0.6, 0, 0.6]) { elips(c, sx + Math.sin(a) * H * 0.03, ry - H * 0.08, H * 0.012, H * 0.03, a); doldur(c, '#22C55E'); }
+    // süpürgelik ve zemin
+    c.fillStyle = '#FFFFFF'; c.fillRect(0, H * 0.68, W, H * 0.025);
+    c.fillStyle = dogrusal(c, 0, H * 0.705, 0, H, [[0, '#F7D2A6'], [1, '#E0A872']]); c.fillRect(0, H * 0.705, W, H * 0.3);
+    c.strokeStyle = 'rgba(146,64,14,0.22)'; c.lineWidth = H * 0.003;
+    for (let i = 1; i < 6; i++) { const y = H * 0.705 + i * H * 0.06; c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+    for (let i = 0; i < 14; i++) { const y = H * 0.705 + (i % 5) * H * 0.06, x = r() * W; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + H * 0.06); c.stroke(); }
+    // halı (iç içe halkalar)
+    const hk = ['#C4B5FD', '#FBCFE8', '#A5F3FC', '#FDE68A', '#F9A8D4'];
+    hk.forEach((k, i) => { elips(c, W * 0.47, H * 0.87, W * (0.3 - i * 0.05), H * (0.1 - i * 0.017)); doldur(c, k); });
+    // oyuncak sandığı (sağ altta)
+    const bx = W * 0.86, by = H * 0.66;
+    yuvarlakDort(c, bx, by, W * 0.12, H * 0.16, H * 0.012); dc(c, '#60A5FA', H * 0.005);
+    yuvarlakDort(c, bx - W * 0.005, by - H * 0.03, W * 0.13, H * 0.04, H * 0.01); dc(c, '#3B82F6', H * 0.005);
+    daire(c, bx + W * 0.06, by + H * 0.07, H * 0.022); doldur(c, '#FDE68A');
+  },
+  anim(c, W, H, t) {
+    // tavandan sarkan küçük yıldızlı süs
+    const x0 = W * 0.47, a = Math.sin(t * 0.9) * 0.12;
+    c.save(); c.translate(x0, 0); c.rotate(a);
+    c.beginPath(); c.moveTo(0, 0); c.lineTo(0, H * 0.1); cerceve(c, H * 0.003, '#A78BFA');
+    c.beginPath(); c.moveTo(-W * 0.06, H * 0.1); c.lineTo(W * 0.06, H * 0.1); cerceve(c, H * 0.004, '#A78BFA');
+    [['#FBBF24', -0.06, 0.07], ['#F472B6', 0, 0.1], ['#38BDF8', 0.06, 0.06]].forEach(([k, dx, uz], i) => {
+      const x = W * dx, y = H * (0.1 + uz);
+      c.beginPath(); c.moveTo(x, H * 0.1); c.lineTo(x, y - H * 0.02); cerceve(c, H * 0.002, '#A78BFA');
+      c.save(); c.translate(x, y); c.rotate(Math.sin(t * 1.6 + i) * 0.4); c.beginPath();
+      for (let j = 0; j < 10; j++) { const b = -Math.PI / 2 + j * Math.PI / 5, rr = (j % 2 ? 0.01 : 0.024) * H; j ? c.lineTo(Math.cos(b) * rr, Math.sin(b) * rr) : c.moveTo(Math.cos(b) * rr, Math.sin(b) * rr); }
+      c.closePath(); dc(c, k, H * 0.003); c.restore();
+    });
+    c.restore();
+  },
+  engeller: [
+    {
+      ad: 'Blok kule', giris: 'dus',
+      ciz(c, t) {
+        c.rotate(Math.sin(t * 2.2) * 0.06);
+        const bloklar = [[-30, 14, '#F87171'], [2, 14, '#60A5FA'], [-16, -14, '#FBBF24'], [-10, -42, '#34D399']];
+        for (const [x, y, k] of bloklar) {
+          yuvarlakDort(c, x, y, 30, 28, 4); doldur(c, k);
+          c.fillStyle = dogrusal(c, 0, y, 0, y + 28, [[0, 'rgba(255,255,255,0.15)'], [1, 'rgba(0,0,0,0.15)']]); c.fill(); cerceve(c, 3.5);
+          yuvarlakDort(c, x + 6, y + 6, 18, 16, 3); doldur(c, 'rgba(255,255,255,0.35)');
+        }
+      },
+    },
+    {
+      ad: 'Oyuncak tren', giris: 'yuvarlan',
+      ciz(c, t) {
+        // vagon + lokomotif, yüzü yok, sade
+        yuvarlakDort(c, -48, -6, 34, 24, 4); dc(c, '#FBBF24');
+        yuvarlakDort(c, -10, -12, 26, 30, 4); dc(c, '#EF4444');
+        yuvarlakDort(c, -7, -30, 20, 18, 3); dc(c, '#3B82F6');
+        yuvarlakDort(c, -4, -27, 14, 10, 2); doldur(c, '#E0F2FE');
+        yuvarlakDort(c, 14, -2, 30, 20, 9); dc(c, '#22C55E');
+        c.fillStyle = OUT; c.fillRect(28, -18, 9, 16); cerceve(c, 2);
+        yuvarlakDort(c, 26, -22, 13, 6, 2); dc(c, '#475569', 2.5);
+        cokgen(c, [[44, 18], [50, 18], [44, 8]]); dc(c, '#FBBF24', 2.5);
+        c.beginPath(); c.moveTo(-14, 10); c.lineTo(-10, 10); cerceve(c, 4);
+        const duman = (t * 1.5) % 1;
+        daire(c, 33 - duman * 10, -30 - duman * 16, 4 + duman * 5); doldur(c, `rgba(255,255,255,${0.8 - duman * 0.6})`);
+        for (const x of [-40, -22, -1, 22, 38]) {
+          c.save(); c.translate(x, 20); c.rotate(t * 6);
+          daire(c, 0, 0, 7.5); dc(c, '#1F2937', 3); c.beginPath(); c.moveTo(-5, 0); c.lineTo(5, 0); cerceve(c, 2, '#F8FAFC');
+          c.restore();
+        }
+      },
+    },
+    {
+      ad: 'Topaç', giris: 'belir',
+      ciz(c, t) {
+        c.rotate(Math.sin(t * 5) * 0.12);
+        c.beginPath(); c.moveTo(0, -46); c.lineTo(0, -30); cerceve(c, 7); cerceve(c, 4, '#A78BFA');
+        c.beginPath(); c.moveTo(-40, -8); c.quadraticCurveTo(0, -48, 40, -8); c.lineTo(3, 42); c.lineTo(-3, 42); c.closePath();
+        c.save(); c.clip();
+        const renkler = ['#F472B6', '#FDE68A', '#38BDF8', '#A3E635'];
+        const kay = (t * 60) % 20;
+        for (let i = -3; i < 6; i++) { c.fillStyle = renkler[(i + 8) % 4]; c.fillRect(-50 + i * 20 + kay, -50, 20, 100); }
+        c.restore();
+        c.beginPath(); c.moveTo(-40, -8); c.quadraticCurveTo(0, -48, 40, -8); c.lineTo(3, 42); c.lineTo(-3, 42); c.closePath(); cerceve(c, 3.5);
+        c.beginPath(); c.moveTo(-40, -8); c.quadraticCurveTo(0, 4, 40, -8); cerceve(c, 3);
+      },
+    },
+    {
+      ad: 'Zıp zıp top', giris: 'dus',
+      ciz(c, t) {
+        const z = Math.abs(Math.sin(t * 4)), sx = 1 + (1 - z) * 0.08, sy = 1 - (1 - z) * 0.08;
+        c.scale(sx, sy);
+        daire(c, 0, 0, 40); c.fillStyle = '#F87171'; c.fill();
+        c.save(); c.clip();
+        c.fillStyle = '#FDE68A'; c.fillRect(-50, -12, 100, 24);
+        c.fillStyle = '#60A5FA'; daire(c, 0, 0, 12); c.fill();
+        c.restore();
+        daire(c, 0, 0, 40); cerceve(c, 3.5);
+        elips(c, -14, -20, 10, 6, -0.6); doldur(c, 'rgba(255,255,255,0.6)');
+      },
+    },
+  ],
+};
+
+// ------------------------------------------------------------ 12. Lunapark
+const lunapark = {
+  id: 'lunapark', ad: 'Lunapark', renk: '#A855F7', ses: 'lunapark',
+  arka(c, W, H) {
+    // akşam gökyüzü
+    c.fillStyle = dogrusal(c, 0, 0, 0, H * 0.7, [[0, '#1E1B4B'], [0.55, '#6D28D9'], [1, '#FB923C']]); c.fillRect(0, 0, W, H);
+    const r = tohum(31);
+    for (let i = 0; i < 40; i++) { daire(c, r() * W, r() * H * 0.35, H * (0.002 + r() * 0.003)); doldur(c, 'rgba(255,255,255,0.8)'); }
+    // dönme dolap (siluet)
+    const dx = W * 0.7, dy = H * 0.38, R = H * 0.28;
+    c.strokeStyle = '#2E1065'; c.lineWidth = H * 0.012; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(dx - R * 0.55, H * 0.7); c.lineTo(dx, dy); c.lineTo(dx + R * 0.55, H * 0.7); c.stroke();
+    c.lineWidth = H * 0.008; daire(c, dx, dy, R); c.stroke(); daire(c, dx, dy, R * 0.82); c.lineWidth = H * 0.004; c.stroke();
+    for (let i = 0; i < 12; i++) { const a = i * TAM / 12; c.beginPath(); c.moveTo(dx, dy); c.lineTo(dx + Math.cos(a) * R, dy + Math.sin(a) * R); c.lineWidth = H * 0.003; c.stroke(); }
+    daire(c, dx, dy, H * 0.02); doldur(c, '#FDE68A');
+    const kab = ['#F472B6', '#38BDF8', '#FBBF24', '#34D399'];
+    for (let i = 0; i < 12; i++) {
+      const a = i * TAM / 12 + 0.13, x = dx + Math.cos(a) * R, y = dy + Math.sin(a) * R;
+      c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + H * 0.02); c.strokeStyle = '#2E1065'; c.lineWidth = H * 0.003; c.stroke();
+      yuvarlakDort(c, x - H * 0.022, y + H * 0.018, H * 0.044, H * 0.032, H * 0.008); doldur(c, kab[i % 4]);
+      daire(c, x, y, H * 0.006); doldur(c, '#FEF9C3');
+    }
+    // zemin
+    c.fillStyle = dogrusal(c, 0, H * 0.68, 0, H, [[0, '#3B2B5E'], [1, '#1E1533']]); c.fillRect(0, H * 0.68, W, H * 0.32);
+    for (let i = 0; i < 18; i++) { elips(c, r() * W, H * (0.74 + r() * 0.24), W * 0.03, H * 0.006); doldur(c, 'rgba(251,191,36,0.12)'); }
+    // çadırlar
+    const cadir = (x, w, h, k1, k2) => {
+      const y = H * 0.7;
+      c.fillStyle = k1; c.fillRect(x - w / 2, y - h * 0.55, w, h * 0.55);
+      c.save(); c.beginPath(); c.rect(x - w / 2, y - h * 0.55, w, h * 0.55); c.clip(); c.fillStyle = k2;
+      for (let i = 0; i < 8; i += 2) c.fillRect(x - w / 2 + i * w / 8, y - h * 0.55, w / 8, h * 0.55);
+      c.restore();
+      c.fillStyle = 'rgba(30,21,51,0.75)'; c.beginPath(); c.moveTo(x - w * 0.12, y); c.lineTo(x, y - h * 0.4); c.lineTo(x + w * 0.12, y); c.fill();
+      c.beginPath(); c.moveTo(x - w * 0.58, y - h * 0.5); c.quadraticCurveTo(x - w * 0.2, y - h * 0.75, x, y - h); c.quadraticCurveTo(x + w * 0.2, y - h * 0.75, x + w * 0.58, y - h * 0.5); c.closePath();
+      c.fillStyle = k2; c.fill();
+      c.save(); c.clip(); c.fillStyle = k1;
+      for (let i = -4; i <= 4; i += 2) { c.beginPath(); c.moveTo(x, y - h); c.lineTo(x + i * w * 0.08, y - h * 0.45); c.lineTo(x + (i + 1) * w * 0.08, y - h * 0.45); c.fill(); }
+      c.restore();
+      c.beginPath(); c.moveTo(x, y - h); c.lineTo(x, y - h * 1.18); c.strokeStyle = '#F8FAFC'; c.lineWidth = H * 0.004; c.stroke();
+      cokgen(c, [[x, y - h * 1.18], [x + w * 0.12, y - h * 1.13], [x, y - h * 1.08]]); doldur(c, '#FDE047');
+    };
+    cadir(W * 0.16, W * 0.2, H * 0.32, '#EF4444', '#FFF1F2');
+    cadir(W * 0.42, W * 0.15, H * 0.24, '#2563EB', '#FDE68A');
+    cadir(W * 0.93, W * 0.13, H * 0.22, '#16A34A', '#F0FDF4');
+  },
+  anim(c, W, H, t) {
+    // üstte asılı ampuller ve flamalar
+    const ip = (x) => H * 0.05 + Math.sin(Math.PI * x / W) * H * 0.07;
+    c.beginPath(); for (let x = 0; x <= W; x += W / 40) { x ? c.lineTo(x, ip(x)) : c.moveTo(x, ip(x)); }
+    c.strokeStyle = '#111827'; c.lineWidth = H * 0.003; c.stroke();
+    const renk = ['#FDE047', '#F472B6', '#38BDF8', '#4ADE80'];
+    for (let i = 0; i < 24; i++) {
+      const x = (i + 0.5) * W / 24, y = ip(x) + H * 0.012;
+      const yan = (Math.floor(t * 3) + i) % 3 !== 0;
+      if (i % 2) {
+        cokgen(c, [[x - W * 0.012, ip(x - W * 0.012)], [x + W * 0.012, ip(x + W * 0.012)], [x, y + H * 0.035]]); doldur(c, renk[(i >> 1) % 4]);
+      } else {
+        if (yan) { daire(c, x, y, H * 0.022); doldur(c, 'rgba(253,224,71,0.25)'); }
+        daire(c, x, y, H * 0.009); doldur(c, yan ? '#FEF9C3' : '#A16207');
+      }
+    }
+  },
+  engeller: [
+    {
+      ad: 'Çarpışan araba', giris: 'yuvarlan',
+      ciz(c, t) {
+        c.beginPath(); c.moveTo(18, -14); c.lineTo(26, -48); cerceve(c, 4, '#94A3B8');
+        if (Math.sin(t * 20) > 0) { daire(c, 26, -48, 4); doldur(c, '#FDE047'); }
+        yuvarlakDort(c, -46, 0, 92, 22, 11); dc(c, '#1F2937');
+        c.beginPath(); c.moveTo(-40, 4); c.quadraticCurveTo(-36, -26, -8, -26); c.lineTo(22, -26); c.quadraticCurveTo(40, -24, 40, 4); c.closePath();
+        c.fillStyle = dogrusal(c, 0, -26, 0, 4, [[0, '#2DD4BF'], [1, '#0F766E']]); c.fill(); cerceve(c, 3.5);
+        yuvarlakDort(c, -18, -20, 26, 16, 5); dc(c, '#F1F5F9', 3);
+        daire(c, -30, -4, 5); doldur(c, '#FDE68A');
+      },
+    },
+    {
+      ad: 'Balon demeti', giris: 'uc',
+      ciz(c, t) {
+        const balon = [[-20, -20, '#F87171'], [16, -26, '#60A5FA'], [-2, -40, '#FBBF24'], [24, 4, '#A78BFA']];
+        c.beginPath();
+        for (const [x, y] of balon) { c.moveTo(x + Math.sin(t * 2 + x) * 2, y + 16); c.quadraticCurveTo(x * 0.3, 26, 0, 44); }
+        cerceve(c, 2.2, '#475569');
+        balon.forEach(([x, y, k], i) => {
+          const bx = x + Math.sin(t * 2 + i) * 2.5;
+          elips(c, bx, y, 15, 18); dc(c, k, 3);
+          cokgen(c, [[bx - 3, y + 19], [bx + 3, y + 19], [bx, y + 15]]); dc(c, k, 2);
+          elips(c, bx - 5, y - 7, 3.5, 6, -0.5); doldur(c, 'rgba(255,255,255,0.6)');
+        });
+      },
+    },
+    {
+      ad: 'Pamuk şeker', giris: 'belir',
+      ciz(c, t) {
+        c.rotate(Math.sin(t * 3) * 0.08);
+        c.beginPath(); c.moveTo(0, 10); c.lineTo(0, 48); cerceve(c, 7); cerceve(c, 4, '#FEF3C7');
+        c.beginPath();
+        for (const [x, y, rr] of [[-18, -6, 18], [14, -8, 19], [0, -22, 20], [-6, 6, 16], [12, 8, 14], [-22, -24, 12], [22, -26, 12]]) { c.moveTo(x + rr, y); c.arc(x, y, rr, 0, TAM); }
+        cerceve(c, 7);   // önce kalın kontur, sonra dolgu: yalnızca dış çizgi kalır
+        c.fillStyle = radyal(c, -6, -18, 4, 40, [[0, '#FCE7F3'], [1, '#F472B6']]); c.fill();
+        c.beginPath(); c.moveTo(-14, -14); c.quadraticCurveTo(-4, -24, 8, -14); c.moveTo(-4, 0); c.quadraticCurveTo(6, -6, 14, 0); cerceve(c, 2, 'rgba(255,255,255,0.7)');
+      },
+    },
+    {
+      ad: 'Lolipop', giris: 'dus',
+      ciz(c, t) {
+        c.beginPath(); c.moveTo(0, 18); c.lineTo(0, 50); cerceve(c, 7); cerceve(c, 4, '#F8FAFC');
+        c.save(); c.translate(0, -8); c.rotate(t * 1.5);
+        daire(c, 0, 0, 34); doldur(c, '#FDF2F8');
+        c.beginPath();
+        for (let i = 0; i < 70; i++) { const a = i * 0.28, rr = i * 0.48; i ? c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : c.moveTo(0, 0); }
+        cerceve(c, 7, '#EC4899');
+        c.restore();
+        daire(c, 0, -8, 34); cerceve(c, 3.5);
+      },
+    },
+  ],
+};
+
+export const BOLUMLER = [sahil, yaris, uzay, dinozor, korsan, orman, denizalti, kis, ciftlik, santiye, oyuncak, lunapark];
 for (const b of BOLUMLER) b.tumEngeller = [...b.engeller, carpi];
 export const CARPI = carpi;
 

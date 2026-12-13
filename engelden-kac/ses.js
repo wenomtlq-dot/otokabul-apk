@@ -1,7 +1,10 @@
 // Engelden Kaç — sesler (hepsi telefonda üretilir, dosya yok).
 
-let ac = null, ana = null, ortamKazanc = null, gurultu = null;
+let ac = null, ana = null, ortamKazanc = null, muzikKazanc = null, gurultu = null;
 let ortamDugumler = [], ortamZaman = [], sesAcik = true;
+let ortamKisik = false, muzikCaliyor = false;
+// ortam sesi seviyesi: normal 0.8; müzik çalarken %35'i; oyun durunca 0.25
+function ortamHedef() { return !sesAcik ? 0 : ortamKisik ? 0.25 : muzikCaliyor ? 0.28 : 0.8; }
 
 function hazirla() {
   if (ac) { if (ac.state === 'suspended') ac.resume(); return true; }
@@ -10,6 +13,7 @@ function hazirla() {
   } catch (e) { return false; }
   ana = ac.createGain(); ana.gain.value = 0.9; ana.connect(ac.destination);
   ortamKazanc = ac.createGain(); ortamKazanc.gain.value = 0; ortamKazanc.connect(ana);
+  muzikKazanc = ac.createGain(); muzikKazanc.gain.value = 1; muzikKazanc.connect(ana);
   const n = ac.sampleRate * 2, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
   let son = 0;
   for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; son = (son + 0.02 * w) / 1.02; d[i] = son * 3.5 + w * 0.15; }
@@ -117,23 +121,49 @@ const ORTAM = {
     arada(2, 5, kus);
     arada(5, 11, () => { for (let i = 0; i < 3; i++) ton(520 + i * 30, 0.07, { tip: 'square', ses: 0.03, bas: i * 0.11, f2: 420, hedef: ortamKazanc }); });
   },
+  oyuncak() {
+    // yumuşak oda sesi + ara ara müzik kutusu gibi tek tük notalar
+    surekliGurultu(900, 0.3, 0.025);
+    const notalar = [1047, 1175, 1319, 1568, 1760, 2093, 2349];
+    arada(0.35, 1.1, () => {
+      const f = notalar[(Math.random() * notalar.length) | 0];
+      ton(f, 1.3, { ses: 0.05, hedef: ortamKazanc });
+      ton(f * 2, 0.5, { tip: 'triangle', ses: 0.012, hedef: ortamKazanc });
+    });
+  },
+  lunapark() {
+    // kalabalık uğultusu (iki bant, yavaş dalgalanır) + ara ara zil
+    surekliGurultu(480, 1.2, 0.16, 0.23, 0.07, 'bandpass');
+    surekliGurultu(1100, 1.5, 0.06, 0.37, 0.04, 'bandpass');
+    arada(6, 12, () => { for (let i = 0; i < 3; i++) { ton(1568, 0.9, { ses: 0.04, bas: i * 0.22, hedef: ortamKazanc }); ton(2350, 0.6, { tip: 'triangle', ses: 0.015, bas: i * 0.22, hedef: ortamKazanc }); } });
+    arada(3, 7, () => hisirti(0.5, { frekans: 700 + Math.random() * 600, ses: 0.05, q: 2, hedef: ortamKazanc }));
+  },
   santiye() {
     surekliGurultu(200, 0.5, 0.12);
     arada(1.5, 4, () => { const n = 2 + (Math.random() * 3 | 0); for (let i = 0; i < n; i++) { ton(1900, 0.25, { tip: 'triangle', ses: 0.05, bas: i * 0.28 }); ton(2850, 0.18, { ses: 0.02, bas: i * 0.28 }); } });
   },
 };
 
+function ortamUygula(sure = 0.2) {
+  if (!ac || !ortamKazanc) return;
+  ortamKazanc.gain.cancelScheduledValues(ac.currentTime);
+  ortamKazanc.gain.setTargetAtTime(ortamHedef(), ac.currentTime, sure);
+}
+
 export const Ses = {
   hazirla,
-  set acik(v) { sesAcik = v; if (ortamKazanc) ortamKazanc.gain.value = v ? ortamKazanc.gain.value : 0; },
+  set acik(v) { sesAcik = v; if (ortamKazanc && !v) ortamKazanc.gain.value = 0; },
   get acik() { return sesAcik; },
+  /** müzik için: ses bağlamı ve müziğin bağlanacağı kazanç */
+  baglam() { return ac ? { ac, cikis: muzikKazanc, gurultu } : null; },
+  muzikVar(v) { muzikCaliyor = !!v; ortamUygula(0.4); },
   ortamBaslat(tur) {
     if (!hazirla()) return;
-    this.ortamDur();
+    this.ortamDur(); ortamKisik = false;
     try { (ORTAM[tur] || ORTAM.dalga)(); } catch (e) { /* ses yoksa oyun sürer */ }
     ortamKazanc.gain.cancelScheduledValues(ac.currentTime);
     ortamKazanc.gain.setValueAtTime(0, ac.currentTime);
-    ortamKazanc.gain.linearRampToValueAtTime(sesAcik ? 0.8 : 0, ac.currentTime + 1.2);
+    ortamKazanc.gain.linearRampToValueAtTime(ortamHedef(), ac.currentTime + 1.2);
   },
   ortamDur() {
     ortamZaman.forEach(clearTimeout); ortamZaman = [];
@@ -141,10 +171,7 @@ export const Ses = {
     ortamDugumler = [];
     if (ortamKazanc && ac) ortamKazanc.gain.setValueAtTime(0, ac.currentTime);
   },
-  ortamKis(kis) {
-    if (!ac || !ortamKazanc) return;
-    ortamKazanc.gain.setTargetAtTime(kis ? 0.25 : (sesAcik ? 0.8 : 0), ac.currentTime, 0.2);
-  },
+  ortamKis(kis) { ortamKisik = !!kis; ortamUygula(0.2); },
   tik(son) { ton(son ? 1320 : 880, son ? 0.25 : 0.12, { tip: 'triangle', ses: 0.35 }); },
   geliyor() { hisirti(0.9, { frekans: 2500, f2: 300, ses: 0.18, q: 1.2 }); },
   deklansor() { hisirti(0.06, { frekans: 3000, ses: 0.5, q: 0.5, tip: 'highpass' }); hisirti(0.09, { frekans: 1800, ses: 0.35, bas: 0.07, q: 0.6 }); },
