@@ -19,7 +19,7 @@ const Tel = window.Tel || null;
 const P = new URLSearchParams(location.search);
 const TEST_SN = Number(P.get('sure')) || 0;
 const HATA_GOSTER = P.has('hata');
-const SURUM = '1.1';
+const SURUM = '1.2';
 // Zorluk tablosu (menüden 1-5). Değerleri buradan ayarlamak yeterli.
 //  T0: ilk tur süresi (ms), adim: her turda kısalma (ms), Tmin: en kısa tur
 //  olcek: engel boyu çarpanı, buyume/tavan: her turda boy artışı ve üst sınırı (ekran yüksekliğinin oranı)
@@ -1009,7 +1009,7 @@ function menuyeDon() {
   Muzik.durdur(); Ses.ortamDur();
   yonVer('dik');
   goster('menu');
-  guncellemeBak();
+  ciziminArdindan(() => guvenli(guncellemeBak));
 }
 
 // ------------------------------------------------------------ fotoğraflar
@@ -1090,7 +1090,7 @@ let gPencere = null, gZaman = 0, gKurIstendi = false, gGosterilen = 0, gSonAsama
 function guncellemeBak() {
   if (!Tel || !Tel.guncelDurum || gPencere || durum !== 'menu') return;
   let d; try { d = JSON.parse(Tel.guncelDurum()); } catch (e) { return; }
-  if (d.asama > 0) guncelPencereAc();
+  if (d && d.asama > 0) { try { guncelPencereAc(); } catch (e) { hataYaz('güncelleme: ' + e.message); } }
 }
 function guncelPencereAc() {
   gKurIstendi = false; gGosterilen = 0; gSonAsama = -1;
@@ -1155,9 +1155,10 @@ function guncelTazele() {
 }
 function guncellendiMi() {
   if (!Tel || !Tel.kutla) return;
-  const s = Tel.kutla();
+  let s = '', not = '';
+  try { s = Tel.kutla(); } catch (e) { return; }
   if (!s) return;
-  const not = Tel.kutlaNot ? Tel.kutlaNot() : '';
+  try { not = Tel.kutlaNot ? Tel.kutlaNot() : ''; } catch (e) { not = ''; }
   pencere({
     baslik: 'Güncellendi ✓',
     icerik: `<div class="yuzde" style="color:var(--vurgu)"><small>%</small>100</div><div class="cubuk"><i style="width:100%"></i></div>
@@ -1252,6 +1253,14 @@ function yukHata(adim, baslik, yazi, dugmeYazi, is) {
   const d = $('yukTekrar'); d.textContent = dugmeYazi; d.classList.remove('gizli');
   d.onclick = () => { d.classList.add('gizli'); is(); };
 }
+function guvenli(fn) { try { fn(); } catch (e) { hataYaz('köprü: ' + ((e && e.message) || e)); } }
+/** fn'i ekran bir kez çizildikten sonra çalıştırır (görünmeyen sayfada en geç 600 ms sonra). */
+function ciziminArdindan(fn) {
+  let oldu = false;
+  const bir = () => { if (!oldu) { oldu = true; fn(); } };
+  requestAnimationFrame(() => setTimeout(bir, 0));
+  setTimeout(bir, 600);
+}
 let modelHazir = false;
 async function yukle() {
   yukHataVar = false;
@@ -1292,8 +1301,9 @@ async function yukle() {
   yukYuzde(1);
   setTimeout(() => {
     durum = 'menu'; goster('menu'); menuKur();
-    guncellendiMi();
-    guncellemeBak();
+    // Telefon köprüsüne (Tel) menü ekrana çizildikten SONRA sorulur: köprü yavaş kalsa ya da hata verse bile
+    // yükleme ekranında takılı kalınmaz.
+    ciziminArdindan(() => { guvenli(guncellendiMi); guvenli(guncellemeBak); });
   }, 350);
 }
 window.kameraIzniGeldi = () => { if (durum === 'yukleme' && yukHataVar) { $('yukTekrar').classList.add('gizli'); yukle(); } };
@@ -1311,7 +1321,7 @@ function oneGeldi() {
   uygulamaArkada = false;
   if (!duraklatildi && kameraGerekli()) Ses.ortamKis(false);
   uyanikTut();
-  if (durum === 'menu') guncellemeBak();
+  if (durum === 'menu') guvenli(guncellemeBak);
   if (modelHazir && durum !== 'yukleme') {
     izZaman = performance.now();
     kameraAc().catch((e) => hataYaz('kamera: ' + ((e && e.name) || e)));
@@ -1347,7 +1357,7 @@ $('fotoKapat').onclick = fotoKapat;
 $('fotoKaydet').onclick = () => fotoKaydetListe([fotolar[fotoIndeks]]);
 $('fotoOnceki').onclick = () => fotoAc((fotoIndeks - 1 + fotolar.length) % fotolar.length);
 $('fotoSonraki').onclick = () => fotoAc((fotoIndeks + 1) % fotolar.length);
-setInterval(() => { if (durum === 'menu' && !acikPencere) guncellemeBak(); }, 3000);
+setInterval(() => { if (durum === 'menu' && !acikPencere) guvenli(guncellemeBak); }, 3000);
 
 // ------------------------------------------------------------ başlat
 if (document.fonts && document.fonts.load) { document.fonts.load('700 20px "Space Grotesk"'); document.fonts.load('600 20px Inter'); }
