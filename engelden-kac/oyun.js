@@ -19,7 +19,7 @@ const Tel = window.Tel || null;
 const P = new URLSearchParams(location.search);
 const TEST_SN = Number(P.get('sure')) || 0;
 const HATA_GOSTER = P.has('hata');
-const SURUM = '1.3';
+const SURUM = '1.3.1';
 // Deneme: ?isci=yok (arka işçi kapalı, sayfada çalışır), ?isci=404 (olmayan işçi dosyası), ?olcek=sabit (çözünürlük düşürme kapalı)
 const ISCI_PARAM = P.get('isci');
 const OLCEK_SABIT = P.get('olcek') === 'sabit';
@@ -63,7 +63,8 @@ const OYUN_DURUMLARI = ['kurulum', 'basliyor', 'tur', 'sonuc'];
 
 // Kişi maskesi modeli: "kaliteli" varsayılan; telefon yavaşsa bir kez ölçülür, "hizli"ya geçilir ve hatırlanır.
 // Deneme için: ?model=hizli|kaliteli (zorla), ?esik=N (ölçüm eşiği ms), ?filtre=yok (eski tarayıcı yolu).
-const MODEL_ANAHTAR = `engeldenKac.model.${SURUM}`;
+// anahtar 1.3'te kaldı: 1.3'ün hatırladığı model seçimi 1.3.1'de de geçerli
+const MODEL_ANAHTAR = 'engeldenKac.model.1.3';
 const MODEL_ZORLA = ['hizli', 'kaliteli'].includes(P.get('model')) ? P.get('model') : null;
 const MODEL_ESIK = Number(P.get('esik')) || 55;
 let modelKayitli = null;
@@ -72,7 +73,7 @@ const ILK_MODEL = MODEL_ZORLA || (modelKayitli === 'hizli' ? 'hizli' : 'kaliteli
 // Fotoğraf modeli: ısınma işlerinin süresi (ilki sayılmaz) ?fotoEsik ms'den (250) uzunsa ya da oyunda bir fotoğraf işi
 // süre aşar / sınırın yarısından uzun sürerse kaliteli → hızlı geçilir (bir kez) ve aynı anahtarla hatırlanır.
 const FOTO_ESIK = Number(P.get('fotoEsik')) || 250;
-let fotoModelKarar = !!MODEL_ZORLA || modelKayitli === 'hizli', modelGecBekle = false, modelGecSebep = '';
+let fotoModelKarar = !!MODEL_ZORLA || modelKayitli === 'hizli', modelGecBekle = false, modelGecSebep = '', modelGecDeneme = 0;
 const olcum = { bitti: !!MODEL_ZORLA || modelKayitli === 'hizli' || modelKayitli === 'kaliteli', atla: 12, sayi: 0, toplam: 0, ort: 0, sonuc: modelKayitli || '' };
 
 // ------------------------------------------------------------ ayarlar
@@ -457,7 +458,8 @@ function modelGecisiBak() {
   if (!modelGecBekle || fotoBekle || algi.fotoIsiSuruyor() || !algi.hazir) return;
   modelGecBekle = false;
   algi.modelDegistir('hizli').then((ok) => {
-    if (!ok) return;
+    // geçiş yarıda kaldıysa (ör. o sırada sayfadaki yola geçildi) en çok 3 kez yeniden denenir
+    if (!ok) { if (algi.model === 'kaliteli' && ++modelGecDeneme < 3) modelGecBekle = true; return; }
     olcum.bitti = true; olcum.sonuc = 'hizli';
     if (!MODEL_ZORLA) { try { localStorage.setItem(MODEL_ANAHTAR, 'hizli'); } catch (e) { /* yer yok */ } }
     isinmaBaslat(2, true);
@@ -469,7 +471,8 @@ function besle(now) {
   const imza = RVFC && rvfcCalisiyor ? kareSay : video.currentTime;
   if (imza === sonVideoZaman) return;
   // fotoğraf anına bir işten az kaldıysa yeni iş başlatılmaz: işçi fotoğraf işi için boş olsun
-  if (durum === 'tur' && turBasi + TUR_MS - now < (algi.isMs || 0) * 1.2) return;
+  // (en çok 500 ms: model çok yavaşken bütün tur boyunca vücut noktası kesilmesin)
+  if (durum === 'tur' && turBasi + TUR_MS - now < Math.min(500, (algi.isMs || 0) * 1.2)) return;
   const seg = bolumModu();
   const poz = now - sonPozGonder >= (seg ? 110 : 70);
   if (!seg && !poz) return;

@@ -123,7 +123,10 @@ export class Algi {
   _sonucIsle(r, foto, isinma) {
     if (r.gpu) this.gpu = r.gpu;
     if (r.model) this.model = r.model;
-    if (isinma) return r;   // ısınma işi: istatistiğe girmez
+    if (isinma) {   // ısınma işi: istatistiğe girmez ama süre aşımı hesabına girer (yavaş modelde boşuna süre aşımı olmasın)
+      this.isMs = ust(this.isMs, (r.segMs || 0) + (r.pozMs || 0));
+      return r;
+    }
     if (foto) this.ist.foto++;
     else if (r.seg) { this.ist.seg++; this.ist.segMsTop += r.segMs; this.segMs = ust(this.segMs, r.segMs); }
     if (r.poz && !foto) { this.ist.poz++; this.ist.pozMsTop += r.pozMs; this.pozMs = ust(this.pozMs, r.pozMs); }
@@ -176,12 +179,12 @@ export class Algi {
     if (!this.isciAcik) {
       const ok = await this.C.modelDegistir(model);
       this._bilgiAl(this.C.bilgi());
-      if (ok) this.segMs = null;
+      if (ok) { this.segMs = null; this.isMs = null; }
       return ok;
     }
     if (this._modelBekle) return false;
     return new Promise((ok) => {
-      this._modelBekle = (v) => { if (v) this.segMs = null; ok(v); };
+      this._modelBekle = (v) => { if (v) { this.segMs = null; this.isMs = null; } ok(v); };
       this.isci.postMessage({ tur: 'model', model });
     });
   }
