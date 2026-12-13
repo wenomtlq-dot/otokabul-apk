@@ -85,6 +85,11 @@ export class Cekirdek {
     this.kisi = a.kisi || 3;
     const p = await olustur(PoseLandmarker, fs, this._pozAyar(this.kisi), a.pozBuf);
     this.poz = p.gorev; this.gpu.poz = p.gpu;
+    // fotoğraf için ayrı vücut noktası görevi: tek kare (izleme yok) + her kişi için ayrı siluet. Arka planda kurulur;
+    // hazır olana kadar fotoğraf da normal görevle (siluetsiz) yapılır.
+    this.pozFoto = null;
+    this._fotoPozKur = olustur(PoseLandmarker, fs, { ...this._pozAyar(this.kisi), runningMode: 'IMAGE', outputSegmentationMasks: true }, a.pozBuf)
+      .then((g) => { this.pozFoto = g.gorev; }).catch(() => { this.pozFoto = null; });
     this.filtre = filtreOlc(a.filtre !== false);
     return this.bilgi();
   }
@@ -137,6 +142,7 @@ export class Cekirdek {
   async kisiSayisi(n) {
     this.kisi = Math.max(1, Math.min(5, n));
     try { await this.poz.setOptions({ numPoses: this.kisi }); } catch (e) { /* eski ayar kalır */ }
+    try { if (this.pozFoto) await this.pozFoto.setOptions({ numPoses: this.kisi }); } catch (e) { /* eski ayar kalır */ }
   }
 
   sifirla() { this.kararli = null; this.kRoi = null; }
@@ -240,16 +246,40 @@ export class Cekirdek {
     return { alfa: this.buyukT, golge: this.golgeT };
   }
 
-  /** Kaynaktaki kişilerin vücut noktaları: [[{x,y,v}*33], ...] (0..1 arası, tüm kareye göre). */
-  _noktalar(kare) {
+  /** Kaynaktaki kişilerin vücut noktaları: [[{x,y,v}*33], ...] (0..1 arası, tüm kareye göre).
+   *  foto: tek kare görevi + her kişinin ayrı silueti (varsa). imza: her kişinin giysi rengi ve boyu (kimlik için). */
+  _noktalar(kare, foto, imza, resim) {
     const pw = Math.min(480, kare.width), ph = Math.max(16, Math.round(pw * kare.height / kare.width));
     if (this.pozTuval.width !== pw || this.pozTuval.height !== ph) { this.pozTuval.width = pw; this.pozTuval.height = ph; }
     this.pozC.drawImage(kare, 0, 0, pw, ph);
-    let r;
-    try { r = this.poz.detectForVideo(this.pozTuval, this._ts('pozT')); } catch (e) { this._hata('poz'); throw e; }
+    let r, siluetler = null;
+    const fotoGorev = foto && this.pozFoto;
+    try { r = fotoGorev ? this.pozFoto.detect(this.pozTuval) : this.poz.detectForVideo(this.pozTuval, this._ts('pozT')); } catch (e) { this._hata('poz'); throw e; }
     const sonuc = (r.landmarks || []).map((l) => l.map((p) => ({ x: p.x, y: p.y, v: p.visibility == null ? 1 : p.visibility })));
+    if (fotoGorev && r.segmentationMasks && r.segmentationMasks.length === sonuc.length) {
+      siluetler = r.segmentationMasks.map((m) => kucult(m.getAsFloat32Array(), m.width, m.height, 192));
+    }
+    let imzalar = null;
+    if (imza && sonuc.length) {
+      try { const d = this.pozC.getImageData(0, 0, pw, ph).data; imzalar = sonuc.map((l) => imzaCikar(d, pw, ph, l)); } catch (e) { imzalar = null; }
+    }
+    // kayıt için küçük resim: aynı kareden baş + gövde (sayfaya geç gelen sonuçla canlı görüntü kaymasın)
+    let resimler = null;
+    if (resim && sonuc.length) resimler = sonuc.map((l) => this._kirp(l, pw, ph));
     if (r.close) r.close();
-    return sonuc;
+    return { noktalar: sonuc, siluetler, imzalar, resimler };
+  }
+
+  _kirp(l, pw, ph) {
+    try {
+      const yuz = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => l[i].y), ust = Math.min(...yuz);
+      const omuzX = (l[11].x + l[12].x) / 2, alt = Math.max(l[23].v > 0.4 ? l[23].y : 0, l[24].v > 0.4 ? l[24].y : 0) || Math.max(l[11].y, l[12].y) + 0.3;
+      const hy = Math.max(0.12, (alt - ust) * 1.08) * ph, wx = hy * 0.8, cx = omuzX * pw, y0 = (ust - 0.05) * ph;
+      if (!this.kirpT) { this.kirpT = new OffscreenCanvas(96, 120); this.kirpC = this.kirpT.getContext('2d'); }
+      this.kirpC.fillStyle = '#0B1020'; this.kirpC.fillRect(0, 0, 96, 120);
+      this.kirpC.drawImage(this.pozTuval, cx - wx / 2, y0, wx, hy, 0, 0, 96, 120);
+      return this.kirpT.transferToImageBitmap ? this.kirpT.transferToImageBitmap() : null;
+    } catch (e) { return null; }
   }
 
   /**
@@ -274,10 +304,71 @@ export class Cekirdek {
     }
     if (is.poz && this.poz) {
       const b = performance.now();
-      try { s.poz = this._noktalar(is.kare); } catch (e) { s.hata += ' poz: ' + ((e && e.message) || e); }
+      try {
+        const n = this._noktalar(is.kare, !!is.foto, !!is.imza, !!is.resim && typeof OffscreenCanvas !== 'undefined');
+        s.poz = n.noktalar; s.siluetler = n.siluetler; s.imzalar = n.imzalar; s.resimler = n.resimler;
+      } catch (e) { s.hata += ' poz: ' + ((e && e.message) || e); }
       s.pozMs = performance.now() - b;
     }
     s.model = this.model; s.gpu = { ...this.gpu };
     return s;
   }
+}
+
+/** Float32 maskeyi en çok gw genişliğe küçültür (en yakın komşu): fotoğraf siluetleri küçük taşınsın. */
+function kucult(a, w, h, gw) {
+  if (w <= gw) return { veri: Float32Array.from(a), w, h };
+  const nw = gw, nh = Math.max(1, Math.round(h * gw / w)), o = new Float32Array(nw * nh);
+  for (let y = 0; y < nh; y++) {
+    const sy = ((y + 0.5) * h / nh) | 0;
+    for (let x = 0; x < nw; x++) o[y * nw + x] = a[sy * w + (((x + 0.5) * w / nw) | 0)];
+  }
+  return { veri: o, w: nw, h: nh };
+}
+/** Kimlik imzası: gövde (omuz-kalça dörtgeni) ve bacak (kalça-diz-bilek) renk dağılımı + boy.
+ *  Renk: 12 ton dilimi (doygunlukla ağırlıklı) + 4 renksiz dilim (siyah / koyu / açık / beyaz) → ışığa dayanıklı. */
+function renkKutusu(d, pw, ph, noktalar) {
+  const h = new Float32Array(16);
+  let top = 0;
+  for (const [x, y] of noktalar) {
+    const px = Math.round(x * pw), py = Math.round(y * ph);
+    if (px < 0 || py < 0 || px >= pw || py >= ph) continue;
+    const i = (py * pw + px) * 4, r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), v = mx, sat = mx ? (mx - mn) / mx : 0;
+    if (sat < 0.22 || v < 0.16) { h[12 + Math.min(3, (v * 4) | 0)] += 1; top += 1; continue; }
+    let hue;
+    if (mx === r) hue = ((g - b) / (mx - mn)) % 6; else if (mx === g) hue = (b - r) / (mx - mn) + 2; else hue = (r - g) / (mx - mn) + 4;
+    hue = (hue < 0 ? hue + 6 : hue) / 6;
+    const w = 0.5 + 0.5 * sat;
+    h[Math.min(11, (hue * 12) | 0)] += w; top += w;
+  }
+  if (top < 6) return null;
+  for (let i = 0; i < 16; i++) h[i] /= top;
+  return Array.from(h);
+}
+function imzaCikar(d, pw, ph, l) {
+  const vis = (i) => l[i].v > 0.4;
+  let govde = null, bacak = null;
+  if (vis(11) && vis(12) && (vis(23) || vis(24))) {
+    const a = l[11], b = l[12], c = vis(24) ? l[24] : l[23], e = vis(23) ? l[23] : l[24], nokta = [];
+    for (let i = 1; i < 8; i++) for (let j = 1; j < 8; j++) {
+      const s = 0.1 + i * 0.1, t = 0.1 + j * 0.1;
+      const ux = a.x + (b.x - a.x) * s, uy = a.y + (b.y - a.y) * s, dx = e.x + (c.x - e.x) * s, dy = e.y + (c.y - e.y) * s;
+      nokta.push([ux + (dx - ux) * t, uy + (dy - uy) * t]);
+    }
+    govde = renkKutusu(d, pw, ph, nokta);
+  }
+  const bn = [];
+  for (const [k, d2, bi] of [[23, 25, 27], [24, 26, 28]]) {
+    if (!vis(k) || !vis(d2)) continue;
+    const yollar = [[l[k], l[d2]]]; if (vis(bi)) yollar.push([l[d2], l[bi]]);
+    for (const [p, q] of yollar) for (let i = 1; i < 8; i++) { const t = i / 8; bn.push([p.x + (q.x - p.x) * t, p.y + (q.y - p.y) * t]); }
+  }
+  if (bn.length) bacak = renkKutusu(d, pw, ph, bn);
+  // boy: baştan (yüz noktaları) ayak bileğine; bilek görünmüyorsa kalçaya kadar ve "tam" değil
+  const bas = Math.min(...[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => l[i].y));
+  const tam = vis(27) || vis(28);
+  const alt = tam ? Math.max(vis(27) ? l[27].y : 0, vis(28) ? l[28].y : 0) : Math.max(l[23].y, l[24].y);
+  const omuz = vis(11) && vis(12) ? Math.hypot((l[11].x - l[12].x) * pw / ph, l[11].y - l[12].y) : 0;
+  return { govde, bacak, boy: Math.max(0, alt - bas), tam, omuz };
 }

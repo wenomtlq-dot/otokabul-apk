@@ -160,6 +160,7 @@ svg { display: block; }
 .kur-alt > * { pointer-events: auto; }
 .kur-alt .dugme { height: 44px; font-size: 15px; background: rgba(11,16,32,0.82); border: 1px solid rgba(255,255,255,0.12); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .kur-alt .dugme svg { width: 18px; height: 18px; }
+.kur-alt .dugme.ana { background: linear-gradient(180deg, #5EEAD4, var(--vurgu)); color: #062033; border-color: transparent; }
 .kur-alt .oyuncu-cipleri { justify-content: center; padding: 6px; border-radius: 999px; }
 .kur-sag { display: flex; gap: 8px; }
 .kur-alt .dugme.iki-satir { padding: 0 14px 0 12px; }
@@ -193,6 +194,33 @@ svg { display: block; }
 .kur-gecikme button { height: 30px; padding: 0 11px; border-radius: 999px; font-weight: 700; font-size: 13px; color: #CBD5E1; border: 1px solid rgba(255,255,255,0.12); }
 .kur-gecikme button[aria-pressed="true"] { background: var(--vurgu); color: #062033; border-color: var(--vurgu); }
 #kurAyar { width: 44px; padding: 0; }
+.kur-ayak { color: #FDE68A !important; font-weight: 700; }
+.cip { cursor: pointer; }
+.cip.resimli { padding-left: 3px; }
+.cip img { width: 30px; height: 36px; border-radius: 8px; object-fit: cover; border: 1px solid var(--cizgi); }
+.cip-ad { font-size: 11px; color: var(--soluk); }
+.sira-resim { width: 40px; height: 48px; border-radius: 10px; object-fit: cover; border: 2px solid; flex: none; }
+/* oyuncu kaydı: televizyondan, odanın öbür ucundan okunacak kadar büyük */
+#kayit { z-index: 25; pointer-events: none; }
+#kayit > * { pointer-events: auto; }
+.kayit-ust { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: min(720px, calc(100vw - 24px)); padding: 10px 18px 12px; display: flex; flex-direction: column; gap: 6px; text-align: center; }
+.kayit-ust h2 { margin: 0; font-family: var(--bas); font-size: clamp(22px, 6.2vh, 34px); line-height: 1.15; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.kayit-ust h2 .no { width: 1.15em; height: 1.15em; font-size: inherit; }
+.kayit-ust p { margin: 0; font-size: clamp(14px, 4vh, 19px); font-weight: 700; color: #A5F3FC; }
+.kayit-ust small { font-size: 11.5px; color: #CBD5E1; }
+.kayit-ust .cubuk { height: 12px; }
+.kayit-slotlar { position: absolute; left: 50%; transform: translateX(-50%); bottom: 66px; display: flex; gap: 10px; pointer-events: auto; }
+.kayit-slot { display: flex; gap: 8px; align-items: center; padding: 6px 10px 6px 6px; border-radius: 14px; background: rgba(11,16,32,0.85); border: 1px solid rgba(255,255,255,0.12); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.kayit-slot.simdi { border-color: var(--r); box-shadow: 0 0 0 2px color-mix(in srgb, var(--r) 45%, transparent), 0 0 18px color-mix(in srgb, var(--r) 40%, transparent); }
+.kayit-resim { width: 46px; height: 56px; border-radius: 10px; overflow: hidden; background: #0E1530; border: 1px solid var(--cizgi); color: #475569; display: flex; align-items: center; justify-content: center; }
+.kayit-resim img { width: 100%; height: 100%; object-fit: cover; }
+.kayit-resim svg { width: 30px; height: 30px; }
+.kayit-slot.tamam .kayit-resim { border-color: var(--r); }
+.kayit-bilgi { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; }
+.kayit-bilgi b { display: flex; align-items: center; gap: 6px; font-size: 13.5px; }
+.kayit-bilgi b .no { width: 20px; height: 20px; font-size: 11px; }
+.kayit-seviye { font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--z) 60%, transparent); color: var(--z); }
+.kayit-yeniden { font-size: 11.5px; font-weight: 600; color: #A5F3FC; padding: 2px 0; }
 /* kamera ayarları */
 #kamAyar { z-index: 70; padding: 12px calc(12px + var(--sr)) 12px calc(12px + var(--sl)); gap: 12px; }
 #kamAyar.acik { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); }
@@ -408,9 +436,28 @@ svg { display: block; }
   </div>
 </section>
 
+<!-- OYUNCU KAYDI: her oyuncu tek başına geçer, kendiliğinden çekilir -->
+<section id="kayit" class="ekran">
+  <div class="kayit-ust hud-kutu">
+    <div class="ust-yazi">Oyuncu kaydı</div>
+    <h2 id="kayitBaslik">1. oyuncu kameranın karşısına geçsin</h2>
+    <p id="kayitAlt">Kameranın karşısına geçin, boydan görünün.</p>
+    <div class="cubuk"><i id="kayitCubuk" style="transition:width .12s"></i></div>
+    <small>Tek başınıza, kıpırdamadan durun: kendiliğinden çekilir. Numaranız oyun boyunca giysinizden ve boyunuzdan tanınır.</small>
+  </div>
+  <div class="kayit-slotlar" id="kayitSlotlar"></div>
+  <div class="kur-alt">
+    <button class="dugme" id="kayitGeri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Geri</button>
+    <div class="kur-sag">
+      <button class="dugme" id="kayitAtla" type="button">Kayıtsız devam</button>
+      <button class="dugme ana" id="kayitSimdi" type="button">Şimdi çek</button>
+    </div>
+  </div>
+</section>
+
 <!-- KURULUM: canlı kamera, örnek engeller, BAŞLAT -->
 <section id="kurulum" class="ekran">
-  <div class="kur-ust hud-kutu"><b id="kurBaslik">Kameranın karşısına geçin</b><span>Telefonu yan çevirip dik koy. 2-3 adım geri çekilin, herkes boydan görünsün.</span><span id="kurDurdur" class="kur-durdur"></span><div class="oyuncu-cipleri kur-cipler" id="kurCipler"></div></div>
+  <div class="kur-ust hud-kutu"><b id="kurBaslik">Kameranın karşısına geçin</b><span>Telefonu yan çevirip dik koy. 2-3 adım geri çekilin, herkes boydan görünsün.</span><span id="kurDurdur" class="kur-durdur"></span><span id="kurAyak" class="kur-ayak gizli">Ayaklar görünmüyor — telefonu biraz geri ya da yukarı alın.</span><div class="oyuncu-cipleri kur-cipler" id="kurCipler"></div></div>
   <button class="baslat-dugme" id="baslat" type="button"><svg viewBox="0 0 24 24" fill="#062033" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>BAŞLAT</button>
   <div class="kur-gecikme hud-kutu" id="kurGecikme"><span>Başlama</span><button type="button" data-v="3">3 sn</button><button type="button" data-v="5">5 sn</button><button type="button" data-v="10">10 sn</button><button type="button" data-v="20">20 sn</button></div>
   <div class="kur-alt">
