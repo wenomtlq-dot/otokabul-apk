@@ -183,6 +183,44 @@ svg { display: block; }
 .cip .no { width: 22px; height: 22px; font-size: 12px; }
 #buyukSayac { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; pointer-events: none; font-family: var(--bas); font-weight: 700; font-size: min(34vh, 200px); color: #fff; text-shadow: 0 0 30px rgba(34,211,238,0.8), 0 6px 0 rgba(11,16,32,0.6); }
 #buyukSayac.kucuk { font-size: min(18vh, 110px); }
+/* başlama geri sayımı: odanın öbür ucundan okunacak kadar büyük, koyu kenarlı */
+#buyukSayac.dev { font-size: min(68vh, 420px); -webkit-text-stroke: 6px rgba(11,16,32,0.8); paint-order: stroke fill; text-shadow: 0 0 40px rgba(34,211,238,0.9), 0 10px 0 rgba(11,16,32,0.55); }
+#buyukSayac.dev.kucuk { font-size: min(30vh, 200px); }
+.kur-cipler { justify-content: center; margin-top: 4px; }
+.kur-cipler .cip { padding: 3px 10px 3px 3px; font-size: 12px; }
+.kur-gecikme { position: absolute; left: 50%; top: calc(60% + 52px); transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 12px; border-radius: 999px; }
+.kur-gecikme span { font-size: 12.5px; color: #CBD5E1; font-weight: 600; margin-right: 2px; }
+.kur-gecikme button { height: 30px; padding: 0 11px; border-radius: 999px; font-weight: 700; font-size: 13px; color: #CBD5E1; border: 1px solid rgba(255,255,255,0.12); }
+.kur-gecikme button[aria-pressed="true"] { background: var(--vurgu); color: #062033; border-color: var(--vurgu); }
+#kurAyar { width: 44px; padding: 0; }
+/* kamera ayarları */
+#kamAyar { z-index: 70; padding: 12px calc(12px + var(--sr)) 12px calc(12px + var(--sl)); gap: 12px; }
+#kamAyar.acik { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); }
+.ka-onizleme { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #000; min-height: 0; }
+#kaTuval { width: 100%; height: 100%; display: block; }
+.ka-bilgi { position: absolute; left: 10px; bottom: 10px; padding: 6px 12px; border-radius: 999px; background: rgba(11,16,32,0.85); border: 1px solid rgba(34,211,238,0.4); font-size: 13px; font-weight: 700; color: #E0F2FE; display: flex; align-items: center; gap: 8px; }
+.ka-bilgi .cubuk { width: 70px; height: 6px; }
+.ka-panel { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; min-height: 0; }
+.ka-ust { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ka-ust h2 { margin: 2px 0 0; font-family: var(--bas); font-size: 20px; }
+.ka-ust .dugme { height: 40px; padding: 0 16px; font-size: 15px; }
+.ka-panel .etiket { margin-bottom: 5px; }
+.secenek.iki { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.secenek.dort { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+.ka-panel .secenek button { height: 36px; font-size: 13px; }
+.ka-satir { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; color: #D7DEEA; }
+.ka-satir .secenek { min-width: 150px; }
+#kaLens { grid-auto-flow: column; grid-template-columns: none; }
+#kaLens button { padding: 0 10px; }
+.ka-not { margin-top: 4px; font-size: 11.5px; line-height: 14px; color: var(--soluk); }
+.ka-not:empty { display: none; }
+.ka-not.uyari { color: #FDE68A; }
+/* ortada kısa bildirim (ör. kamera istenen ayarla açılamadı) */
+#ortaBildir { position: fixed; inset: 0; z-index: 96; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+#ortaBildir .kart { width: min(400px, 86vw); padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; text-align: center; animation: belir .25s ease-out; }
+#ortaBildir b { font-family: var(--bas); font-size: 18px; }
+#ortaBildir span { color: var(--soluk); font-size: 13.5px; }
+#obCubuk { animation: dolma 3.2s linear forwards; }
 #buyukSayac span { animation: sayacVur .9s ease-out both; }
 @keyframes sayacVur { 0% { transform: scale(1.6); opacity: 0; } 25% { transform: scale(1); opacity: 1; } 80% { opacity: 1; } 100% { transform: scale(0.85); opacity: 0; } }
 
@@ -258,6 +296,8 @@ svg { display: block; }
   #sonuc .sag { flex: none; padding: 14px; }
   #fotolar { flex: none; grid-template-rows: repeat(2, 31vw); }
   #hizYazi { position: static; order: 9; padding: 0 4px 4px; }
+  #kamAyar.acik { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
+  .ka-onizleme { aspect-ratio: 16 / 9; }
   .sonuc-dugmeler { margin-top: 4px; }
   #fotoBuyuk .ust-dugmeler { top: calc(12px + env(safe-area-inset-top, 0px)); }
 }
@@ -347,7 +387,7 @@ svg { display: block; }
       <div class="zorluk-aciklama" id="zorlukAciklama"></div></div>
   </div>
   <div id="baslaKutu">
-    <button type="button" id="kameraDugme" class="ikon-dugme" aria-label="Ön kamera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><path d="M9.5 13.5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0"/></svg><i>ön</i></button>
+    <button type="button" id="kameraDugme" class="ikon-dugme" aria-label="Kamera ayarları"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><path d="M9.5 13.5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0"/></svg><i>kamera</i></button>
     <button type="button" id="sesDugme" class="ikon-dugme" aria-label="Ses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="dalga" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="carpi" d="M16.5 9.5l5 5M21.5 9.5l-5 5" style="display:none"/></svg><i>ses</i></button>
     <button class="dugme ana" id="basla" type="button">BAŞLA</button>
   </div>
@@ -370,14 +410,16 @@ svg { display: block; }
 
 <!-- KURULUM: canlı kamera, örnek engeller, BAŞLAT -->
 <section id="kurulum" class="ekran">
-  <div class="kur-ust hud-kutu"><b id="kurBaslik">Kameranın karşısına geçin</b><span>Telefonu yan çevirip dik koy. 2-3 adım geri çekilin, herkes boydan görünsün.</span><span id="kurDurdur" class="kur-durdur"></span></div>
+  <div class="kur-ust hud-kutu"><b id="kurBaslik">Kameranın karşısına geçin</b><span>Telefonu yan çevirip dik koy. 2-3 adım geri çekilin, herkes boydan görünsün.</span><span id="kurDurdur" class="kur-durdur"></span><div class="oyuncu-cipleri kur-cipler" id="kurCipler"></div></div>
   <button class="baslat-dugme" id="baslat" type="button"><svg viewBox="0 0 24 24" fill="#062033" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>BAŞLAT</button>
+  <div class="kur-gecikme hud-kutu" id="kurGecikme"><span>Başlama</span><button type="button" data-v="3">3 sn</button><button type="button" data-v="5">5 sn</button><button type="button" data-v="10">10 sn</button><button type="button" data-v="20">20 sn</button></div>
   <div class="kur-alt">
     <button class="dugme" id="kurGeri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Geri</button>
-    <div class="oyuncu-cipleri hud-kutu" id="kurCipler"></div>
     <div class="kur-sag">
     <button class="dugme iki-satir" id="kurArka" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="8.5" r="1.6"/></svg><span><small>Arka plan</small><b>Düz kamera</b></span></button>
     <button class="dugme" id="kurKamera" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><path d="M9 13.5h6M13 11.5l2 2-2 2"/></svg><span>Ön kamera</span></button>
+    <button class="dugme iki-satir" id="kurAyna" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/></svg><span><small>Sağ-sol çevir</small><b>Açık</b></span></button>
+    <button class="dugme" id="kurAyar" type="button" aria-label="Kamera ayarları"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
   </div>
 </section>
@@ -391,6 +433,24 @@ svg { display: block; }
   </div>
 </section>
 <div id="buyukSayac" class="gizli"></div>
+
+<!-- KAMERA AYARLARI (menüden ve kurulum ekranından) -->
+<section id="kamAyar" class="ekran izgara-zemin" role="dialog" aria-label="Kamera ayarları">
+  <div class="kart ka-onizleme"><canvas id="kaTuval"></canvas><div class="ka-bilgi" id="kaBilgi"></div></div>
+  <div class="kart ka-panel">
+    <div class="ka-ust"><div><div class="ust-yazi">Ayarlar</div><h2>Kamera ayarları</h2></div><button class="dugme ana" id="kaKapat" type="button">Tamam</button></div>
+    <div><div class="etiket">Kamera</div><div class="secenek iki" id="kaKamera"><button type="button" data-v="user">Ön kamera</button><button type="button" data-v="environment">Arka kamera</button></div></div>
+    <div><div class="etiket">Görüntü kalitesi</div><div class="secenek dort" id="kaKalite"><button type="button" data-v="oto">Otomatik</button><button type="button" data-v="hd">HD</button><button type="button" data-v="fhd">Full HD</button><button type="button" data-v="max">En yüksek</button></div><div class="ka-not" id="kaKaliteNot"></div></div>
+    <div><div class="etiket">Kare hızı</div><div class="secenek iki" id="kaFps"><button type="button" data-v="30">30 kare</button><button type="button" data-v="60">60 kare</button></div><div class="ka-not" id="kaFpsNot"></div></div>
+    <div><div class="etiket">Geniş açı</div>
+      <div class="ka-satir" id="kaZoomSatir"><span>En geniş yakınlaştırma</span><div class="secenek iki" id="kaZoom"><button type="button" data-v="1">Açık</button><button type="button" data-v="0">Kapalı</button></div></div>
+      <div class="ka-satir" id="kaLensSatir"><span>Lens</span><div class="secenek" id="kaLens"></div></div>
+      <div class="ka-satir"><span>Tam görüntü (kırpmadan)</span><div class="secenek iki" id="kaTam"><button type="button" data-v="1">Açık</button><button type="button" data-v="0">Kapalı</button></div></div>
+      <div class="ka-not" id="kaGenisNot"></div></div>
+    <div class="ka-satir"><span>Sağ-sol çevir</span><div class="secenek iki" id="kaAyna"><button type="button" data-v="1">Açık</button><button type="button" data-v="0">Kapalı</button></div></div>
+  </div>
+</section>
+<div id="ortaBildir" class="gizli" role="status"><div class="kart"><b id="obBaslik"></b><span id="obAlt"></span><div class="cubuk"><i id="obCubuk"></i></div></div></div>
 
 <!-- SONUÇ -->
 <section id="sonuc" class="ekran izgara-zemin">

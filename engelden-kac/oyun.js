@@ -19,7 +19,7 @@ const Tel = window.Tel || null;
 const P = new URLSearchParams(location.search);
 const TEST_SN = Number(P.get('sure')) || 0;
 const HATA_GOSTER = P.has('hata');
-const SURUM = '1.3.1';
+const SURUM = '1.4';
 // Deneme: ?isci=yok (arka işçi kapalı, sayfada çalışır), ?isci=404 (olmayan işçi dosyası), ?olcek=sabit (çözünürlük düşürme kapalı)
 const ISCI_PARAM = P.get('isci');
 const OLCEK_SABIT = P.get('olcek') === 'sabit';
@@ -55,7 +55,6 @@ let Z = ZORLUK[3];
 // Fotoğraf (sonuç) süresi R = 1 sn + (T - 1 sn) x 0,7, 0,9 ile 2,6 sn arasında.
 const turSuresi = (n) => Math.max(Z.Tmin, Z.T0 - Z.adim * (n - 1));
 const sonucSuresi = (T) => Math.max(900, Math.min(2600, 1000 + (T - 1000) * 0.7));
-const BASLA_MS = 5000;                     // BAŞLAT'tan sonra yerine geçme süresi
 const FOTO_ILK = 12, FOTO_EN_FAZLA = 40;   // ilk 12 tur hep, sonra her 3 turda bir; en çok 40 fotoğraf
 let TUR_MS = 3000, SONUC_MS = 2400;
 const ISKELET = [[11, 12], [11, 23], [12, 24], [23, 24], [11, 13], [13, 15], [12, 14], [14, 16], [23, 25], [25, 27], [24, 26], [26, 28], [27, 31], [28, 32], [0, 11], [0, 12], [15, 19], [16, 20]];
@@ -79,10 +78,37 @@ const olcum = { bitti: !!MODEL_ZORLA || modelKayitli === 'hizli' || modelKayitli
 // ------------------------------------------------------------ ayarlar
 const AYAR = 'engeldenKac.ayar';
 // arkaPlan: 'kamera' (düz kamera, varsayılan) | 'bolum' (arka plan bölümün resmine döner)
-const ayar = { sure: 3, oyuncu: 2, bolum: 'sahil', kamera: 'user', ses: true, zorluk: 3, arkaPlan: 'kamera' };
+// gecikme: BAŞLAT'tan sonra oyunun başlamasına kalan saniye (3/5/10/20). kam: her kamera için ayrı kamera ayarları.
+const ayar = { sure: 3, oyuncu: 2, bolum: 'sahil', kamera: 'user', ses: true, zorluk: 3, arkaPlan: 'kamera', gecikme: 3, kam: {} };
 try { Object.assign(ayar, JSON.parse(localStorage.getItem(AYAR) || '{}')); } catch (e) { /* ilk açılış */ }
 if (!ZORLUK[ayar.zorluk]) ayar.zorluk = 3;
 if (ayar.arkaPlan !== 'kamera' && ayar.arkaPlan !== 'bolum') ayar.arkaPlan = 'kamera';
+if (![3, 5, 10, 20].includes(ayar.gecikme)) ayar.gecikme = 3;
+// ---- kamera ayarları (ön ve arka kamera için ayrı ayrı hatırlanır)
+// kalite: görüntünün çizildiği tuvalin ve kameradan istenen görüntünün boyu. Algılama her zaman küçük karelerle çalışır.
+//  oto: 1.3'teki gibi (1280×720 istenir, tuval en çok 1100 px, yavaşsa kendiliğinden 900/760'a iner)
+//  hd / fhd / max: seçilen boy korunur; yalnızca çizim 3 sn boyunca 15 kare/sn'nin altına düşerse ortada bir uyarıyla bir basamak iner.
+const KALITE = {
+  oto: { ad: 'Otomatik', w: 1280, h: 720, tuval: 1100, dpr: 2 },
+  hd: { ad: 'HD', w: 1280, h: 720, tuval: 1280, dpr: 4 },
+  fhd: { ad: 'Full HD', w: 1920, h: 1080, tuval: 1920, dpr: 4 },
+  max: { ad: 'En yüksek', w: 4096, h: 2160, tuval: 2560, dpr: 4, enFazla: true },
+};
+// Varsayılan Full HD (iki kamerada da): 1.3'ten belirgin keskin, orta telefonlarda da akıcı.
+// Ayna: ön kamera aynalı (kişi kendini aynadaki gibi görür), arka kamera aynasız (1.3.1 de böyleydi).
+const KAM_VARSAYILAN = {
+  user: { kalite: 'fhd', fps: 30, zoom: true, lens: '', tam: false, ayna: true },
+  environment: { kalite: 'fhd', fps: 30, zoom: true, lens: '', tam: false, ayna: false },
+};
+if (!ayar.kam || typeof ayar.kam !== 'object') ayar.kam = {};
+for (const y of ['user', 'environment']) {
+  const v = Object.assign({}, KAM_VARSAYILAN[y], ayar.kam[y] || {});
+  if (!KALITE[v.kalite]) v.kalite = 'fhd';
+  if (v.fps !== 30 && v.fps !== 60) v.fps = 30;
+  ayar.kam[y] = v;
+}
+if (ayar.kamera !== 'user' && ayar.kamera !== 'environment') ayar.kamera = 'user';
+const ka = () => ayar.kam[ayar.kamera];
 const bolumModu = () => ayar.arkaPlan === 'bolum';
 const ARKA = {
   kamera: { ad: 'Düz kamera', yazi: 'Odanız olduğu gibi görünür, engeller üstüne gelir. En akıcısı.' },
@@ -153,10 +179,18 @@ function bildir(yazi, ms = 2600) {
 }
 
 // ------------------------------------------------------------ boyut ve görüntü dönüşümü
+/** Tuvalin üst sınırı: Otomatikte 1100/900/760; seçilen kalitede o kalitenin boyu (acil düşüşte %75, %55). */
+function tuvalSiniri() {
+  const q = KALITE[ka().kalite];
+  if (ka().kalite === 'oto') return OLCEKLER[olcekNo];
+  return Math.round(q.tuval * [1, 0.75, 0.55][acilNo]);
+}
+let acilNo = 0;   // seçilen kalitede, çizim çok yavaşsa (uyarıyla) yapılan düşüş basamağı
 function boyutla() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const q = KALITE[ka().kalite];
+  const dpr = Math.min(window.devicePixelRatio || 1, q.dpr);   // tuval ekranın gerçek piksellerine kadar (kaliteye göre sınırlı)
   let w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
-  const enFazla = OLCEKLER[olcekNo];
+  const enFazla = tuvalSiniri();
   if (w > enFazla) { h = Math.round(h * enFazla / w); w = enFazla; }
   else if (h > enFazla) { w = Math.round(w * enFazla / h); h = enFazla; }
   yanCevirBak();
@@ -171,14 +205,15 @@ function arkaYenile() { arkaT = arkaPlanTuvali(bolum, W, H); }
 // Videonun boyutu her karede yeniden okunur (ekran dönünce kamera görüntüsü de dönebilir).
 function kapsa() {
   const vw = video.videoWidth || 1280, vh = video.videoHeight || 720;
-  const s = Math.max(W / vw, H / vh);
-  return { vw, vh, s, ox: (W - vw * s) / 2, oy: (H - vh * s) / 2, ayna: ayar.kamera === 'user' };
+  // tam: kırpmadan tüm kamera görüntüsü (kenarlarda boşluk kalabilir); değilse ekranı doldurur (kenarlar kırpılır)
+  const s = ka().tam ? Math.min(W / vw, H / vh) : Math.max(W / vw, H / vh);
+  return { vw, vh, s, ox: (W - vw * s) / 2, oy: (H - vh * s) / 2, ayna: !!ka().ayna };
 }
 const KAP = { vw: 0, vh: 0, s: 1, ox: 0, oy: 0, ayna: false };
 /** Her ekran karesinde çağrılan, nesne oluşturmayan kapsa(). */
 function kapsaAnlik() {
-  const vw = video.videoWidth || 1280, vh = video.videoHeight || 720, s = Math.max(W / vw, H / vh);
-  KAP.vw = vw; KAP.vh = vh; KAP.s = s; KAP.ox = (W - vw * s) / 2; KAP.oy = (H - vh * s) / 2; KAP.ayna = ayar.kamera === 'user';
+  const vw = video.videoWidth || 1280, vh = video.videoHeight || 720, s = ka().tam ? Math.min(W / vw, H / vh) : Math.max(W / vw, H / vh);
+  KAP.vw = vw; KAP.vh = vh; KAP.s = s; KAP.ox = (W - vw * s) / 2; KAP.oy = (H - vh * s) / 2; KAP.ayna = !!ka().ayna;
   return KAP;
 }
 function kapsaCiz(c, kaynak, k) {
@@ -274,17 +309,33 @@ function kameraKapat() {
   try { video.srcObject = null; } catch (e) { /* yok */ }
   kisiTemizle();
 }
+// ---- kamera açma: istenen ayar açılmazsa adım adım geri çekilir (asla siyah ekran kalmaz)
+let kameraBilgi = { w: 0, h: 0, fps: 0, zoom: null, zoomVar: false, lensler: [], adim: '', geri: '' };
+function kisitlar() {
+  const a = ka(), q = KALITE[a.kalite];
+  const temel = a.lens ? { deviceId: { exact: a.lens } } : { facingMode: ayar.kamera };
+  const boy = { width: { ideal: q.w }, height: { ideal: q.h } };
+  const liste = [{ ad: '', k: { ...temel, ...boy, frameRate: { ideal: a.fps }, ...(a.zoom ? { zoom: true } : {}) } }];
+  if (a.zoom) liste.push({ ad: 'yakınlaştırma ayarı olmadan', k: { ...temel, ...boy, frameRate: { ideal: a.fps } } });
+  if (a.fps !== 30) liste.push({ ad: '30 kare', k: { ...temel, ...boy, frameRate: { ideal: 30 } } });
+  if (q.w > 1280) liste.push({ ad: '1280×720', k: { ...temel, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } } });
+  if (a.lens) liste.push({ ad: 'varsayılan lens', k: { facingMode: ayar.kamera, width: { ideal: 1280 }, height: { ideal: 720 } } });
+  liste.push({ ad: 'kendi ayarı', k: { facingMode: ayar.kamera } });
+  liste.push({ ad: 'herhangi bir kamera', k: true });
+  return liste;
+}
 async function kameraAcIc() {
   kameraKapat();
   kameraSonAcma = performance.now(); kareBekleniyor = true; rvfcCalisiyor = false;
   const dene = async (kisit) => navigator.mediaDevices.getUserMedia({ audio: false, video: kisit });
-  let yeni;
-  try {
-    yeni = await dene({ facingMode: ayar.kamera, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } });
-  } catch (e) {
-    if (e && e.name === 'NotAllowedError') { kameraHata = e.name; throw e; }
-    try { yeni = await dene({ facingMode: ayar.kamera }); } catch (e2) { kameraHata = (e2 && e2.name) || 'hata'; throw e2; }
+  let yeni = null, sonHata = null, adim = '';
+  for (const d of kisitlar()) {
+    try { yeni = await dene(d.k); adim = d.ad; break; } catch (e) {
+      sonHata = e;
+      if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) break;   // izin yoksa başka ayar denemenin anlamı yok
+    }
   }
+  if (!yeni) { kameraHata = (sonHata && sonHata.name) || 'hata'; throw sonHata || new Error('kamera açılamadı'); }
   if (uygulamaArkada) { yeni.getTracks().forEach((t) => t.stop()); return; }   // bu arada arkaya gittiyse
   akis = yeni; kameraHata = '';
   const iz = akis.getVideoTracks()[0];
@@ -297,6 +348,7 @@ async function kameraAcIc() {
       sessizZaman = setTimeout(() => { if (bu() && iz.muted) kameraKurtar('sessiz'); }, 1500);
     });
     iz.addEventListener('unmute', () => { if (bu()) clearTimeout(sessizZaman); });
+    await kameraIncele(iz);
   }
   video.srcObject = akis;
   await video.play().catch(() => {});
@@ -304,7 +356,45 @@ async function kameraAcIc() {
   kisiTemizle(); izVt = video.currentTime; izZaman = performance.now();
   rvfcKur();
   isinmaBaslat(2, true);   // kamera yeniden açıldı: fotoğraf yolu yeniden ısınsın
+  kameraBilgiYenile(iz);
+  kameraBilgi.adim = adim;
+  if (adim && adim !== kameraBilgi.geri) ortaBildir('Kamera istenen ayarla açılamadı', `Daha düşük ayarla açıldı: ${kameraYazi()}`);
+  kameraBilgi.geri = adim;
+  boyutla();
+  kamAyarYaz();
 }
+/** Açılan kameranın yapabildiklerine bakar: en yüksek boy (En yüksek seçiliyse), en geniş yakınlaştırma, lensler. */
+async function kameraIncele(iz) {
+  const a = ka();
+  let yet = {};
+  try { yet = iz.getCapabilities ? iz.getCapabilities() : {}; } catch (e) { yet = {}; }
+  // En yüksek: kameranın verebildiği en büyük boy
+  if (a.kalite === 'max' && yet.width && yet.width.max) {
+    const s = iz.getSettings();
+    if (yet.width.max > (s.width || 0) + 64) {
+      try { await iz.applyConstraints({ width: { ideal: yet.width.max }, height: { ideal: yet.height && yet.height.max }, frameRate: { ideal: a.fps } }); } catch (e) { /* olmadı, açık olanla devam */ }
+    }
+  }
+  kameraBilgi.zoomVar = !!(yet.zoom && yet.zoom.max > yet.zoom.min);
+  kameraBilgi.fpsEnFazla = yet.frameRate && yet.frameRate.max ? Math.round(yet.frameRate.max) : 0;
+  if (a.zoom && kameraBilgi.zoomVar) {
+    try { await iz.applyConstraints({ advanced: [{ zoom: yet.zoom.min }] }); } catch (e) { /* desteklenmiyor */ }
+  }
+  try {
+    const cihazlar = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'videoinput');
+    const kelime = ayar.kamera === 'user' ? /front|ön|selfie|user/i : /back|rear|arka|environment/i;
+    const yonlu = cihazlar.filter((d) => kelime.test(d.label));
+    kameraBilgi.lensler = (yonlu.length ? yonlu : cihazlar).map((d) => d.deviceId).filter(Boolean);
+  } catch (e) { kameraBilgi.lensler = []; }
+}
+function kameraBilgiYenile(iz) {
+  iz = iz || (akis && akis.getVideoTracks()[0]);
+  if (!iz) return;
+  const s = iz.getSettings ? iz.getSettings() : {};
+  kameraBilgi.w = s.width || video.videoWidth; kameraBilgi.h = s.height || video.videoHeight;
+  kameraBilgi.fps = Math.round(s.frameRate || 0); kameraBilgi.zoom = s.zoom != null ? s.zoom : null;
+}
+const kameraYazi = () => `${kameraBilgi.w || video.videoWidth}×${kameraBilgi.h || video.videoHeight}${kameraBilgi.fps ? ` · ${kameraBilgi.fps} kare` : ''}`;
 /** Aynı anda birden fazla açma isteği gelirse sıraya koyar (yarış olmaz). */
 function kameraAc() {
   if (kameraSira) return kameraSira;
@@ -367,8 +457,13 @@ function eslestir(ozetler, now) {
   const maliyet = (i, d) => {
     const o = oyuncular[i];
     if (!o.merkez) return W * 0.25;
-    const m = Math.hypot(o.merkez.x - ozetler[d].merkez.x, o.merkez.y - ozetler[d].merkez.y);
-    return now - o.gorulme > 2500 ? m * 0.3 : m;
+    const z = ozetler[d];
+    let m = Math.hypot(o.merkez.x - z.merkez.x, o.merkez.y - z.merkez.y);
+    if (now - o.gorulme > 2500) m *= 0.3;
+    // kilit: oyuncu aynı kişiyi (aynı aday izini) tutar; yalnızca baş görünen (gövdesiz) adaylar pahalıdır
+    if (z.id != null && o.adayId === z.id) m *= 0.3;
+    if (z.govde != null) m += (1 - z.govde) * W * 0.12;
+    return m;
   };
   const ara = (i, top) => {
     if (top >= enIyiM) return;
@@ -384,25 +479,95 @@ function eslestir(ozetler, now) {
   ara(0, 0);
   return enIyi;
 }
+// ---- oyuncu seçimi: kamerada N'den çok kişi varsa (oturanlar, kenardaki yüzler) hareket eden, ayakta, boydan görünen,
+// büyük ve ortaya yakın olanlar seçilir. Hareket son ~2 sn'lik vücut noktası kaymasıyla ölçülür (gövde boyuna göre).
+// Seçilen oyuncu kilitlenir (aday izi + eşik payı), oyun ortasında kimlik değişmez; bir an duran oyuncu düşmez:
+// hareket yalnızca adaylar arasında seçim yaparken ağır basar.
+let adaylar = [], adaySira = 0, seciliIdler = [];
+function ozetOzellik(z) {
+  const n = z.n;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, say = 0;
+  for (let i = 0; i < n.length; i++) {
+    const p = n[i];
+    if (p.v < 0.5) continue;
+    say++; if (p.x < x0) x0 = p.x; if (p.x > x1) x1 = p.x; if (p.y < y0) y0 = p.y; if (p.y > y1) y1 = p.y;
+  }
+  if (!say) { x0 = x1 = z.merkez.x; y0 = y1 = z.merkez.y; }
+  const basUst = z.bas ? Math.min(y0, z.bas.y - H * 0.04) : y0;
+  z.kutu = { x0, y0: basUst, x1, y1 };
+  z.boy = Math.max(0.02, (y1 - basUst) / H);
+  z.govde = [11, 12, 23, 24].reduce((a, i) => a + (n[i].v > 0.5 ? 1 : 0), 0) / 4;
+  z.merkezlik = 1 - Math.min(1, Math.abs((x0 + x1) / 2 - W / 2) / (W / 2));
+}
+function adayEsle(ozetler, now) {
+  const kul = new Set();
+  for (const z of ozetler) {
+    ozetOzellik(z);
+    let en = null, ed = Infinity;
+    for (const a of adaylar) {
+      if (kul.has(a)) continue;
+      const d = Math.hypot(a.merkez.x - z.merkez.x, a.merkez.y - z.merkez.y);
+      if (d < Math.max(W * 0.12, z.boy * H * 0.6) && d < ed) { ed = d; en = a; }
+    }
+    if (!en) { en = { id: ++adaySira, hareket: 0, ref: null, refT: now, merkez: z.merkez, t: now }; adaylar.push(en); }
+    kul.add(en);
+    // hareket: ~0,4 sn arayla aynı noktaların kayması / gövde boyu (sn başına); titreşim payı küçük kalır
+    if (!en.ref) { en.ref = z.n.map((p) => ({ x: p.x, y: p.y, v: p.v })); en.refT = now; }
+    else if (now - en.refT >= 400) {
+      let top = 0, c = 0;
+      for (let i = 0; i < z.n.length; i++) {
+        const p = z.n[i], q = en.ref[i];
+        if (p.v < 0.5 || q.v < 0.5) continue;
+        top += Math.hypot(p.x - q.x, p.y - q.y); c++;
+      }
+      const hiz = c ? top / c / (z.boy * H) / ((now - en.refT) / 1000) : 0;
+      en.hareket += (hiz - en.hareket) * 0.4;
+      en.ref = z.n.map((p) => ({ x: p.x, y: p.y, v: p.v })); en.refT = now;
+    }
+    en.merkez = z.merkez; en.t = now;
+    z.id = en.id; z.hareket = en.hareket;
+    z.skor = 2 * Math.min(1, en.hareket / 0.3) + 1.5 * z.govde + Math.min(1, z.boy / 0.6) + 0.5 * z.merkezlik;
+    en.skor = z.skor; en.ozet = z;
+  }
+  adaylar = adaylar.filter((a) => now - a.t < 1500);
+}
+/** Kurulumda ve geri sayımda: en iyi N aday oyuncu sayılır (zaten seçili olanlar küçük bir eşik payıyla korunur). */
+function oyuncuSec(ozetler, now) {
+  const N = oyuncular.length || ayar.oyuncu;
+  // havuz: bu karede görünenler + seçili olup bir an (1,2 sn'den kısa) kaybolanlar — tek karelik kaçırmada seçim atlamaz
+  const havuz = ozetler.map((z) => ({ id: z.id, skor: z.skor }));
+  for (const a of adaylar) if (seciliIdler.includes(a.id) && now - a.t < 1200 && !havuz.some((h) => h.id === a.id)) havuz.push({ id: a.id, skor: a.skor || 0 });
+  const puan = (z) => z.skor + (seciliIdler.includes(z.id) ? 0.4 : 0);
+  seciliIdler = havuz.sort((a, b) => puan(b) - puan(a)).slice(0, N).map((z) => z.id);
+}
 function takip(ozetler, now) {
+  adayEsle(ozetler, now);
   sonOzetler = ozetler;
-  if (durum === 'kurulum' || durum === 'basliyor') return;   // numaralar geri sayımın sonunda verilir
+  if (durum === 'kurulum' || durum === 'basliyor') { oyuncuSec(ozetler, now); return; }   // numaralar geri sayımın sonunda verilir
   const a = eslestir(ozetler, now);
   a.forEach((d, i) => {
     if (d < 0) return;
     const o = oyuncular[i], z = ozetler[d];
-    o.merkez = z.merkez; o.bas = z.bas; o.nokta = z.n; o.gorulme = now;
+    o.merkez = z.merkez; o.bas = z.bas; o.nokta = z.n; o.gorulme = now; o.adayId = z.id;
   });
 }
-/** Geri sayımın SONUNDA görünen kişilere soldan sağa numara verir. */
+/** Geri sayımın SONUNDA seçilen kişilere soldan sağa numara verir. */
 function oyunculariAta(now) {
-  const oz = sonOzetler.slice().sort((a, b) => a.merkez.x - b.merkez.x);
+  const N = oyuncular.length;
+  // seçilenlerin son görüldükleri hali (bu karede kaçırılmış olsalar bile)
+  let oz = seciliIdler.map((id) => { const a = adaylar.find((x) => x.id === id); return a && now - a.t < 1500 ? a.ozet : sonOzetler.find((z) => z.id === id); }).filter(Boolean);
+  if (oz.length < N) oz = oz.concat(sonOzetler.filter((z) => !oz.includes(z)).sort((a, b) => (b.skor || 0) - (a.skor || 0)).slice(0, N - oz.length));
+  oz.sort((a, b) => a.merkez.x - b.merkez.x);
   oyuncular.forEach((o, i) => {
     const z = oz[i];
-    if (z) { o.merkez = z.merkez; o.bas = z.bas; o.nokta = z.n; o.gorulme = now; }
-    else { o.merkez = null; o.bas = null; o.nokta = null; o.gorulme = -1e9; }
+    if (z) { o.merkez = z.merkez; o.bas = z.bas; o.nokta = z.n; o.gorulme = now; o.adayId = z.id; }
+    else { o.merkez = null; o.bas = null; o.nokta = null; o.gorulme = -1e9; o.adayId = null; }
     o.gBas = null;
   });
+}
+/** Kurulum ekranında seçilenlerin soldan sağa sırası (numaralı çerçeve için). */
+function seciliSirali() {
+  return sonOzetler.filter((z) => seciliIdler.includes(z.id)).sort((a, b) => a.merkez.x - b.merkez.x);
 }
 
 // ------------------------------------------------------------ işçiye kare gönderme
@@ -411,6 +576,9 @@ function oyunculariAta(now) {
 let sonPozGonder = 0, sonNormlar = [], sonNormZaman = 0, sonVeri = null;
 const gonderilen = { seg: 0, poz: 0, foto: 0, segTur: 0 };
 const CIB = typeof createImageBitmap === 'function';
+/** Görüntü katmanı ve fotoğraf için kare genişliği: Otomatikte 960; seçilen kalitede ekranda göründüğü boy (keskin).
+ *  Algılama yine küçük çalışır (işçi maskeyi 256 px, vücut noktalarını 480 px karede bulur). */
+function goruntuGen(k) { return ka().kalite === 'oto' ? Math.min(k.vw, 960) : Math.max(2, Math.min(k.vw, Math.ceil(k.vw * k.s), 3840)); }
 function kareAl(kaynak, fw, fh) {
   if (CIB) return createImageBitmap(kaynak, { resizeWidth: fw, resizeHeight: fh, resizeQuality: 'medium' })
     .catch(() => { kareT.width = fw; kareT.height = fh; krt.drawImage(kaynak, 0, 0, fw, fh); return createImageBitmap(kareT); });
@@ -429,7 +597,7 @@ function isinmaBaslat(n, sifirla) {
 function isinmaGonder() {
   isinma.kalan--; isinma.toplamIs++;
   const k = kapsa(), bu = oturum;
-  const fw = Math.min(k.vw, 960), fh = Math.max(2, Math.round(fw * k.vh / k.vw));
+  const fw = goruntuGen(k), fh = Math.max(2, Math.round(fw * k.vh / k.vw));
   besleniyor = true;
   kareAl(video, fw, fh)
     .then((bm) => {
@@ -479,7 +647,7 @@ function besle(now) {
   sonVideoZaman = imza;
   if (poz) sonPozGonder = now;
   const k = kapsa();
-  const fw = Math.min(k.vw, seg ? 960 : 480), fh = Math.max(2, Math.round(fw * k.vh / k.vw));
+  const fw = seg ? goruntuGen(k) : Math.min(k.vw, 480), fh = Math.max(2, Math.round(fw * k.vh / k.vw));
   const bu = oturum, roi = seg ? roiSec(now) : null;
   besleniyor = true;
   if (seg) { gonderilen.seg++; if (durum === 'tur') gonderilen.segTur++; }
@@ -572,8 +740,13 @@ function modelOlc(segMs) {
 const rnd = (a, b) => a + Math.random() * (b - a);
 const sinir = (v, a, b) => Math.max(a, Math.min(b, v));
 // Engel boyu, büyümesi ve sayısı zorluk tablosundan gelir.
+/** Kameranın gerçekten gördüğü alan (tam görüntüde kenar boşlukları hariç): engeller yalnızca buraya düşer. */
+function gorAlan() {
+  const k = kapsa();
+  return { x0: Math.max(0, k.ox), y0: Math.max(0, k.oy), x1: Math.min(W, k.ox + k.vw * k.s), y1: Math.min(H, k.oy + k.vh * k.s) };
+}
 function engelleriKur() {
-  const N = oyuncular.length;
+  const N = oyuncular.length, A = gorAlan();
   const adet = Z.adet(N, turNo);
   const buyume = H * Math.min(Z.buyume * (turNo - 1), Z.tavan);
   const rMin = H * 0.11 * Z.olcek + buyume, rMax = H * 0.165 * Z.olcek + buyume;
@@ -591,7 +764,7 @@ function engelleriKur() {
   };
   const ekle = (x, y, r) => liste.push({ x, y, r, tur: turSec(), yon: x < W / 2 ? -1 : 1, faz: Math.random() * 10 });
   const bosMu = (x, y, r) => liste.every((e) => Math.hypot(e.x - x, e.y - y) > e.r + r + bosluk);
-  const ustSinir = H * 0.2;
+  const ustSinir = Math.max(H * 0.2, A.y0 + H * 0.05), altSinir = A.y1;
   // her görünen oyuncuya bir engel (birbirinin üstüne binmeden)
   for (const o of oyuncular) {
     if (!o.merkez || !o.bas) continue;
@@ -599,14 +772,14 @@ function engelleriKur() {
     for (let d = 0; d < 24 && !tamam; d++) {
       const yay = 0.05 + d * 0.012;   // yer bulamadıkça biraz daha geniş ara
       const r = rnd(rMin, rMax) * (d > 12 ? 0.85 : 1);
-      const y = sinir(rnd(o.bas.y + r * 0.4, o.merkez.y + H * 0.1), ustSinir + r * 0.4, H - r * 0.55);
-      const x = sinir(o.merkez.x + rnd(-yay, yay) * W, r, W - r);
+      const y = sinir(rnd(o.bas.y + r * 0.4, o.merkez.y + H * 0.1), ustSinir + r * 0.4, altSinir - r * 0.55);
+      const x = sinir(o.merkez.x + rnd(-yay, yay) * W, A.x0 + r, A.x1 - r);
       if (bosMu(x, y, r)) { ekle(x, y, r); tamam = true; }
     }
     // yine de yer yoksa oyuncu zaten başka bir engelin içinde demektir (yan yana duranlar)
   }
   for (let d = 0; liste.length < adet && d < 160; d++) {
-    const r = rnd(rMin, rMax), x = rnd(r, W - r), y = rnd(ustSinir + r * 0.3, H - r * 0.55);
+    const r = rnd(rMin, rMax), x = rnd(A.x0 + r, A.x1 - r), y = rnd(ustSinir + r * 0.3, altSinir - r * 0.55);
     if (bosMu(x, y, r)) ekle(x, y, r);
   }
   for (const e of liste) engelHazirla(e, Z.bel);
@@ -841,7 +1014,7 @@ function iskeletMesafe(n, X, Y) {
   if (en === Infinity) for (const p of n) if (p.v >= 0.3) { const d = (p.x - X) ** 2 + (p.y - Y) ** 2; if (d < en) en = d; }
   return Math.sqrt(en);
 }
-function puanla(maske, mw, mh, k, iskeletler, roi = null) {
+function puanla(maske, mw, mh, k, iskeletler, roi = null, digerleri = []) {
   const GX = 160, GY = Math.max(40, Math.round(160 * H / W)), cw = W / GX, ch = H / GY;
   const hucreler = oyuncular.map(() => []);
   const varIsk = iskeletler.map((s, i) => (s ? i : -1)).filter((i) => i >= 0);
@@ -858,7 +1031,10 @@ function puanla(maske, mw, mh, k, iskeletler, roi = null) {
       if (maske[((v * mh) | 0) * mw + ((u * mw) | 0)] < 0.5) continue;
       let en = -1, ed = Infinity;
       for (const i of varIsk) { const d = iskeletMesafe(iskeletler[i], X, Y); if (d < ed) { ed = d; en = i; } }
-      if (en >= 0 && ed < H * 0.2) hucreler[en].push(X, Y);
+      // oyuncu olmayan bir kişinin (izleyici) iskeletine daha yakın hücre o oyuncuya yazılmaz
+      let disari = false;
+      for (const n of digerleri) if (iskeletMesafe(n, X, Y) < ed) { disari = true; break; }
+      if (!disari && en >= 0 && ed < H * 0.2) hucreler[en].push(X, Y);
     }
   }
   const enAzHucre = 24, temasHucre = 5;
@@ -925,7 +1101,8 @@ async function oyunaGir() {
     Z = ZORLUK[ayar.zorluk] || ZORLUK[3];
     arkaYenile();
     oyunculariKur(ayar.oyuncu);
-    algi.kisiSayisi(ayar.oyuncu);
+    algi.kisiSayisi(Math.min(ayar.oyuncu + 2, 5));   // oyuncudan fazla kişi bulunur: içlerinden doğru olanlar seçilir
+    seciliIdler = []; adaylar = [];
     turNo = 0; gecen = 0; toplam = (TEST_SN || ayar.sure * 60) * 1000;
     TUR_MS = turSuresi(1); SONUC_MS = sonucSuresi(TUR_MS); sonTurMu = false;
     fotolar.forEach((f) => URL.revokeObjectURL(f.url)); fotolar = []; fotoSay = 0; turKayit = [];
@@ -940,22 +1117,25 @@ function kurulumBaslat() {
   $('kurCipler').innerHTML = oyuncular.map((o) => `<div class="cip" data-no="${o.no}"><span class="no" style="background:${o.renk}">${o.no}</span><span>bekleniyor</span></div>`).join('');
   $('kurBaslik').innerHTML = `${N === 1 ? 'Kameranın karşısına geç' : `${N} kişi kameranın karşısına geçsin`} <em style="color:${Z.renk}">· Zorluk: ${Z.ad}</em>`;
   $('kurDurdur').textContent = Tel ? 'Durdurmak için telefonun geri tuşuna basın.' : 'Durdurmak için ekrana dokunun.';
-  kurKameraYazi(); kurArkaYazi();
+  kurKameraYazi(); kurArkaYazi(); kurAynaYazi(); gecikmeYaz();
   isinmaBaslat(3, true);
   goster('kurulum');
   const iz = akis && akis.getVideoTracks()[0];
   if (!iz || iz.readyState !== 'live') kameraAc().catch((e) => hataYaz('kamera: ' + ((e && e.name) || e)));
 }
+function kurAynaYazi() { const a = !!ka().ayna; $('kurAyna').querySelector('b').textContent = a ? 'Açık' : 'Kapalı'; $('kurAyna').setAttribute('aria-pressed', String(a)); }
+function gecikmeYaz() { $('kurGecikme').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.v) === ayar.gecikme))); }
 function kurKameraYazi() { $('kurKamera').querySelector('span').textContent = ayar.kamera === 'user' ? 'Ön kamera' : 'Arka kamera'; }
 function kurArkaYazi() { $('kurArka').querySelector('b').textContent = ARKA[ayar.arkaPlan].ad; $('kurArka').setAttribute('aria-label', `Arka plan: ${ARKA[ayar.arkaPlan].ad} (değiştir)`); }
 function kurulumGuncelle() {
-  const N = oyuncular.length, gorulen = Math.min(N, sonOzetler.length);
+  const N = oyuncular.length, gorulen = Math.min(N, seciliSirali().length);
   document.querySelectorAll('#kurCipler .cip').forEach((el, i) => {
     const tamam = i < gorulen;
     if (el.classList.contains('tamam') !== tamam) { el.classList.toggle('tamam', tamam); el.lastElementChild.textContent = tamam ? 'göründü' : 'bekleniyor'; }
   });
 }
-/** BAŞLAT: örnek engeller ve panel kalkar, 5 saniyelik geri sayım başlar (oyuncular yerine geçer). */
+/** BAŞLAT: örnek engeller ve panel kalkar, seçilen süre (3/5/10/20 sn) kadar geri sayım başlar (oyuncular yerine geçer).
+ *  Geri tuşu (tarayıcıda ekrana dokunmak) geri sayımı iptal edip kurulum ekranına döner. */
 function basliyor(now) {
   if (durum !== 'kurulum') return;
   durum = 'basliyor'; basliyorBasi = now; sonSayac = -1;
@@ -966,12 +1146,18 @@ function basliyor(now) {
   isinmaBaslat(bolumModu() ? 1 : 2, false);
   Muzik.baslat(bolum.id, turSuresi(1));
 }
+/** Geri sayım iptal: kurulum ekranına dönülür (kamera açık kalır, seçilen oyuncular korunur). */
+function geriSayimIptal() {
+  if (durum !== 'basliyor') return;
+  buyukSayac(''); Muzik.durdur();
+  kurulumBaslat();
+}
 let buyukZaman = 0;
-function buyukSayac(yazi, kucuk = false, ms = 0) {
+function buyukSayac(yazi, kucuk = false, ms = 0, sinif = '') {
   const b = $('buyukSayac');
   clearTimeout(buyukZaman);
   if (!yazi) { b.classList.add('gizli'); b.innerHTML = ''; return; }
-  b.classList.remove('gizli'); b.classList.toggle('kucuk', kucuk);
+  b.classList.remove('gizli'); b.classList.toggle('kucuk', kucuk); b.classList.toggle('dev', sinif === 'dev');
   b.innerHTML = `<span${ms ? ` style="animation-duration:${ms}ms"` : ''}>${yazi}</span>`;
   if (ms) buyukZaman = setTimeout(() => buyukSayac(''), ms);
 }
@@ -980,7 +1166,8 @@ function turBaslat(now) {
   if (turNo > 0 && turKayit[turNo - 1]) turKayit[turNo - 1].sonucOlculen = Math.round(now - sonucBasi);
   if (olcekBekleyen) {   // çizim yavaş kaldıysa çözünürlük tur başında (engeller kurulmadan önce) düşer
     olcekBekleyen = false;
-    if (olcekNo < OLCEKLER.length - 1) { olcekNo++; boyutla(); hataYaz(`çözünürlük düşürüldü: ${W}x${H}`); }
+    if (ka().kalite === 'oto') { if (olcekNo < OLCEKLER.length - 1) { olcekNo++; boyutla(); hataYaz(`çözünürlük düşürüldü: ${W}x${H}`); } }
+    else if (acilNo < 2) { acilNo++; boyutla(); ortaBildir('Görüntü çok yavaşladı', `Oyun donmasın diye çizim ${W}×${H} yapıldı`); }
   }
   turNo++;
   TUR_MS = turSuresi(turNo); SONUC_MS = sonucSuresi(TUR_MS);
@@ -1011,7 +1198,7 @@ function fotoSahne(k, ts, seg) {
       katmanKur(seg, kaynakT, k, fKisiT, fkc, fGolgeT, fgc);
       golgeCiz(fc, fGolgeT, k, seg.roi); fc.drawImage(fKisiT, 0, 0);
     } else if (kisiHazir) { golgeCiz(fc, golgeT, golgeK, golgeRoi); fc.drawImage(kisiT, 0, 0); }
-  } else kapsaCiz(fc, kaynakT, k);
+  } else { fc.fillStyle = '#0B1020'; fc.fillRect(0, 0, W, H); kapsaCiz(fc, kaynakT, k); }
   engelleriSabitCiz(fc, ts);
 }
 // Fotoğraf anı: resim HEMEN dondurulur, işçiye öncelikli bir iş gider (tüm kare, ham maske + vücut noktaları).
@@ -1021,7 +1208,7 @@ let fotoBekle = null, fotoNo = 0, sonucGelis = 0, fotoYedekSay = 0, fotoSure = {
 function fotoCek(now) {
   if (turKayit[turNo - 1]) turKayit[turNo - 1].turOlculen = Math.round(now - turBasi);
   const k = kapsa();
-  const fw = Math.min(k.vw, 960), fh = Math.round(fw * k.vh / k.vw);
+  const fw = goruntuGen(k), fh = Math.round(fw * k.vh / k.vw);
   if (kaynakT.width !== fw || kaynakT.height !== fh) { kaynakT.width = fw; kaynakT.height = fh; }
   kyc.drawImage(video, 0, 0, fw, fh);
   if (fotoT.width !== W || fotoT.height !== H) { fotoT.width = W; fotoT.height = H; }
@@ -1059,13 +1246,16 @@ function fotoSonuc(r, now) {
     hataYaz('foto sonucu gelmedi: ' + (taze ? 'son veriyle' : 'görünmedi'));
     if (taze) { maske = sonVeri.ham; mw = sonVeri.w; mh = sonVeri.h; mroi = sonVeri.roi; mk = sonVeri.k; }
   }
+  if (ozetler.length) adayEsle(ozetler, now);   // aynı kişi izleri: oyuncu kilidi fotoğrafta da geçerli
   const at = eslestir(ozetler, now);
   const iskeletler = oyuncular.map((o, i) => {
-    if (at[i] >= 0) { const z = ozetler[at[i]]; o.merkez = z.merkez; o.bas = z.bas; o.nokta = z.n; o.gorulme = now; return z.n; }
+    if (at[i] >= 0) { const z = ozetler[at[i]]; o.merkez = z.merkez; o.bas = z.bas; o.nokta = z.n; o.gorulme = now; o.adayId = z.id; return z.n; }
     return b.t0 - o.gorulme < 600 ? o.nokta : null;
   });
+  // oyuncuya eşleşmeyen kişiler (izleyiciler): onların vücudu oyunculara puan kaybettirmez
+  const digerleri = ozetler.filter((z, d) => !at.includes(d)).map((z) => z.n);
   // puan ham maskeden (fotoğraf karesinin kendisi, 0,5 eşik)
-  const sonuc = maske ? puanla(maske, mw, mh, mk, iskeletler, mroi) : oyuncular.map((o) => ({ durum: 'yok', puan: 0, carpismalar: [], etiket: o.bas }));
+  const sonuc = maske ? puanla(maske, mw, mh, mk, iskeletler, mroi, digerleri) : oyuncular.map((o) => ({ durum: 'yok', puan: 0, carpismalar: [], etiket: o.bas }));
   if (r && r.seg && bolumModu()) fotoSahne(k, b.t0 / 1000, r.seg);   // kişiler fotoğraf karesinin kendi maskesiyle
   kapatSonuc(r);
   sonuc.forEach((x, i) => {
@@ -1086,7 +1276,7 @@ function fotoSonuc(r, now) {
   if ((turNo <= FOTO_ILK || turNo % 3 === 0) && fotoSay < FOTO_EN_FAZLA) { fotoSay++; kaydet(); }
 }
 function kaydet() {
-  const kw = Math.min(W, 1024), kh = Math.round(kw * H / W);
+  const kw = Math.min(W, ka().kalite === 'oto' ? 1024 : 1920), kh = Math.round(kw * H / W);
   kayitT.width = kw; kayitT.height = kh;
   krc.save(); krc.scale(kw / W, kh / H);
   krc.drawImage(fotoT, 0, 0);
@@ -1125,13 +1315,26 @@ function etiketCiz(c, x, y, renk, yazi, alfa = 1) {
 function oyuncuEtiketleri(c, now) {
   const tek = oyuncular.length === 1;   // tek oyuncuda başın üstünde numara gösterilmez
   if (durum === 'kurulum' || durum === 'basliyor') {
-    // geçici numaralar: soldan sağa (geri sayımın sonunda bu sırayla verilir); fazladan görünen kişiye "?"
-    const oz = sonOzetler.slice().sort((a, b) => a.merkez.x - b.merkez.x);
-    oz.forEach((z, i) => {
-      const var_ = i < oyuncular.length;
-      if (var_ && tek) return;
-      etiketCiz(c, z.bas.x, sinir(z.bas.y - H * 0.075, H * 0.05, H * 0.9), var_ ? RENK[i] : '#F1F5F9', var_ ? String(i + 1) : '?', var_ ? 0.85 : 0.6);
-    });
+    // kim oyuncu sayılıyor: seçilenler numaralı renkli çerçeve (soldan sağa; geri sayımın sonunda bu sırayla verilir),
+    // sayılmayanlar ince gri kesik çerçeve
+    const sec = seciliSirali();
+    for (const z of sonOzetler) {
+      if (!z.kutu) continue;
+      const i = sec.indexOf(z), pay = H * 0.025, k = z.kutu;
+      const x = k.x0 - pay, y = k.y0 - pay, w = k.x1 - k.x0 + pay * 2, h = Math.min(H - y, k.y1 - k.y0 + pay * 2);
+      c.save();
+      c.beginPath(); c.roundRect(x, y, w, h, H * 0.03);
+      if (i >= 0) {
+        c.lineWidth = Math.max(5, H * 0.012); c.strokeStyle = 'rgba(11,16,32,0.6)'; c.stroke();
+        c.lineWidth = Math.max(3, H * 0.007); c.strokeStyle = RENK[i]; c.stroke();
+        c.restore();
+        etiketCiz(c, x + w / 2, sinir(y - H * 0.045, H * 0.05, H * 0.9), RENK[i], NO_YAZI[i + 1], 1);
+      } else {
+        CIZGI_DESEN[0] = H * 0.02; CIZGI_DESEN[1] = H * 0.014; c.setLineDash(CIZGI_DESEN);
+        c.lineWidth = Math.max(2, H * 0.004); c.strokeStyle = 'rgba(241,245,249,0.45)'; c.stroke();
+        c.setLineDash(BOS_CIZGI); c.restore();
+      }
+    }
     return;
   }
   if (tek) return;
@@ -1237,6 +1440,7 @@ function ciz(now) {
     // kişi katmanı hazır değilse (kamera yeni açıldı) eski kare ya da odanın kendisi asla gösterilmez
     if (kisiHazir) { golgeCiz(sc, golgeT, golgeK, golgeRoi); sc.drawImage(kisiT, 0, 0); }
   } else if (akis && video.readyState >= 2 && video.videoWidth) {
+    if (ka().tam) { sc.fillStyle = '#0B1020'; sc.fillRect(0, 0, W, H); }   // tam görüntüde kenar boşlukları
     kapsaCiz(sc, video, kapsaAnlik());   // düz kamera: canlı görüntü doğrudan (algılama beklenmez)
   } else { sc.fillStyle = '#0B1020'; sc.fillRect(0, 0, W, H); }
   if (durum === 'kurulum') ornekEngeller(sc, now / 1000);
@@ -1273,6 +1477,7 @@ function zamaniKaydir(fark) {
 function dongu(now) {
   requestAnimationFrame(dongu);
   donguSay++;
+  if (kamAyarAcik) onizlemeCiz();
   const ham = sonZaman ? now - sonZaman : 0;
   const dt = Math.min(400, ham); sonZaman = now;   // oyun saati gerçek zamanla gider (uzun takılmalar sayılmaz)
   kareTakip(now);
@@ -1288,11 +1493,17 @@ function dongu(now) {
   const oyunda = durum === 'basliyor' || durum === 'tur' || durum === 'sonuc';
   if (oyunda && !durgun && ham > 0 && ham < 1000) {
     oyunIst.kare++; oyunIst.sure += ham; if (ham > oyunIst.enKotu) oyunIst.enKotu = ham;
-    // çizim 2 sn boyunca 45 kare/sn'nin altında kalırsa bir sonraki turda çözünürlük düşer
+    // Otomatik: çizim 2 sn boyunca 45 kare/sn'nin altında kalırsa bir sonraki turda çözünürlük düşer.
+    // Seçilen kalite (HD / Full HD / En yüksek) korunur; yalnızca 3 sn boyunca 15 kare/sn'nin altına inerse oyun donmasın diye
+    // bir basamak iner ve bu ortada yazılır (sessizce değil).
     if (!olcFps.bas) { olcFps.bas = now; olcFps.kare = 0; } else olcFps.kare++;
-    if (now - olcFps.bas >= 2000) {
+    const oto = ka().kalite === 'oto', pencere = oto ? 2000 : 3000;
+    if (now - olcFps.bas >= pencere) {
       const f = olcFps.kare * 1000 / (now - olcFps.bas);
-      if (f < 45 && !OLCEK_SABIT && olcekNo < OLCEKLER.length - 1) olcekBekleyen = true;
+      if (!OLCEK_SABIT) {
+        if (oto && f < 45 && olcekNo < OLCEKLER.length - 1) olcekBekleyen = true;
+        if (!oto && f < 15 && acilNo < 2) olcekBekleyen = true;
+      }
       olcFps.bas = now; olcFps.kare = 0;
     }
   } else olcFps.bas = 0;
@@ -1301,9 +1512,13 @@ function dongu(now) {
     besle(now);
     if (durum === 'kurulum') kurulumGuncelle();
     else if (durum === 'basliyor') {
-      const t = now - basliyorBasi, n = 5 - Math.floor(t / 1000);
-      if (n !== sonSayac) { sonSayac = n; if (n >= 1) { buyukSayac(String(n)); Ses.tik(n === 1); } else { buyukSayac('BAŞLA!', true); Ses.tik(true); } }
-      if (t >= BASLA_MS + 500) { buyukSayac(''); oyunculariAta(now); turBaslat(now); }
+      const GS = ayar.gecikme * 1000, t = now - basliyorBasi, n = ayar.gecikme - Math.floor(t / 1000);
+      if (n !== sonSayac) {
+        sonSayac = n;
+        if (n >= 1) { buyukSayac(String(n), false, 0, 'dev'); if (n <= 3) Ses.tik(n === 1); }   // tık yalnızca son 3 saniyede
+        else { buyukSayac('BAŞLA!', true, 0, 'dev'); Ses.tik(true); }
+      }
+      if (t >= GS + 500) { buyukSayac(''); oyunculariAta(now); turBaslat(now); }
     } else if (durum === 'tur') {
       gecen += dt; sayacGuncelle(now);
       if (now - turBasi >= TUR_MS) fotoCek(now);
@@ -1337,6 +1552,7 @@ function hizSatiri(oyunSonu) {
   parca.push(`${W}×${H}`);
   parca.push(bolumModu() ? 'bölüm resmi' : 'düz kamera');
   if (oyunSonu) parca.push(`foto ${fotoSure.say ? Math.round(fotoSure.top / fotoSure.say) : '–'} ms · kaçan ${fotoYedekSay}`);
+  parca.push(`kamera ${kameraYazi()}${ka().kalite !== 'oto' ? ` ${KALITE[ka().kalite].ad}` : ''}${ka().ayna ? ' aynalı' : ''}`);
   parca.push(SURUM);
   return `yapımcı için: ${parca.join(' · ')}`;
 }
@@ -1577,8 +1793,7 @@ function menuKur() {
   const z = ZORLUK[ayar.zorluk];
   $('zorlukAd').textContent = z.ad; $('zorlukAd').style.color = z.renk; $('zorlukAciklama').textContent = z.yazi;
   document.querySelectorAll('.bolum').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === ayar.bolum)));
-  $('kameraDugme').setAttribute('aria-label', ayar.kamera === 'user' ? 'Ön kamera (değiştir)' : 'Arka kamera (değiştir)');
-  $('kameraDugme').querySelector('i').textContent = ayar.kamera === 'user' ? 'ön' : 'arka';
+  $('kameraDugme').setAttribute('aria-label', 'Kamera ayarları');
   $('sesDugme').setAttribute('aria-label', ayar.ses ? 'Ses açık' : 'Ses kapalı');
   $('sesDugme').classList.toggle('kapali', !ayar.ses);
   $('sesDugme').querySelector('.dalga').style.display = ayar.ses ? '' : 'none';
@@ -1606,8 +1821,97 @@ function arkaDegistir(v) {
 }
 async function kameraDegistir() {
   Ses.dokun();
-  ayar.kamera = ayar.kamera === 'user' ? 'environment' : 'user'; ayarKaydet(); menuKur(); kurKameraYazi();
+  ayar.kamera = ayar.kamera === 'user' ? 'environment' : 'user'; ayarKaydet(); menuKur(); kurKameraYazi(); kurAynaYazi(); acilNo = 0; boyutla();
   try { await kameraAc(); bildir(ayar.kamera === 'user' ? 'Ön kamera açıldı' : 'Arka kamera açıldı'); } catch (e) { bildir('Kamera değiştirilemedi'); }
+}
+
+// ------------------------------------------------------------ kamera ayarları ekranı
+// Her değişiklik o an uygulanır (canlı önizleme). Kalite, kare hızı, lens ve yakınlaştırma kamerayı yeniden açar;
+// sağ-sol çevir ve tam görüntü yalnızca çizimi değiştirir. Ön ve arka kamera ayarları ayrı hatırlanır.
+let kamAyarAcik = false, kamAciliyor = false;
+const [onT, onC] = [$('kaTuval'), $('kaTuval').getContext('2d', { alpha: false })];
+function kamAyarAc() {
+  kamAyarAcik = true; $('kamAyar').classList.add('acik');
+  if (!akis && modelHazir) kameraYenidenAc();
+  kamAyarYaz();
+}
+function kamAyarKapat() {
+  kamAyarAcik = false; $('kamAyar').classList.remove('acik');
+  menuKur(); if (durum === 'kurulum') { kurKameraYazi(); kurAynaYazi(); }
+}
+function kameraYenidenAc() {
+  kamAciliyor = true; kamAyarYaz();
+  return kameraAc().catch((e) => { hataYaz('kamera: ' + ((e && e.name) || e)); ortaBildir('Kamera açılamadı', 'Başka bir ayar seçip tekrar deneyin.'); })
+    .finally(() => { kamAciliyor = false; kamAyarYaz(); });
+}
+function kamAyarDegis(alan, deger) {
+  const a = ka();
+  if (a[alan] === deger) return;
+  a[alan] = deger; ayarKaydet();
+  if (alan === 'kalite') { acilNo = 0; olcekNo = 0; }
+  if (['kalite', 'fps', 'lens', 'zoom'].includes(alan)) kameraYenidenAc();
+  else { boyutla(); kisiTemizle(); ornekler = null; }   // ayna / tam görüntü: eski kişi katmanı yeni yerleşimle çizilmez
+  if (durum === 'kurulum') kurAynaYazi();
+  kamAyarYaz();
+}
+function kamAyarYaz() {
+  if (!$('kamAyar')) return;
+  const a = ka(), b = kameraBilgi;
+  const sec = (id, v, fn) => $(id).querySelectorAll('button').forEach((x) => {
+    x.setAttribute('aria-pressed', String(String(v) === x.dataset.v));
+    x.onclick = () => { Ses.dokun(); fn(x.dataset.v); };
+  });
+  sec('kaKamera', ayar.kamera, (v) => { if (v !== ayar.kamera) { ayar.kamera = v; ayarKaydet(); acilNo = 0; olcekNo = 0; kameraYenidenAc(); kamAyarYaz(); } });
+  sec('kaKalite', a.kalite, (v) => kamAyarDegis('kalite', v));
+  sec('kaFps', a.fps, (v) => kamAyarDegis('fps', Number(v)));
+  sec('kaZoom', a.zoom ? 1 : 0, (v) => kamAyarDegis('zoom', v === '1'));
+  sec('kaTam', a.tam ? 1 : 0, (v) => kamAyarDegis('tam', v === '1'));
+  sec('kaAyna', a.ayna ? 1 : 0, (v) => kamAyarDegis('ayna', v === '1'));
+  $('kaKaliteNot').textContent = {
+    oto: 'Telefon kendisi ayarlar; yavaşlarsa görüntüyü küçültür.',
+    hd: '1280×720. Çoğu telefonda akıcı.',
+    fhd: '1920×1080. Televizyonda net görünür.',
+    max: 'Kameranın verebildiği en yüksek boy. Pili daha çabuk bitirir.',
+  }[a.kalite];
+  const fpsNot = $('kaFpsNot');
+  fpsNot.className = 'ka-not' + (a.fps === 60 && b.fpsEnFazla && b.fpsEnFazla < 60 ? ' uyari' : '');
+  fpsNot.textContent = a.fps === 60 && b.fpsEnFazla && b.fpsEnFazla < 60 ? `Bu kamera en çok ${b.fpsEnFazla} kare verebiliyor.` : '';
+  // geniş açı: telefonun sunduğu kadar
+  $('kaZoomSatir').classList.toggle('gizli', !b.zoomVar);
+  const lensler = b.lensler || [];
+  $('kaLensSatir').classList.toggle('gizli', lensler.length < 2);
+  $('kaLens').innerHTML = ['', ...lensler].map((id, i) => `<button type="button" data-v="${id}">${i ? `Lens ${i}` : 'Otomatik'}</button>`).join('');
+  sec('kaLens', a.lens, (v) => kamAyarDegis('lens', v));
+  const genis = $('kaGenisNot');
+  genis.className = 'ka-not' + (!b.zoomVar && lensler.length < 2 ? ' uyari' : '');
+  genis.textContent = !b.zoomVar && lensler.length < 2 ? 'Bu telefonda geniş açı yok. "Tam görüntü" kameranın gördüğünün hepsini gösterir.'
+    : lensler.length >= 2 ? 'Önizlemede en geniş gösteren lensi seçin.' : '';
+  // kameranın gerçekte verdiği
+  const bilgi = $('kaBilgi');
+  if (kamAciliyor) bilgi.innerHTML = '<span>Kamera açılıyor</span><div class="cubuk"><i style="animation:dolma 3.2s cubic-bezier(.2,.7,.3,1) forwards"></i></div>';
+  else bilgi.textContent = akis ? `${ayar.kamera === 'user' ? 'Ön' : 'Arka'} kamera · ${kameraYazi()}` : 'Kamera kapalı';
+}
+/** Ayarlar ekranındaki canlı önizleme: oyundaki gibi (sağ-sol çevir, tam görüntü). */
+function onizlemeCiz() {
+  const r = onT.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.max(2, Math.min(1280, Math.round(r.width * dpr))), h = Math.max(2, Math.min(1280, Math.round(r.height * dpr)));
+  if (onT.width !== w || onT.height !== h) { onT.width = w; onT.height = h; }
+  onC.fillStyle = '#000'; onC.fillRect(0, 0, w, h);
+  if (!akis || video.readyState < 2 || !video.videoWidth) return;
+  const vw = video.videoWidth, vh = video.videoHeight, a = ka();
+  const s = a.tam ? Math.min(w / vw, h / vh) : Math.max(w / vw, h / vh);
+  onC.save();
+  if (a.ayna) { onC.translate(w, 0); onC.scale(-1, 1); }
+  onC.drawImage(video, (w - vw * s) / 2, (h - vh * s) / 2, vw * s, vh * s);
+  onC.restore();
+}
+/** Ortada kısa bildirim (kendiliğinden kapanır, dolan çubuklu). */
+let obZaman = 0;
+function ortaBildir(baslik, alt = '', ms = 3200) {
+  $('obBaslik').textContent = baslik; $('obAlt').textContent = alt;
+  const c = $('obCubuk'); c.style.animation = 'none'; void c.offsetWidth; c.style.animation = `dolma ${ms}ms linear forwards`;
+  $('ortaBildir').classList.remove('gizli');
+  clearTimeout(obZaman); obZaman = setTimeout(() => $('ortaBildir').classList.add('gizli'), ms);
 }
 
 // ------------------------------------------------------------ yardımcılar
@@ -1739,8 +2043,10 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) arkay
 window.geriTusu = () => {
   if ($('fotoBuyuk').classList.contains('acik')) { fotoKapat(); return true; }
   if (acikPencere) { if (acikPencere.zorunlu) return false; pencereKapat(); return true; }
+  if (kamAyarAcik) { kamAyarKapat(); return true; }
   if (durum === 'kurulum') { menuyeDon(); return true; }
-  if (['basliyor', 'tur', 'sonuc'].includes(durum)) { durdur(); return true; }
+  if (durum === 'basliyor') { geriSayimIptal(); return true; }
+  if (['tur', 'sonuc'].includes(durum)) { durdur(); return true; }
   if (durum === 'bitti') { menuyeDon(); return true; }
   return false;
 };
@@ -1748,7 +2054,11 @@ window.addEventListener('resize', () => { boyutla(); });
 $('basla').onclick = () => { Ses.hazirla(); Ses.dokun(); oyunaGir(); };
 $('yardimDugme').onclick = () => { Ses.dokun(); yardim(); };
 $('sesDugme').onclick = () => { ayar.ses = !ayar.ses; ayarKaydet(); Ses.acik = ayar.ses; Ses.dokun(); menuKur(); };
-$('kameraDugme').onclick = kameraDegistir;
+$('kameraDugme').onclick = () => { Ses.dokun(); kamAyarAc(); };
+$('kurAyar').onclick = () => { Ses.dokun(); kamAyarAc(); };
+$('kurAyna').onclick = () => { Ses.dokun(); kamAyarDegis('ayna', !ka().ayna); };
+$('kurGecikme').querySelectorAll('button').forEach((b) => { b.onclick = () => { Ses.dokun(); ayar.gecikme = Number(b.dataset.v); ayarKaydet(); gecikmeYaz(); }; });
+$('kaKapat').onclick = () => { Ses.dokun(); kamAyarKapat(); };
 $('kurKamera').onclick = kameraDegistir;
 $('kurGeri').onclick = () => { Ses.dokun(); menuyeDon(); };
 $('baslat').onclick = () => { Ses.hazirla(); Ses.dokun(); basliyor(performance.now()); };
@@ -1756,7 +2066,8 @@ $('baslat').onclick = () => { Ses.hazirla(); Ses.dokun(); basliyor(performance.n
 // orada telefonun kendi geri tuşu durdurur (window.geriTusu).
 sahne.addEventListener('click', () => {
   if (Tel || acikPencere || !['basliyor', 'tur', 'sonuc'].includes(durum)) return;
-  Ses.dokun(); durdur();
+  Ses.dokun();
+  if (durum === 'basliyor') geriSayimIptal(); else durdur();
 });
 $('kurArka').onclick = () => { Ses.dokun(); arkaDegistir(ayar.arkaPlan === 'kamera' ? 'bolum' : 'kamera'); };
 $('menuyeDon').onclick = () => { Ses.dokun(); menuyeDon(); };
@@ -1790,7 +2101,8 @@ window.__oyun = {
   get isinma() { return { kalan: isinma.kalan, sureler: isinma.sureler.map(Math.round), toplamIs: isinma.toplamIs, karar: fotoModelKarar, bekle: modelGecBekle, sebep: modelGecSebep, foto: { ...fotoSure } }; },
   get sayac() { return { etiket: etiketSay, sonTur: sonTurSay, sonTurTur: sonTurGosterildi, ok: oyuncular.map((o) => (o.ok ? +o.ok.g.toFixed(2) : 0)) }; },
   get hizSatiri() { return hizSatiri(true); }, get sonOyunYazi() { return sonOyunYazi; },
-  deneme: (m) => algi.deneme(m), arkaDegistir: (v) => arkaDegistir(v),
+  deneme: (m) => algi.deneme(m), get kameraBilgi() { return { ...kameraBilgi, ayar: { ...ka() }, video: [video.videoWidth, video.videoHeight] }; }, get secili() { return { idler: seciliIdler.slice(), adaylar: sonOzetler.map((z) => ({ id: z.id, x: Math.round(z.merkez.x), skor: +(z.skor || 0).toFixed(2), hareket: +(z.hareket || 0).toFixed(3), govde: z.govde, boy: +(z.boy || 0).toFixed(2) })) }; },
+  kamAyarDegis: (a, v) => kamAyarDegis(a, v), arkaDegistir: (v) => arkaDegistir(v),
   get yanCevir() { return $('yanCevir').classList.contains('acik'); },
   puanla, kapsa, kisiT, golgeT, fotoT, W: () => W, H: () => H,
 };

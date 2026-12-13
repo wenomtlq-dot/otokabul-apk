@@ -135,7 +135,7 @@ export class Cekirdek {
   }
 
   async kisiSayisi(n) {
-    this.kisi = Math.max(1, Math.min(3, n));
+    this.kisi = Math.max(1, Math.min(5, n));
     try { await this.poz.setOptions({ numPoses: this.kisi }); } catch (e) { /* eski ayar kalır */ }
   }
 
