@@ -112,6 +112,11 @@ svg { display: block; }
 .zorluk-aciklama { margin-top: 6px; font-size: 12px; line-height: 15px; min-height: 30px; color: var(--soluk); }
 .zorluk-alt { margin-top: 4px; font-size: 13px; color: var(--soluk); }
 #menu .sag { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 18px; }
+.arka-satir { display: grid; grid-template-columns: auto minmax(0, 236px) minmax(0, 1fr); align-items: center; gap: 4px 12px; padding: 0 0 10px; border-bottom: 1px solid var(--cizgi); }
+.arka-satir .etiket { margin: 0; white-space: nowrap; }
+#arkaSec { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+#arkaSec button { height: 38px; font-size: 14px; }
+.arka-aciklama { margin: 0; font-size: 12px; line-height: 15px; color: var(--soluk); }
 .baslik-satir { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 .baslik-satir h2 { margin: 0; font-family: var(--bas); font-size: 19px; }
 .baslik-satir span { font-size: 12px; color: var(--soluk); }
@@ -123,31 +128,16 @@ svg { display: block; }
 .bolum[aria-pressed="true"]::after { content: ''; position: absolute; top: 7px; right: 7px; width: 22px; height: 22px; border-radius: 50%; background: var(--vurgu) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23062033' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 15px no-repeat; }
 .bolum:active { transform: scale(0.97); }
 
-/* ---------- oyun üstü göstergeler */
+/* ---------- oyun üstü göstergeler: oyun sırasında yalnızca hafif 3-2-1 sayacı (kutu yok) */
 #hud { z-index: 20; pointer-events: none; }
-#hud > * { pointer-events: auto; }
-.hud-sol { position: absolute; left: calc(12px + var(--sl)); top: 12px; display: flex; gap: 8px; align-items: center; }
 .hud-kutu { background: rgba(11,16,32,0.82); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-#durdurDugme { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; }
-#durdurDugme svg { width: 20px; height: 20px; }
-.bolum-adi { padding: 7px 14px; }
-.bolum-adi b { display: block; font-family: var(--bas); font-size: 15px; line-height: 18px; }
-.bolum-adi small { display: block; font-size: 12px; color: #CBD5E1; line-height: 15px; }
-.sayac { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); width: 84px; height: 84px; }
-.sayac svg { position: absolute; inset: 0; width: 84px; height: 84px; transform: rotate(-90deg); }
-.sayac div { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.sayac b { font-family: var(--bas); font-size: 40px; line-height: 40px; }
-.sayac small { font-size: 11px; color: #CBD5E1; }
-.sayac.son b { color: #FCA5A5; }
-.puanlar { position: absolute; right: calc(12px + var(--sr)); top: 12px; display: flex; gap: 8px; }
-.puan { display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; }
+.sayac { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); width: 92px; height: 92px; opacity: 0.88; pointer-events: none; }
+.sayac svg { position: absolute; inset: 0; width: 92px; height: 92px; transform: rotate(-90deg); filter: drop-shadow(0 0 3px rgba(11,16,32,0.9)) drop-shadow(0 0 8px rgba(34,211,238,0.55)); }
+.sayac b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--bas); font-size: 54px; line-height: 1; color: #fff;
+  -webkit-text-stroke: 1.5px rgba(11,16,32,0.75); paint-order: stroke fill;
+  text-shadow: 0 0 2px rgba(11,16,32,0.95), 0 2px 6px rgba(11,16,32,0.7), 0 0 18px rgba(34,211,238,0.85); }
+.sayac.son b { color: #FECACA; text-shadow: 0 0 2px rgba(11,16,32,0.95), 0 2px 6px rgba(11,16,32,0.7), 0 0 18px rgba(248,113,113,0.9); }
 .no { width: 26px; height: 26px; border-radius: 50%; color: #062033; font-family: var(--bas); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none; }
-.puan b { font-family: var(--bas); font-size: 17px; min-width: 32px; }
-.sure-cubuk { position: absolute; left: calc(12px + var(--sl)); right: calc(12px + var(--sr)); bottom: 10px; height: 30px; padding: 0 14px; display: flex; align-items: center; gap: 12px; border-radius: 999px; font-size: 12px; color: #CBD5E1; }
-.sure-cubuk .cubuk { flex: 1; height: 7px; }
-.sure-cubuk b { font-family: var(--bas); font-size: 14px; color: var(--yazi); }
-.bilgi-hap { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); height: 38px; padding: 0 16px; border-radius: 999px; background: #F1F5F9; color: #0B1020; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; white-space: nowrap; }
-.bilgi-hap svg { width: 18px; height: 18px; }
 
 /* ---------- kurulum (kamera ayarı + BAŞLAT) */
 #kurulum { z-index: 25; pointer-events: none; }
@@ -171,6 +161,12 @@ svg { display: block; }
 .kur-alt .dugme { height: 44px; font-size: 15px; background: rgba(11,16,32,0.82); border: 1px solid rgba(255,255,255,0.12); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .kur-alt .dugme svg { width: 18px; height: 18px; }
 .kur-alt .oyuncu-cipleri { justify-content: center; padding: 6px; border-radius: 999px; }
+.kur-sag { display: flex; gap: 8px; }
+.kur-alt .dugme.iki-satir { padding: 0 14px 0 12px; }
+.iki-satir > span { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1; }
+.iki-satir small { font-size: 10.5px; font-weight: 600; color: var(--vurgu); letter-spacing: .3px; }
+.iki-satir b { font-size: 14px; }
+.kur-durdur { color: var(--vurgu) !important; font-weight: 600; }
 /* kamera yeniden açılıyor */
 #kameraUyari { z-index: 45; align-items: center; justify-content: center; background: rgba(5,8,20,0.55); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
 #kameraUyari .kart { width: min(380px, 86vw); padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; animation: belir .25s ease-out; }
@@ -191,7 +187,9 @@ svg { display: block; }
 @keyframes sayacVur { 0% { transform: scale(1.6); opacity: 0; } 25% { transform: scale(1); opacity: 1; } 80% { opacity: 1; } 100% { transform: scale(0.85); opacity: 0; } }
 
 /* ---------- sonuç */
-#sonuc { z-index: 30; padding: 14px calc(14px + var(--sr)) 14px calc(14px + var(--sl)); gap: 14px; }
+#sonuc { z-index: 30; padding: 14px calc(14px + var(--sr)) 26px calc(14px + var(--sl)); gap: 14px; }
+/* yapımcı için satırı: sonuç ekranının en altında, iki kartın altında boydan boya (tek satır) */
+#hizYazi { position: absolute; left: calc(18px + var(--sl)); right: calc(18px + var(--sr)); bottom: 6px; }
 #sonuc .sol { width: clamp(280px, 40vw, 420px); flex: none; padding: 18px; display: flex; flex-direction: column; gap: 12px; overflow: auto; }
 .kazanan { display: flex; align-items: center; gap: 14px; }
 .kupa { width: 64px; height: 64px; flex: none; }
@@ -229,11 +227,14 @@ svg { display: block; }
 #bildirim { position: fixed; left: 50%; bottom: 52px; transform: translateX(-50%); z-index: 95; padding: 10px 16px; border-radius: 12px; background: #F1F5F9; color: #0B1020; font-weight: 700; font-size: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); transition: opacity .3s; }
 .yardim-liste { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
 .yardim-liste li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: #D7DEEA; }
+.kucuk-liste li { font-size: 13px; line-height: 1.4; }
 .yardim-liste li b.n { width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--vurgu); color: #062033; display: flex; align-items: center; justify-content: center; font-size: 12px; }
 .puan-tablo { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; font-size: 14px; padding: 12px 14px; border-radius: 14px; background: var(--panel); border: 1px solid var(--cizgi); }
 .puan-tablo b { font-family: var(--bas); text-align: right; }
 .arti { color: var(--vurgu); } .eksi { color: var(--turuncu); }
 .iki-dugme { display: flex; gap: 8px; } .iki-dugme .dugme { flex: 1; }
+.yapimci { margin: 0; font: 500 10.5px/1.35 var(--govde); color: #64748B; letter-spacing: .1px; overflow-wrap: anywhere; }
+.orta-pencere p.yapimci { font-size: 10.5px; color: #64748B; line-height: 1.35; }
 #hataYazi { position: fixed; left: 8px; bottom: 44px; z-index: 99; font: 11px/1.3 monospace; color: #fff; background: rgba(0,0,0,0.6); padding: 4px 6px; border-radius: 6px; pointer-events: none; white-space: pre; }
 /* dik ekran: menü tek sütun, BAŞLA hep altta görünür */
 @media (orientation: portrait) {
@@ -243,6 +244,8 @@ svg { display: block; }
   #menu .sag { flex: none; padding: 14px; order: 2; }
   #menu .sol h1 { font-size: 30px; }
   .baslik-satir { flex-wrap: wrap; }
+  .arka-satir { grid-template-columns: auto minmax(0, 1fr); }
+  .arka-aciklama { grid-column: 1 / -1; }
   #bolumler { flex: none; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: 1fr; }
   .bolum img { flex: none; aspect-ratio: 16 / 10; height: auto; }
   .bolum span { flex: 1; }
@@ -254,6 +257,7 @@ svg { display: block; }
   #sonuc .sol { width: auto; flex: none; overflow: visible; }
   #sonuc .sag { flex: none; padding: 14px; }
   #fotolar { flex: none; grid-template-rows: repeat(2, 31vw); }
+  #hizYazi { position: static; order: 9; padding: 0 4px 4px; }
   .sonuc-dugmeler { margin-top: 4px; }
   #fotoBuyuk .ust-dugmeler { top: calc(12px + env(safe-area-inset-top, 0px)); }
 }
@@ -267,6 +271,31 @@ svg { display: block; }
   .secenek button { height: 36px; }
   .zorluk-aciklama { margin-top: 4px; font-size: 11.5px; line-height: 14px; min-height: 28px; }
   .yardim-dugme { width: 40px; height: 40px; }
+  #menu .sag { gap: 8px; padding: 14px 16px; }
+  /* yardım penceresi alçak yatay ekranda kaydırmadan sığsın */
+  .orta-pencere > .kart { padding: 14px 18px; gap: 8px; }
+  .orta-pencere h2 { font-size: 19px; }
+  .yardim-liste { gap: 6px; }
+  .yardim-liste li { font-size: 12.5px; line-height: 1.35; }
+  .yardim-liste li b.n { width: 20px; height: 20px; font-size: 11px; }
+  .puan-tablo { font-size: 12.5px; gap: 3px 12px; padding: 8px 12px; }
+  .orta-pencere p { font-size: 12.5px; line-height: 1.4; }
+  .iki-sutun { gap: 14px; }
+  .pd .dugme { height: 42px; }
+  /* sonuç ekranı: 3 oyuncuda da düğmeler kaydırmadan görünsün */
+  #sonuc { padding-top: 10px; padding-bottom: 24px; gap: 10px; }
+  #sonuc .sol { padding: 12px 14px; gap: 8px; }
+  #sonuc .sag { padding: 12px 14px; }
+  .kupa { width: 46px; height: 46px; }
+  .kazanan h1 { font-size: 22px; }
+  .sira { gap: 6px; }
+  .sira-satir { padding: 5px 10px; }
+  .sira-satir small { font-size: 11px; line-height: 1.25; }
+  .sira-satir .top { font-size: 19px; }
+  .sonuc-dugmeler .dugme { height: 42px; }
+  .arka-satir { padding-bottom: 8px; }
+  #arkaSec button { height: 34px; font-size: 13.5px; }
+  .arka-aciklama { font-size: 11.5px; line-height: 14px; }
 }
 @media (max-height: 380px) {
   #menu .sol, #menu .sag, #sonuc .sol, #sonuc .sag { padding: 12px; }
@@ -323,6 +352,9 @@ svg { display: block; }
     <button class="dugme ana" id="basla" type="button">BAŞLA</button>
   </div>
   <div class="kart sag">
+    <div class="arka-satir"><div class="etiket">Arka plan</div>
+      <div class="secenek" id="arkaSec"><button type="button" data-v="kamera">Düz kamera</button><button type="button" data-v="bolum">Bölüm resmi</button></div>
+      <p class="arka-aciklama" id="arkaAciklama"></p></div>
     <div class="baslik-satir"><h2>Bölüm seç</h2><span>Engeller ve sesler bölüme göre değişir</span></div>
     <div id="bolumler"></div>
   </div>
@@ -330,27 +362,23 @@ svg { display: block; }
 
 <!-- OYUN GÖSTERGELERİ -->
 <section id="hud" class="ekran">
-  <div class="hud-sol">
-    <button class="hud-kutu" id="durdurDugme" type="button" aria-label="Oyunu durdur"><svg viewBox="0 0 24 24" fill="#F1F5F9" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg></button>
-    <div class="hud-kutu bolum-adi"><b id="hudBolum">Sahil</b><small id="hudTur">Tur 1</small></div>
+  <div class="sayac" id="sayac">
+    <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="37" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3"/><circle id="sayacHalka" cx="42" cy="42" r="37" fill="none" stroke="#67E8F9" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="232.5" stroke-dashoffset="0"/></svg>
+    <b id="sayacSayi">3</b>
   </div>
-  <div class="sayac hud-kutu" id="sayac" style="border-radius:50%">
-    <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="37" fill="none" stroke="#2B3656" stroke-width="5"/><circle id="sayacHalka" cx="42" cy="42" r="37" fill="none" stroke="#22D3EE" stroke-width="5" stroke-linecap="round" stroke-dasharray="232.5" stroke-dashoffset="0"/></svg>
-    <div><b id="sayacSayi">3</b><small>saniye</small></div>
-  </div>
-  <div class="bilgi-hap gizli" id="fotoHap"><svg viewBox="0 0 24 24" fill="none" stroke="#0B1020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Fotoğraf çekildi</span></div>
-  <div class="puanlar" id="puanlar"></div>
-  <div class="sure-cubuk hud-kutu"><span id="sureYazi">Kalan süre</span><div class="cubuk"><i id="sureDolu" style="transition:none"></i></div><b id="sureSayi">3:00</b></div>
 </section>
 
 <!-- KURULUM: canlı kamera, örnek engeller, BAŞLAT -->
 <section id="kurulum" class="ekran">
-  <div class="kur-ust hud-kutu"><b id="kurBaslik">Kameranın karşısına geçin</b><span>Telefonu yan çevirip dik koy. 2-3 adım geri çekilin, herkes boydan görünsün.</span></div>
+  <div class="kur-ust hud-kutu"><b id="kurBaslik">Kameranın karşısına geçin</b><span>Telefonu yan çevirip dik koy. 2-3 adım geri çekilin, herkes boydan görünsün.</span><span id="kurDurdur" class="kur-durdur"></span></div>
   <button class="baslat-dugme" id="baslat" type="button"><svg viewBox="0 0 24 24" fill="#062033" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>BAŞLAT</button>
   <div class="kur-alt">
     <button class="dugme" id="kurGeri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Geri</button>
     <div class="oyuncu-cipleri hud-kutu" id="kurCipler"></div>
+    <div class="kur-sag">
+    <button class="dugme iki-satir" id="kurArka" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="8.5" r="1.6"/></svg><span><small>Arka plan</small><b>Düz kamera</b></span></button>
     <button class="dugme" id="kurKamera" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><path d="M9 13.5h6M13 11.5l2 2-2 2"/></svg><span>Ön kamera</span></button>
+    </div>
   </div>
 </section>
 <!-- KAMERA YENİDEN AÇILIYOR -->
@@ -381,6 +409,7 @@ svg { display: block; }
     <div class="baslik-satir"><h2>Tur fotoğrafları</h2><button class="dugme ikinci" id="hepsiniKaydet" type="button" style="height:38px;font-size:14px">Hepsini kaydet</button></div>
     <div id="fotolar"></div>
   </div>
+  <p class="yapimci" id="hizYazi"></p>
 </section>
 
 <!-- FOTOĞRAF BÜYÜK -->

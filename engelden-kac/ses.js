@@ -174,6 +174,8 @@ export const Ses = {
   ortamKis(kis) { ortamKisik = !!kis; ortamUygula(0.2); },
   tik(son) { ton(son ? 1320 : 880, son ? 0.25 : 0.12, { tip: 'triangle', ses: 0.35 }); },
   geliyor() { hisirti(0.9, { frekans: 2500, f2: 300, ses: 0.18, q: 1.2 }); },
+  // kolay seviyelerde engel bölgeleri belirince kısa, net uyarı (iki tık bip)
+  uyari() { ton(1046, 0.09, { tip: 'square', ses: 0.07 }); ton(1318, 0.11, { tip: 'square', ses: 0.07, bas: 0.12 }); },
   deklansor() { hisirti(0.06, { frekans: 3000, ses: 0.5, q: 0.5, tip: 'highpass' }); hisirti(0.09, { frekans: 1800, ses: 0.35, bas: 0.07, q: 0.6 }); },
   carpma() { ton(160, 0.35, { f2: 50, ses: 0.6 }); hisirti(0.3, { frekans: 500, f2: 120, ses: 0.4, tip: 'lowpass' }); },
   kacis() { [784, 988, 1175].forEach((f, i) => ton(f, 0.22, { tip: 'triangle', ses: 0.22, bas: i * 0.07 })); },
