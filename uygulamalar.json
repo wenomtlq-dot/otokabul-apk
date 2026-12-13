@@ -34,5 +34,14 @@
     "apk": "https://raw.githubusercontent.com/wenomtlq-dot/otokabul-apk/main/FotoTemizlik.apk",
     "surum": "surum_foto.json",
     "aciklama": "Yeni fotoğraf, ekran görüntüsü ya da WhatsApp'tan gelen resim için \"Kalsın mı, silinsin mi?\" diye sorar. Cevap vermediklerini bir süre sonra kendisi temizler, galerin dolmaz."
+  },
+  {
+    "ad": "Oto Havale",
+    "paket": "com.otohavale",
+    "emoji": "💸",
+    "renk": "#1B55E2",
+    "apk": "https://raw.githubusercontent.com/wenomtlq-dot/otokabul-apk/main/OtoHavale.apk",
+    "surum": "surum_havale.json",
+    "aciklama": "WhatsApp mesajından IBAN'ı, alıcıyı ve tutarı kendisi seçer. Onaylayınca banka uygulamanı açar; bilgileri üstteki küçük panelden tek dokunuşla kopyalar ya da yapıştırırsın."
   }
 ]
