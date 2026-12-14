@@ -156,7 +156,7 @@ export class Algi {
       this.bekleyen.set(id, { ok, z, foto: !!sec.foto && !sec.isinma, isinma: !!sec.isinma });
       if (sec.foto) this.fotoYolda.add(id);
       try {
-        this.isci.postMessage({ tur: 'is', id, kare, seg: !!sec.seg, poz: !!sec.poz, foto: !!sec.foto, imza: !!sec.imza, resim: !!sec.resim, roi: sec.roi || null, geriVer: !!sec.geriVer }, [kare]);
+        this.isci.postMessage({ tur: 'is', id, kare, seg: !!sec.seg, poz: !!sec.poz, foto: !!sec.foto, imza: !!sec.imza, resim: !!sec.resim, beklenen: sec.beklenen | 0, serit: sec.serit | 0, butce: sec.butce == null ? null : sec.butce, oncelik: sec.oncelik || [], roi: sec.roi || null, geriVer: !!sec.geriVer }, [kare]);
       } catch (e) {
         clearTimeout(z); this.bekleyen.delete(id); this.fotoYolda.delete(id); kapat(kare); ok(null);
         this._sayfayaGec(`gönderilemedi: ${(e && e.message) || e}`);
@@ -167,7 +167,7 @@ export class Algi {
   _sayfaIs(kare, sec) {
     return new Promise((ok) => setTimeout(() => {
       if (!this.C || !this.hazir) { kapat(kare); ok(null); return; }
-      const r = this.C.isle({ kare, seg: sec.seg, poz: sec.poz, foto: sec.foto, imza: sec.imza, resim: sec.resim, roi: sec.roi || null });
+      const r = this.C.isle({ kare, seg: sec.seg, poz: sec.poz, foto: sec.foto, imza: sec.imza, resim: sec.resim, beklenen: sec.beklenen | 0, serit: sec.serit | 0, butce: sec.butce == null ? null : sec.butce, oncelik: sec.oncelik || [], roi: sec.roi || null });
       r.kare = sec.geriVer ? kare : null;
       if (!sec.geriVer) kapat(kare);
       ok(this._sonucIsle(r, sec.foto && !sec.isinma, !!sec.isinma));

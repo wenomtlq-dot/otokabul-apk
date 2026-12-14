@@ -19,7 +19,7 @@ const Tel = window.Tel || null;
 const P = new URLSearchParams(location.search);
 const TEST_SN = Number(P.get('sure')) || 0;
 const HATA_GOSTER = P.has('hata');
-const SURUM = '1.5';
+const SURUM = '1.6';
 // Deneme: ?isci=yok (arka işçi kapalı, sayfada çalışır), ?isci=404 (olmayan işçi dosyası), ?olcek=sabit (çözünürlük düşürme kapalı)
 const ISCI_PARAM = P.get('isci');
 const OLCEK_SABIT = P.get('olcek') === 'sabit';
@@ -63,7 +63,8 @@ let Z = ZORLUK[3];
 // Tur süresi T(n) = T0 - adim x (n-1), en az Tmin. Sayaç her turda 3-2-1 sayar (her sayı T/3).
 // Fotoğraf (sonuç) süresi R = 1 sn + (T - 1 sn) x 0,7, 0,9 ile 2,6 sn arasında.
 const turSuresi = (n) => Math.max(Z.Tmin, Z.T0 - Z.adim * (n - 1));
-const sonucSuresi = (T) => Math.max(900, Math.min(2600, 1000 + (T - 1000) * 0.7));
+const SONUC_TEST = Number(P.get('sonucMs')) || 0;   // yalnızca deneme: yavaş test makinesinde sonuç süresi
+const sonucSuresi = (T) => SONUC_TEST || Math.max(900, Math.min(2600, 1000 + (T - 1000) * 0.7));
 const FOTO_ILK = 12, FOTO_EN_FAZLA = 40;   // ilk 12 tur hep, sonra her 3 turda bir; en çok 40 fotoğraf
 let TUR_MS = 3000, SONUC_MS = 2400;
 const ISKELET = [[11, 12], [11, 23], [12, 24], [23, 24], [11, 13], [13, 15], [12, 14], [14, 16], [23, 25], [25, 27], [24, 26], [26, 28], [27, 31], [28, 32], [0, 11], [0, 12], [15, 19], [16, 20]];
@@ -182,8 +183,20 @@ function oyuncuKayitBagla() {
     const sv = (kk && kk.seviye) || kayitSeviye[i];
     o.seviye = ZORLUK[sv] ? sv : ayar.zorluk;
   });
+  ayirtHesapla(); benzerYaz();
 }
-const kopyaImza = (a) => (a ? { govde: a.govde && a.govde.slice(), bacak: a.bacak && a.bacak.slice(), boy: a.boy, tam: a.tam, omuz: a.omuz } : null);
+/** Birbirinden ayırt edilemeyen oyuncular varsa (boy ve giysi benzer) kayıt ve kurulum ekranında açıkça yazılır. */
+function benzerYaz() {
+  let y = '';
+  if (benzerCiftler.length) {
+    const [i, j] = benzerCiftler[0];
+    y = `${i + 1}. ve ${j + 1}. oyuncu boy ve giysiyle birbirinden ayırt edilemiyor. Oyunda yerinizden takip edilirsiniz: birbirinizin yerine geçmeyin. Biri farklı renk bir şey giyip "Yeniden çek" derse daha iyi ayrılır.`;
+  } else if (oyuncular.filter((o) => o.imza).length >= 2 && renkAyirt < 0.3) {
+    y = 'Giysileriniz benzer; sizi boyunuzdan ayırıyoruz.';
+  }
+  for (const id of ['kayitBenzer', 'kurBenzer']) { const el = $(id); if (!el) continue; el.textContent = y; el.classList.toggle('gizli', !y); }
+}
+const kopyaImza = (a) => (a ? { govde: a.govde && a.govde.slice(), bacak: a.bacak && a.bacak.slice(), boy: a.boy, tam: a.tam, omuz: a.omuz, olcek: a.olcek || 0, omuzOlcek: a.omuzOlcek || 0, ayakta: !!a.ayakta } : null);
 
 // ------------------------------------------------------------ ekranlar
 const EKRANLAR = ['yukleme', 'menu', 'hud', 'kayit', 'kurulum', 'sonuc', 'fotoBuyuk'];
@@ -501,33 +514,67 @@ function pozOzet(lm, k) {
   const ref = referans(n);
   return { n, merkez: { x: ort(ref.map((p) => p.x)), y: ort(ref.map((p) => p.y)) }, bas: basBul(n) };
 }
-// ---- kimlik: giysi rengi (gövde + bacak) ve boy imzası. Bhattacharyya uzaklığı (0 aynı, 1 tamamen farklı).
+// ---- kimlik (1.6): önce vücut büyüklüğü, sonra yer/iz sürekliliği, en son giysi rengi.
+// Büyüklük uzaklıktan bağımsız ölçülür (işçide): dik duran kişide boy / (ayak − ufuk); oturan/eğilen kişide omuz / (ayak − ufuk).
+// Renk yalnızca kayıtlı oyuncuların renkleri gerçekten farklıysa sayılır (iki koyu giysi → ağırlık ~0).
 function hist(a, b) { let t = 0; for (let i = 0; i < a.length; i++) t += Math.sqrt(a[i] * b[i]); return 1 - Math.min(1, t); }
-function imzaMesafe(a, b) {
+/** Yalnızca giysi rengi uzaklığı (0 aynı, 1 tamamen farklı). */
+function renkMesafe(a, b) {
   if (!a || !b) return null;
   let top = 0, ag = 0;
   if (a.govde && b.govde) { top += hist(a.govde, b.govde); ag += 1; }
   if (a.bacak && b.bacak) { top += 0.6 * hist(a.bacak, b.bacak); ag += 0.6; }
-  if (!ag) return null;
-  let d = top / ag;
-  // boy (çocuk ile yetişkini ayırır): ikisi de boydan görünüyorsa
-  if (a.tam && b.tam && a.boy > 0.05 && b.boy > 0.05) d += 0.8 * Math.min(1, Math.abs(a.boy - b.boy) / Math.max(a.boy, b.boy));
-  return d;
+  return ag ? top / ag : null;
+}
+/** Büyüklük farkı: 0 aynı, ~0,5 baba-çocuk. null: karşılaştırılamaz. {g: güven 0..1} */
+function boyFark(a, b) {
+  if (!a || !b) return null;
+  // asıl ölçü dik duran kişinin boyu; o yoksa omuz genişliği (gürültülü, yarım ağırlık)
+  if (a.ayakta && b.ayakta && a.olcek > 0.3 && b.olcek > 0.3) return { d: Math.abs(Math.log(a.olcek / b.olcek)), g: 1 };
+  if (a.omuzOlcek > 0.03 && b.omuzOlcek > 0.03) return { d: Math.abs(Math.log(a.omuzOlcek / b.omuzOlcek)), g: 0.5 };
+  return null;
+}
+/** Eski imza uzaklığı (kayıt ekranında "bu kişi zaten kayıtlı" ve kayıt testi için): renk + büyüklük. */
+function imzaMesafe(a, b) {
+  const r = renkMesafe(a, b), f = boyFark(a, b);
+  if (r == null && !f) return null;
+  return (r == null ? 0 : r) + (f ? Math.min(1, f.d * 1.6) * f.g : 0);
 }
 const kayitliMi = () => oyuncular.length > 0 && oyuncular.every((o) => o.imza);
-/** Kişileri oyunculara en iyi toplam eşleşmeyle atar (≤3 oyuncu, tüm olasılıklar denenir).
- *  Kayıtlıysa asıl ölçü imzadır (giysi rengi, boy); yer sürekliliği yalnızca eşitliği bozar. */
+/** Kayıtlı oyuncuların renkleri ne kadar ayırt edici (0: aynı gibi, 1: çok farklı). Kayıttan sonra bir kez hesaplanır. */
+let renkAyirt = 1, boyAyirt = 1, benzerCiftler = [];
+function ayirtHesapla() {
+  let enAzR = 1, enAzB = 1; benzerCiftler = [];
+  for (let i = 0; i < oyuncular.length; i++) for (let j = i + 1; j < oyuncular.length; j++) {
+    const a = oyuncular[i].imza, b = oyuncular[j].imza; if (!a || !b) continue;
+    const r = renkMesafe(a, b), f = boyFark(a, b);
+    if (r != null) enAzR = Math.min(enAzR, r);
+    const bd = f ? f.d : 0; enAzB = Math.min(enAzB, bd);
+    if ((r == null || r < 0.3) && bd < 0.14) benzerCiftler.push([i, j]);
+  }
+  renkAyirt = Math.max(0, Math.min(1, (enAzR - 0.18) / 0.35));
+  boyAyirt = enAzB;
+}
+/** Kişileri oyunculara en iyi toplam eşleşmeyle atar (en çok 5 kişi, tüm olasılıklar denenir).
+ *  Kayıtlıysa: büyüklük (asıl) + yer/iz + renk (ayırt ediciyse). Kayıtsızsa yer + iz. */
+let sonEslesme = null;   // kayıtlar için: son eşleşmenin gerekçesi
 function eslestir(ozetler, now) {
-  const N = oyuncular.length, D = ozetler.length, CEZA = W * (kayitliMi() ? 0.7 : 0.45);
+  const N = oyuncular.length, D = ozetler.length, kayitli = kayitliMi(), CEZA = W * (kayitli ? 0.9 : 0.45);
   let enIyi = new Array(N).fill(-1), enIyiM = Infinity;
   const kul = new Array(D).fill(false), at = new Array(N).fill(-1);
+  const neden = {};
   const maliyet = (i, d) => {
     const o = oyuncular[i];
     const z = ozetler[d];
-    const im = imzaMesafe(o.imza, z.imza);
-    if (im != null) {
-      const yer = o.merkez && now - o.gorulme < 2000 ? Math.min(1, Math.hypot(o.merkez.x - z.merkez.x, o.merkez.y - z.merkez.y) / W) : 0.5;
-      return W * (1.2 * im + 0.12 * yer - (z.id != null && o.adayId === z.id ? 0.04 : 0));
+    const taze = o.merkez && now - o.gorulme < 2500;
+    const yer = taze ? Math.min(1, Math.hypot(o.merkez.x - z.merkez.x, o.merkez.y - z.merkez.y) / (W * 0.5)) : 0.5;
+    const iz = z.id != null && o.adayId === z.id && taze;
+    if (kayitli && z.imza) {
+      const f = boyFark(o.imza, z.imza), r = renkMesafe(o.imza, z.imza);
+      const b = f ? Math.min(1.2, f.d * 2.2) * f.g : 0.25;
+      const m = W * (1.4 * b + 0.45 * yer - (iz ? 0.12 : 0) + 0.6 * renkAyirt * (r == null ? 0.3 : r));
+      neden[i + ':' + d] = { b: +b.toFixed(2), yer: +yer.toFixed(2), iz, r: r == null ? null : +r.toFixed(2) };
+      return m;
     }
     if (!o.merkez) return W * 0.25;
     let m = Math.hypot(o.merkez.x - z.merkez.x, o.merkez.y - z.merkez.y);
@@ -549,6 +596,7 @@ function eslestir(ozetler, now) {
     for (let d = 0; d < D; d++) if (!kul[d]) { kul[d] = true; at[i] = d; ara(i + 1, top + maliyet(i, d)); kul[d] = false; at[i] = -1; }
   };
   ara(0, 0);
+  sonEslesme = enIyi.map((d, i) => (d >= 0 ? neden[i + ':' + d] || null : null));
   return enIyi;
 }
 // ---- oyuncu seçimi: kamerada N'den çok kişi varsa (oturanlar, kenardaki yüzler) hareket eden, ayakta, boydan görünen,
@@ -644,6 +692,7 @@ function imzaTazele(o, z, ozetler) {
     for (let i = 0; i < 16; i++) o.imza[al][i] += (z.imza[al][i] - o.imza[al][i]) * k;
   }
   if (o.imza.tam && z.imza.tam) o.imza.boy += (z.imza.boy - o.imza.boy) * k;
+  if (o.imza.ayakta && z.imza.ayakta && z.imza.olcek > 0.3) o.imza.olcek += (z.imza.olcek - o.imza.olcek) * k;
 }
 /** Geri sayımın SONUNDA seçilen kişilere soldan sağa numara verir. */
 function oyunculariAta(now) {
@@ -760,10 +809,21 @@ function besle(now) {
   if (seg) { gonderilen.seg++; if (durum === 'tur') gonderilen.segTur++; }
   if (poz) gonderilen.poz++;
   kareAl(video, fw, fh)
-    .then((bm) => { if (bu !== oturum) { if (bm.close) bm.close(); return null; } return algi.is(bm, { seg, poz, roi, geriVer: seg, imza: poz && imzaGerek(), resim: poz && durum === 'kayit' }); })
+    .then((bm) => { if (bu !== oturum) { if (bm.close) bm.close(); return null; } return algi.is(bm, { seg, poz, roi, geriVer: seg, imza: poz && imzaGerek(), resim: poz && durum === 'kayit', ...canliSerit(poz) }); })
     .then((r) => { if (r) sonucIsle(r, k, bu); })
     .catch((e) => hataYaz('kare: ' + ((e && e.message) || e)))
     .finally(() => { if (bu === oturum) besleniyor = false; });
+}
+/** Canlı ikinci bakış: beklenenden az kişi bulunuyorsa her işte sırayla bir şerit de aranır (yalnızca vücut noktası
+ *  hızlıysa — yavaş telefonda canlı akıcılık bozulmasın; fotoğrafta zaten bakılır). */
+let seritSira = 0;
+const SERIT_HEP = P.get('serit') === 'hep';
+function canliSerit(poz) {
+  if (!poz) return {};
+  const beklenen = durum === 'kayit' ? 1 : oyuncular.length || ayar.oyuncu;
+  const bulunan = performance.now() - sonNormZaman < 1500 ? sonNormlar.length : 0;
+  if (bulunan >= beklenen || !(SERIT_HEP || (algi.pozMs || 999) < 120)) return {};
+  return { beklenen, serit: seritSira++ };
 }
 /** Kimlik imzası gerekli mi: kayıt ekranında ve kayıtlı oyuncu varken. */
 const imzaGerek = () => durum === 'kayit' || kayitlar.some(Boolean);
@@ -771,6 +831,20 @@ function kapatSonuc(r, hepsi = false) {
   if (!r) return;
   if (hepsi && r.resimler) for (const x of r.resimler) { try { if (x && x.close) x.close(); } catch (e) { /* yok */ } }
   for (const b of [r.kare, r.seg && r.seg.alfa, r.seg && r.seg.golge]) { try { if (b && b.close) b.close(); } catch (e) { /* yok */ } }
+}
+/** İki ekran kutusunun örtüşmesi: kesişim / küçük kutunun alanı. */
+function kutuOrtusme(a, b) {
+  const w = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), h = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0);
+  if (w <= 0 || h <= 0) return 0;
+  return (w * h) / Math.max(1, Math.min((a.x1 - a.x0) * (a.y1 - a.y0), (b.x1 - b.x0) * (b.y1 - b.y0)));
+}
+/** Aynı kişinin iki kez bulunması (şeritten gelen yarım hali): büyük olan kalır. */
+function tekille(oz) {
+  oz.forEach(ozetOzellik);
+  const sira = oz.map((z, i) => i).sort((a, b) => (oz[b].kutu.y1 - oz[b].kutu.y0) * (oz[b].kutu.x1 - oz[b].kutu.x0) - (oz[a].kutu.y1 - oz[a].kutu.y0) * (oz[a].kutu.x1 - oz[a].kutu.x0));
+  const kal = [];
+  for (const i of sira) if (!kal.some((j) => kutuOrtusme(oz[i].kutu, oz[j].kutu) > 0.6)) kal.push(i);
+  return kal.sort((a, b) => a - b);
 }
 function sonucIsle(r, k, bu) {
   const now = performance.now();
@@ -786,7 +860,10 @@ function sonucIsle(r, k, bu) {
     sonNormlar = r.poz; sonNormZaman = now;
     // kayıt ekranındaki küçük resimler: yalnızca son sonuçtakiler tutulur, eskileri bırakılır
     for (const z of sonOzetler) if (z.kirp && z.kirp.close) { try { z.kirp.close(); } catch (e) { /* yok */ } }
-    takip(r.poz.map((l, j) => { const z = pozOzet(l, k); z.imza = r.imzalar ? r.imzalar[j] : null; z.kirp = r.resimler ? r.resimler[j] : null; return z; }), now);
+    const oz = r.poz.map((l, j) => { const z = pozOzet(l, k); z.imza = r.imzalar ? r.imzalar[j] : null; z.kirp = r.resimler ? r.resimler[j] : null; return z; });
+    const kal = tekille(oz);
+    takip(kal.map((i) => oz[i]), now);
+    sonNormlar = kal.map((i) => r.poz[i]);
   }
 }
 // ROI: oyuncuların vücut noktalarını kapsayan kutu, her yana ~%30 genişletilir, her yönde en az karenin %55'i.
@@ -1171,92 +1248,157 @@ function iskeletMesafe(n, X, Y) {
   if (en === Infinity) for (const p of n) if (p.v >= 0.3) { const d = (p.x - X) ** 2 + (p.y - Y) ** 2; if (d < en) en = d; }
   return Math.sqrt(en);
 }
-// Puanlama (1.5): kişi maskesi her duruşu görür (yerde, uzanmış, kenarda); vücut noktaları yalnızca kimin hangi siluet
-// olduğunu ayırmak için kullanılır. Her kişinin ayrı silueti varsa (fotoğraf görevi) hücre en güçlü siluetin sahibine yazılır;
-// yoksa uzuv çizgilerine en yakın iskelete. İzleyicinin (oyuncu olmayan) hücresi hiçbir oyuncuya yazılmaz.
-// Hiçbir iskelete düşmeyen hücreler, o fotoğrafta vücut noktası bulunamamış oyuncuya son görüldüğü yere göre verilir.
+// Puanlama (1.6): bir oyuncunun "vücut alanı" = kişi maskesi ∪ o kişinin kendi silueti (vücut noktası modelinden) ∪ siluet
+// yoksa iskeletin kendisi (uzuvlar kalın çizgi, gövde dörtgen, baş daire). Böylece kişi maskesi loş/ters ışıklı odada boş
+// çıksa da vücut noktası bulunan herkes puanlanır. Hücrenin sahibi en güçlü siluet; yoksa iskeleti; izleyicininki kimseye yazılmaz.
+// Vücut noktası hiç bulunamayan oyuncu: maskede başka kimseye ait olmayan kişi bölgesi (en büyüğü) onundur.
+// Kadraj dışı yalnızca: (a) iskeletin yarıdan çoğu yanlardan/üstten dışarıda VE görünen alanı olağanın yarısından az, ya da
+// (b) iskeleti yok VE ona verilecek açıklanamayan bir kişi bölgesi de yok. "Görünmedi" yalnızca hiç veri yoksa (işçi sonucu yok).
 const KADRAJ_NOKTA = [0, 11, 12, 23, 24, 25, 26, 27, 28];
-const KADRAJ_CEZA = 50;
-function kadrajDisinda(n, A) {
-  // yanlardan ya da üstten dışarıda kalan ana noktalar sayılır. Alttan taşan (bacaklar görünmüyor: telefon fazla yakın/alçak)
-  // kadraj dışı sayılmaz; kurulum ekranı bunun için ayrıca uyarır.
+const KADRAJ_CEZA = 100;
+function disariSay(n, A) {
+  // yanlardan ya da üstten dışarıda kalan ana noktalar. Alttan taşan (bacaklar görünmüyor: yakın duran çocuk) sayılmaz.
   let dis = 0;
   for (const i of KADRAJ_NOKTA) { const p = n[i]; if (p.x < A.x0 || p.x > A.x1 || p.y < A.y0) dis++; }
-  return dis > KADRAJ_NOKTA.length / 2;   // vücudun yarısından çoğu kameranın dışında
+  return dis;
+}
+/** İskeletin kapladığı alan (siluet yoksa): uzuvlar omuz genişliğiyle orantılı kalın çizgi, gövde dörtgeni, baş dairesi. */
+function kapsulHazirla(n) {
+  const ow = n[11].v > 0.3 && n[12].v > 0.3 ? Math.hypot(n[11].x - n[12].x, n[11].y - n[12].y) : 0;
+  const ref = referans(n), yuk = ref.length ? Math.max(...ref.map((p) => p.y)) - Math.min(...ref.map((p) => p.y)) : 0;
+  const olc = Math.max(ow, yuk * 0.3, H * 0.04);
+  const govde = [11, 12, 24, 23].every((i) => n[i].v > 0.3) ? [11, 12, 24, 23].map((i) => n[i]) : null;
+  const bas = n[0].v > 0.3 ? { x: n[0].x, y: n[0].y, r: olc * 0.5 } : null;
+  return { n, kal: olc * 0.28, govde, bas };
+}
+function dortgenIcinde(q, X, Y) {
+  let ic = false;
+  for (let i = 0, j = q.length - 1; i < q.length; j = i++) {
+    if ((q[i].y > Y) !== (q[j].y > Y) && X < ((q[j].x - q[i].x) * (Y - q[i].y)) / (q[j].y - q[i].y || 1e-9) + q[i].x) ic = !ic;
+  }
+  return ic;
+}
+function kapsulIcinde(c, X, Y) {
+  if (c.bas && Math.hypot(c.bas.x - X, c.bas.y - Y) < c.bas.r) return true;
+  if (c.govde && dortgenIcinde(c.govde, X, Y)) return true;
+  return iskeletMesafe(c.n, X, Y) < c.kal;
 }
 function puanla(maske, mw, mh, k, iskeletler, roi = null, digerleri = [], sil = null) {
-  const now = performance.now(), A = gorAlan();
+  const A = gorAlan();
   const GX = 160, GY = Math.max(40, Math.round(160 * H / W)), cw = W / GX, ch = H / GY;
   const hucreler = oyuncular.map(() => []);
   const silSay = sil ? sil.siluetler.map(() => 0) : [];
-  puanIz = { silSay };
+  puanIz = { silSay, kaynak: { maske: 0, siluet: 0, kapsul: 0 } };
   const izgara = new Int8Array(GX * GY).fill(-9);   // -9 boş, -1 izleyici, -2 sahipsiz, -3 bir iskeletin yakını, 0.. oyuncu
   const varIsk = iskeletler.map((s, i) => (s ? i : -1)).filter((i) => i >= 0);
+  // silueti olmayan iskeletler (canlıdan gelen son iskelet, ya da fotoğraf görevi siluet vermedi): kapsül alanı
+  const silVar = new Set();
+  if (sil) sil.sahip.forEach((s, j) => { if (s >= 0 && sil.siluetler[j]) silVar.add(s); });
+  const kapsul = iskeletler.map((n, i) => (n && !silVar.has(i) ? kapsulHazirla(n) : null));
+  const disKapsul = sil ? [] : digerleri.map(kapsulHazirla);
   for (let gy = 0; gy < GY; gy++) {
     const Y = (gy + 0.5) * ch;
     for (let gx = 0; gx < GX; gx++) {
       const X = (gx + 0.5) * cw;
       const [u0, v0] = ekrandanNorma(k, X, Y);
       if (u0 < 0 || u0 >= 1 || v0 < 0 || v0 >= 1) continue;
-      let u = u0, v = v0;
-      if (roi) {   // canlı maske yalnızca ROI'yi kapsar; dışı arka plandır
-        u = (u - roi[0]) / (roi[2] - roi[0]); v = (v - roi[1]) / (roi[3] - roi[1]);
-        if (u < 0 || u >= 1 || v < 0 || v >= 1) continue;
+      let maskeVar = false;
+      if (maske) {
+        let u = u0, v = v0, ic = true;
+        if (roi) {   // canlı maske yalnızca ROI'yi kapsar; dışı arka plandır
+          u = (u - roi[0]) / (roi[2] - roi[0]); v = (v - roi[1]) / (roi[3] - roi[1]);
+          ic = !(u < 0 || u >= 1 || v < 0 || v >= 1);
+        }
+        maskeVar = ic && maske[((v * mh) | 0) * mw + ((u * mw) | 0)] >= 0.5;
       }
-      if (maske[((v * mh) | 0) * mw + ((u * mw) | 0)] < 0.5) continue;
-      let sahip = -2;   // -2: belli değil, -1: izleyici, 0..: oyuncu
+      let sahip = -9;
+      // 1) kişinin kendi silueti
       if (sil) {
-        let en = -1, ev = 0.3;
+        let en = -1, ev = maskeVar ? 0.3 : 0.5;
         for (let j = 0; j < sil.siluetler.length; j++) {
-          const S = sil.siluetler[j], val = S.veri[((v0 * S.h) | 0) * S.w + ((u0 * S.w) | 0)];
+          const S = sil.siluetler[j]; if (!S) continue;
+          const val = S.veri[((v0 * S.h) | 0) * S.w + ((u0 * S.w) | 0)];
           if (val > ev) { ev = val; en = j; }
         }
-        if (en >= 0) { sahip = sil.sahip[en]; puanIz.silSay[en]++; }
+        if (en >= 0) { sahip = sil.sahip[en]; puanIz.silSay[en]++; if (!maskeVar) puanIz.kaynak.siluet++; }
       }
-      if (sahip === -2) {
+      // 2) silueti olmayan iskeletin kapsülü
+      if (sahip === -9) {
+        for (const i of varIsk) if (kapsul[i] && kapsulIcinde(kapsul[i], X, Y)) { sahip = i; if (!maskeVar) puanIz.kaynak.kapsul++; break; }
+        if (sahip === -9) for (const c of disKapsul) if (kapsulIcinde(c, X, Y)) { sahip = -1; break; }
+      }
+      // 3) yalnızca maske: en yakın iskelet (dibindeyse), izleyici, ya da sahipsiz
+      if (sahip === -9 && maskeVar) {
+        puanIz.kaynak.maske++;
         let en = -1, ed = Infinity;
         for (const i of varIsk) { const d = iskeletMesafe(iskeletler[i], X, Y); if (d < ed) { ed = d; en = i; } }
         let disari = false;
         for (const n of digerleri) if (iskeletMesafe(n, X, Y) < ed) { disari = true; break; }
-        // kişi siluetleri varken hiçbir siluete girmeyen hücre ancak bir iskeletin hemen dibindeyse onundur (kol, saç ucu);
-        // biraz uzaktaysa kimsenin değildir; daha uzaktaysa vücut noktası bulunamamış bir oyuncunun olabilir (sahipsiz)
         if (disari) sahip = -1;
         else if (en >= 0 && ed < H * (sil ? 0.06 : 0.2)) sahip = en;
-        else if (sil && en >= 0 && ed < H * 0.12) sahip = -3;
+        else if (en >= 0 && ed < H * 0.12) sahip = -3;
+        else sahip = -2;
       }
+      if (sahip === -9) continue;
       izgara[gy * GX + gx] = sahip;
       if (sahip >= 0) hucreler[sahip].push(X, Y);
     }
   }
-  // vücut noktası bulunamayan ama maskede görünen oyuncu (yerde, uzanmış, kenarda): maskede başka kimseye değmeyen,
-  // kişi büyüklüğünde ayrı bir sahipsiz bölge onundur. Birinin vücuduna bitişik parçalar (arka plandan taşan maske) sayılmaz.
   Object.assign(puanIz, { maske: 0, d: { '-1': 0, '-2': 0, '-3': 0 } });
   for (let c = 0; c < izgara.length; c++) { const v = izgara[c]; if (v === -9) continue; puanIz.maske++; if (v < 0) puanIz.d[v]++; }
+  // vücut noktası bulunamayan oyuncular: açıklanamayan kişi bölgeleri (büyükten küçüğe), her oyuncuya en çok bir bölge,
+  // son görüldüğü yere en yakın olan. Bölge bir başkasına değebilir (arkasında duran baba gibi).
   const kayip = oyuncular.map((o, i) => (!iskeletler[i] ? i : -1)).filter((i) => i >= 0);
-  const bolgeler = kayip.length ? sahipsizBolgeler(izgara, GX, GY, 80) : [];
-  for (const b of bolgeler) {
-    let en = kayip.length === 1 ? kayip[0] : -1, ed = W * 0.5;
-    if (en < 0) for (const i of kayip) { const m = oyuncular[i].merkez; if (!m) continue; const d = Math.hypot(m.x - (b.gx + 0.5) * cw, m.y - (b.gy + 0.5) * ch); if (d < ed) { ed = d; en = i; } }
-    if (en >= 0) for (const c of b.hucre) hucreler[en].push((c % GX + 0.5) * cw, ((c / GX | 0) + 0.5) * ch);
+  const bolgeler = kayip.length ? sahipsizBolgeler(izgara, GX, GY, 40) : [];
+  const bolgeAldi = new Set();
+  for (const b of bolgeler.sort((a, c) => c.hucre.length - a.hucre.length)) {
+    let en = -1, ed = Infinity;
+    for (const i of kayip) {
+      if (bolgeAldi.has(i)) continue;
+      // bölge o oyuncu olacak kadar büyük mü: olağan alanının en az %30'u (başkasına değiyorsa %50'si); bilinmiyorsa 80 / 160 hücre.
+      // (birinin yanından taşan maske, sandalye kenarı gibi küçük parçalar oyuncu sayılmaz)
+      const tip = oyuncular[i].tipikHucre || 0, gerek = b.degiyor ? (tip ? tip * 0.5 : 160) : (tip ? tip * 0.3 : 80);
+      if (b.hucre.length < Math.max(40, gerek)) continue;
+      const m = oyuncular[i].merkez, d = m ? Math.hypot(m.x - (b.gx + 0.5) * cw, m.y - (b.gy + 0.5) * ch) : W;
+      // az önce başka yerde görülen oyuncu birden oraya geçmiş olamaz (kameradan çıkan oyuncu, kalan bir eşyayla puanlanmasın)
+      if (m && performance.now() - oyuncular[i].gorulme < 2500 && d > W * 0.35) continue;
+      if (d < ed) { ed = d; en = i; }
+    }
+    if (en < 0) continue;
+    bolgeAldi.add(en);
+    for (const c of b.hucre) hucreler[en].push((c % GX + 0.5) * cw, ((c / GX | 0) + 0.5) * ch);
   }
-  const enAzHucre = 24;
+  const enAzHucre = 24, veriVar = !!maske || varIsk.length > 0;
   return oyuncular.map((o, i) => Object.assign(oyuncuPuan(o, i), { hucre: hucreler[i].length / 2 }));
   function oyuncuPuan(o, i) {
     const h = hucreler[i], say = h.length / 2, kisi = ZORLUK[o.seviye || ayar.zorluk].kisi;
     const n = iskeletler[i];
     let etiket = n ? basBul(n) : null;
     const yedekEtiket = () => o.bas || { x: W * (0.5 + (i - (oyuncular.length - 1) / 2) * 0.25), y: H * 0.35 };
-    // kadraj dışı: vücudun yarısından çoğu kamera dışında, ya da hiç görünmüyor ve en son kenardaydı / uzun süredir görülmüyor
-    if (n && kadrajDisinda(n, A)) return { durum: 'kadraj', puan: -KADRAJ_CEZA, carpismalar: [], etiket: etiketIceri(etiket || yedekEtiket(), A) };
-    if (say < enAzHucre) {
-      // en son yanlarda görüldüyse (merkezi kenara yakın ya da kutusu kenara değiyordu) kameradan çıkmıştır. Alt kenar sayılmaz (yere yatan).
-      const m = o.merkez, ku = o.kutu, pay = W * 0.03;
-      const kenarda = (m && (m.x < A.x0 + W * 0.2 || m.x > A.x1 - W * 0.2)) || (ku && (ku.x0 < A.x0 + pay || ku.x1 > A.x1 - pay));
-      // uzun süredir hiç görülmüyor ve maskede de açıklanamayan bir kişi yok: kamerada değil
-      const yok_ = now - (o.gorulme || 0) > 4000 && !bolgeler.length;
-      if (!n && (kenarda || yok_)) return { durum: 'kadraj', puan: -KADRAJ_CEZA, carpismalar: [], etiket: etiketIceri(yedekEtiket(), A) };
-      return { durum: 'yok', puan: 0, carpismalar: [], etiket: etiket || o.bas };
+    if (n) {
+      const dis = disariSay(n, A), tipik = o.tipikHucre || 0;
+      // yarıdan çoğu dışarıda; ama görünen alanı olağanının yarısından çoksa (kenarda ama büyük görünüyor) kadrajda sayılır
+      if (dis > KADRAJ_NOKTA.length / 2 && (tipik ? say < tipik * 0.5 : dis >= 7)) {
+        return { durum: 'kadraj', puan: -KADRAJ_CEZA, carpismalar: [], etiket: etiketIceri(etiket || yedekEtiket(), A), neden: `noktaların ${dis}/9'u dışarıda, alan ${say}${tipik ? '/' + Math.round(tipik) : ''}` };
+      }
     }
+    if (say < enAzHucre) {
+      if (!veriVar) return { durum: 'yok', puan: 0, carpismalar: [], etiket: etiket || o.bas, neden: 'fotoğraf verisi yok' };
+      if (!n) {
+        // en son birinin hemen arkasında görüldüyse (önünde duran kişi onu kapatıyor): ceza yok, "arkada kaldı"
+        const m = o.merkez;
+        if (m && performance.now() - o.gorulme < 3000) {
+          const onunde = iskeletler.concat(digerleri).find((q, j) => q && j !== i && (() => { const kt = noktaKutu(q), pay = (kt.x1 - kt.x0) * 0.15; return m.x > kt.x0 - pay && m.x < kt.x1 + pay; })());
+          if (onunde) return { durum: 'arkada', puan: 0, carpismalar: [], etiket: etiketIceri(yedekEtiket(), A), neden: 'önünde duran birinin arkasında kaldı' };
+        }
+        return { durum: 'kadraj', puan: -KADRAJ_CEZA, carpismalar: [], etiket: etiketIceri(yedekEtiket(), A), neden: 'vücut noktası yok ve açıklanamayan kişi bölgesi yok' };
+      }
+      // iskeleti var ama alanı çok küçük (çok uzakta/çoğu kapalı): iskeletin kendisiyle puanlanır
+      const c = kapsulHazirla(n);
+      for (let gy = 0; gy < GY; gy++) for (let gx = 0; gx < GX; gx++) { const X = (gx + 0.5) * cw, Y = (gy + 0.5) * ch; if (kapsulIcinde(c, X, Y)) h.push(X, Y); }
+      if (h.length / 2 < 4) return { durum: 'yok', puan: 0, carpismalar: [], etiket: etiket || o.bas, neden: 'iskelet çok küçük' };
+    }
+    const neden = n ? (silVar.has(i) ? 'iskelet + kendi silueti' : 'iskelet (siluetsiz)') : 'maskedeki açıklanamayan kişi bölgesi';
     if (!etiket) { let ey = Infinity, ex = 0; for (let j = 0; j < h.length; j += 2) if (h[j + 1] < ey) { ey = h[j + 1]; ex = h[j]; } etiket = { x: ex, y: ey }; }
     const temasHucre = Math.round(5 * kisi.tolerans);   // kolay seviyedeki oyuncuya daha çok temas gerekir
     const carpismalar = [];
@@ -1271,27 +1413,33 @@ function puanla(maske, mw, mh, k, iskeletler, roi = null, digerleri = [], sil = 
     if (carpismalar.length) {
       const puan = -carpismalar.reduce((a, c) => a + c.ceza, 0);
       const derinMax = Math.max(...carpismalar.map((c) => c.derin));
-      return { durum: derinMax > 0.35 ? 'carpti' : 'ucuna', puan, carpismalar, etiket };
+      return { durum: derinMax > 0.35 ? 'carpti' : 'ucuna', puan, carpismalar, etiket, neden };
     }
     let enD = Infinity, bx = 0, by = 0, ee = null;
     for (const e of engeller) for (let j = 0; j < h.length; j += 2) {
       const d = Math.hypot(h[j] - e.x, h[j + 1] - e.y) - e.r;
       if (d < enD) { enD = d; bx = h[j]; by = h[j + 1]; ee = e; }
     }
-    if (!ee) return { durum: 'uzak', puan: 80, carpismalar: [], etiket };
+    if (!ee) return { durum: 'uzak', puan: 80, carpismalar: [], etiket, neden };
     const oran = sinir(enD / (H * 0.3), 0, 1);
     const puan = Math.round(5 + 75 * oran);
     const dd = Math.hypot(bx - ee.x, by - ee.y) || 1;
     const cizgi = { x1: bx, y1: by, x2: ee.x + (bx - ee.x) / dd * ee.r, y2: ee.y + (by - ee.y) / dd * ee.r };
-    return { durum: puan >= 45 ? 'uzak' : 'yakin', puan, carpismalar: [], etiket, cizgi };
+    return { durum: puan >= 45 ? 'uzak' : 'yakin', puan, carpismalar: [], etiket, cizgi, neden };
   }
 }
-/** Sahipsiz (-2) hücrelerin bitişik bölgeleri; başka bir şeye (oyuncu, izleyici, iskelet yakını) değenler ve küçükler atılır. */
+/** İskeletin görünen noktalarının ekran kutusu. */
+function noktaKutu(n) {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const p of n) { if (p.v < 0.5) continue; if (p.x < x0) x0 = p.x; if (p.x > x1) x1 = p.x; if (p.y < y0) y0 = p.y; if (p.y > y1) y1 = p.y; }
+  return x0 === Infinity ? { x0: 0, y0: 0, x1: 0, y1: 0 } : { x0, y0, x1, y1 };
+}
+/** Sahipsiz (-2) hücrelerin bitişik bölgeleri (en az enAz hücre). */
 function sahipsizBolgeler(iz, GX, GY, enAz) {
   const gorulen = new Uint8Array(iz.length), sonuc = [], yigin = [];
   for (let c0 = 0; c0 < iz.length; c0++) {
     if (iz[c0] !== -2 || gorulen[c0]) continue;
-    const hucre = []; let degiyor = false, sx = 0, sy = 0;
+    const hucre = []; let sx = 0, sy = 0, degiyor = false;
     gorulen[c0] = 1; yigin.push(c0);
     while (yigin.length) {
       const c = yigin.pop(), x = c % GX, y = (c / GX) | 0;
@@ -1303,7 +1451,7 @@ function sahipsizBolgeler(iz, GX, GY, enAz) {
         if (v === -2) { if (!gorulen[nc]) { gorulen[nc] = 1; yigin.push(nc); } } else if (v !== -9) degiyor = true;
       }
     }
-    if (!degiyor && hucre.length >= enAz) sonuc.push({ hucre, gx: sx / hucre.length, gy: sy / hucre.length });
+    if (hucre.length >= enAz) sonuc.push({ hucre, gx: sx / hucre.length, gy: sy / hucre.length, degiyor });
   }
   return sonuc;
 }
@@ -1422,12 +1570,20 @@ function kayitGuncelle(now) {
   else if (oz.length > 1) mesaj = `Yalnız ${o.no}. oyuncu görünsün, diğerleri kenara çekilsin.`;
   else {
     const z = oz[0];
-    const onceki = kayitlar.findIndex((kk, i) => kk && i !== kayitSira && imzaMesafe(kk.imza, z.imza) != null && imzaMesafe(kk.imza, z.imza) < 0.18);
+    // aynı kişi mi: aynı iz (kıpırdamadan duran, az önce kaydedilen kişi) ve boyu farklı değil; ya da imzası çok yakın
+    const ayniKisi = (kk) => {
+      const f = boyFark(kk.imza, z.imza);
+      if (kk.adayId != null && kk.adayId === z.id && f && f.g === 1 && f.d < 0.22) return true;
+      const d = imzaMesafe(kk.imza, z.imza);
+      return d != null && d < 0.18;
+    };
+    const onceki = kayitlar.findIndex((kk, i) => kk && i !== kayitSira && ayniKisi(kk));
     if (!z.imza || !z.imza.govde || z.govde < 0.5) mesaj = 'Gövdeniz tam görünsün (omuzlar ve bel).';
     else if (onceki >= 0) mesaj = `Bu kişi ${onceki + 1}. oyuncu olarak kayıtlı. ${o.no}. oyuncu geçsin (aynı giysiyse "Şimdi çek").`;
     else if ((z.hareket || 0) > 0.15) { mesaj = 'Kıpırdamadan durun…'; kayitDuran = { id: z.id, bas: now }; }
     else {
-      if (kayitDuran.id !== z.id) kayitDuran = { id: z.id, bas: now };
+      if (kayitDuran.id !== z.id) kayitDuran = { id: z.id, bas: now, ornek: [] };
+      if (z.imza && kayitDuran.ornek && kayitDuran.son !== z) { kayitDuran.ornek.push(z.imza); kayitDuran.son = z; }
       ilerleme = Math.min(1, (now - kayitDuran.bas) / KAYIT_SURE);
       mesaj = 'Kıpırdamayın, çekiliyor…';
       if (ilerleme >= 1) { kayitCek(z, now); return; }
@@ -1442,8 +1598,15 @@ function kayitSimdi() {
   if (oz.length !== 1 || !oz[0].imza) { ortaBildir('Çekilemedi', 'Kamerada tek bir kişi görünmeli.'); return; }
   kayitCek(oz[0], performance.now());
 }
+const ortanca = (a) => { if (!a.length) return 0; const s = a.slice().sort((x, y) => x - y); return s[s.length >> 1]; };
 function kayitCek(z, now) {
-  const kk = { imza: kopyaImza(z.imza), seviye: kayitSeviye[kayitSira] || null };
+  const kk = { imza: kopyaImza(z.imza), seviye: kayitSeviye[kayitSira] || null, adayId: z.id };
+  // büyüklük ölçüleri kıpırdamadan durulan süredeki karelerin ortancası (tek karenin gürültüsü olmasın)
+  const orn = ((kayitDuran.id === z.id && kayitDuran.ornek) || []).concat([z.imza]).filter(Boolean);
+  const dik = orn.filter((x) => x.ayakta && x.olcek > 0.3);
+  if (dik.length) { kk.imza.olcek = ortanca(dik.map((x) => x.olcek)); kk.imza.ayakta = true; }
+  const om = orn.filter((x) => x.omuzOlcek > 0.03);
+  if (om.length) kk.imza.omuzOlcek = ortanca(om.map((x) => x.omuzOlcek));
   kk.foto = kucukResim(z);
   kk.resim = new Image(); kk.resim.src = kk.foto;
   kayitlar[kayitSira] = kk;
@@ -1489,6 +1652,7 @@ function ayakKontrol(now) {
  *  Geri tuşu (tarayıcıda ekrana dokunmak) geri sayımı iptal edip kurulum ekranına döner. */
 function basliyor(now) {
   if (durum !== 'kurulum') return;
+  defterOyunBasla();
   durum = 'basliyor'; basliyorBasi = now; sonSayac = -1;
   goster('hud');
   SAYAC.kutu.classList.add('gizli');
@@ -1622,12 +1786,22 @@ function fotoCek(now) {
   SAYAC.kutu.classList.add('gizli');
   Ses.deklansor(); Muzik.egil();
   const id = ++fotoNo, bu = oturum;
-  fotoBekle = { id, k, t0: now, sinir: Math.min(1500, SONUC_MS * 0.8) };
+  fotoBekle = { id, k, t0: now, sinir: Math.min(FOTO_SINIR, SONUC_MS * 0.8) };
+  // ikinci bakış (şeritler): süre sınırına sığdığı kadar. Kayıp oyuncunun son görüldüğü yer önce bakılır.
+  const sb = seritButce(fotoBekle.sinir), onc = [];
+  for (const o of oyuncular) if (!(o.merkez && now - o.gorulme < 700) && o.merkez) onc.push(ekrandanNorma(k, o.merkez.x, o.merkez.y)[0]);
+  fotoBekle.butce = sb;
   gonderilen.foto++;
   kareAl(kaynakT, kaynakT.width, kaynakT.height)
-    .then((bm) => { if (fotoBekle && fotoBekle.id === id) fotoBekle.gonder = performance.now(); return algi.is(bm, { seg: true, poz: true, foto: true, imza: imzaGerek() }); })
+    .then((bm) => { if (fotoBekle && fotoBekle.id === id) fotoBekle.gonder = performance.now(); return algi.is(bm, { seg: true, poz: true, foto: true, imza: imzaGerek(), beklenen: oyuncular.length, butce: sb, oncelik: onc }); })
     .then((r) => { if (fotoBekle && fotoBekle.id === id && bu === oturum) fotoSonuc(r, performance.now()); else kapatSonuc(r); })
     .catch((e) => hataYaz('foto: ' + ((e && e.message) || e)));
+}
+const FOTO_SINIR = Number(P.get('fotoSinir')) || 1500;   // deneme: yavaş test makinesinde fotoğraf işine daha çok süre
+/** Fotoğraf işinde kaç şerit (ikinci bakış) sığar: vücut noktası süresine ve fotoğraf işinin olağan süresine göre. */
+function seritButce(sinir) {
+  const poz = algi.pozMs || 60, foto = fotoSure.say ? fotoSure.top / fotoSure.say : poz * 1.6 + (algi.segMs || 30);
+  return Math.max(0, Math.min(5, Math.floor((sinir * 0.75 - foto) / (poz * 1.3))));
 }
 function fotoSonuc(r, now) {
   const b = fotoBekle; fotoBekle = null;
@@ -1663,7 +1837,11 @@ function fotoSonuc(r, now) {
   });
   const iskeletler = oyuncular.map((o, i) => {
     if (at[i] >= 0) { const z = ozetler[at[i]]; o.merkez = z.merkez; o.bas = z.bas; o.nokta = z.n; o.gorulme = now; o.adayId = z.id; o.kutu = z.kutu; return z.n; }
-    return b.t0 - o.gorulme < 600 && !window.__pozYok ? o.nokta : null;
+    if (!(b.t0 - o.gorulme < 600) || window.__pozYok || !o.nokta) return null;
+    // canlıdan kalan son iskelet: bu fotoğrafta orada başka biri bulunduysa (o kişi başka bir oyuncu ya da izleyici) kullanılmaz
+    const kk = o.kutu;
+    if (kk && ozetler.some((z) => z.kutu && kutuOrtusme(kk, z.kutu) > 0.4)) return null;
+    return o.nokta;
   });
   // oyuncuya eşleşmeyen kişiler (izleyiciler): onların vücudu oyunculara puan kaybettirmez
   const digerleri = ozetler.filter((z, d) => !at.includes(d)).map((z) => z.n);
@@ -1671,11 +1849,14 @@ function fotoSonuc(r, now) {
   const sil = r && r.siluetler && r.siluetler.length === ozetler.length && ozetler.length ? { siluetler: r.siluetler, sahip: ozetler.map((z, d) => at.indexOf(d)) } : null;
   sonSil = { var: !!sil, kisi: ozetler.length, seg: !!(r && r.seg), yedek: !!mroi, at: at.slice() };
   // puan ham maskeden (fotoğraf karesinin kendisi, 0,5 eşik)
-  let sonuc = maske ? puanla(maske, mw, mh, mk, iskeletler, mroi, digerleri, mroi ? null : sil) : oyuncular.map((o) => ({ durum: 'yok', puan: 0, carpismalar: [], etiket: o.bas }));
+  const veri = maske || ozetler.length || iskeletler.some(Boolean);
+  let sonuc = veri ? puanla(maske, mw, mh, mk, iskeletler, mroi, digerleri, mroi ? null : sil) : oyuncular.map((o) => ({ durum: 'yok', puan: 0, carpismalar: [], etiket: o.bas, neden: 'fotoğraf verisi yok' }));
   // güvence: kişi siluetleri bir oyuncuyu kaçırdıysa (iskeleti var ama hücresi yok) iskelete göre bölmeye dönülür
-  if (maske && sil && !mroi && sonuc.some((x, i) => iskeletler[i] && x.durum === 'yok')) {
+  if (sil && !mroi && sonuc.some((x, i) => iskeletler[i] && x.durum === 'yok')) {
     sonuc = puanla(maske, mw, mh, mk, iskeletler, mroi, digerleri, null); sonSil.yedek = true; siluetYedekSay++;
   }
+  // oyuncunun olağan görünen alanı (kenarda yarım görünen ama büyük oyuncuyu kadraj dışı saymamak için)
+  sonuc.forEach((x, i) => { if (iskeletler[i] && x.durum !== 'kadraj' && x.durum !== 'yok' && x.hucre > 0) { const o = oyuncular[i]; o.tipikHucre = o.tipikHucre ? o.tipikHucre * 0.7 + x.hucre * 0.3 : x.hucre; } });
   if (r && r.seg && bolumModu()) fotoSahne(k, b.t0 / 1000, r.seg);   // kişiler fotoğraf karesinin kendi maskesiyle
   kapatSonuc(r);
   sonuc.forEach((x, i) => {
@@ -1683,12 +1864,13 @@ function fotoSonuc(r, now) {
     o.puan += x.puan;
     if (x.puan > 0) o.kacis++;
     if (x.carpismalar.length) o.carpma++;
-    if (x.durum !== 'yok' && x.durum !== 'kadraj') o.enIyi = Math.max(o.enIyi, x.puan);
+    if (!['yok', 'kadraj', 'arkada'].includes(x.durum)) o.enIyi = Math.max(o.enIyi, x.puan);
     if (x.durum === 'kadraj') o.kadraj = (o.kadraj || 0) + 1;
     x.toplam = o.puan;
   });
   sonSil.hucre = sonuc.map((x) => x.hucre); sonSil.iz = puanIz; sonSil.merkez = oyuncular.map((o) => o.merkez && [Math.round(o.merkez.x), Math.round(o.merkez.y), Math.round(b.t0 - o.gorulme)]);
   turSonucu = sonuc; sonucGelis = now;
+  defterTur(b, r, ozetler, at, sonuc, now);
   const olc = SONUC_MS / 2400;
   setTimeout(() => {
     if (sonuc.some((x) => x.carpismalar.length)) Ses.carpma();
@@ -1790,7 +1972,7 @@ function oyuncuEtiketleri(c, now) {
   }
 }
 const NO_YAZI = ['0', '1', '2', '3'];
-const ETIKET = { uzak: 'uzağa kaçtı', yakin: 'son anda kaçtı', carpti: 'çarptı', ucuna: 'ucuna değdi', yok: 'görünmedi', kadraj: 'kadraj dışı' };
+const ETIKET = { uzak: 'uzağa kaçtı', yakin: 'son anda kaçtı', carpti: 'çarptı', ucuna: 'ucuna değdi', yok: 'görünmedi', kadraj: 'kadraj dışı', arkada: 'arkada kaldı' };
 /** Sonuç kutusu: büyük puan, altında "N. oyuncu …", en altta küçük "toplam N". */
 function yaziKutusu(c, bas, ana, alt, alt2, renk, cerceve, olcek, resim = null) {
   const fh = H * 0.065 * olcek, ah = H * 0.03 * olcek, th = H * 0.026 * olcek;
@@ -1861,7 +2043,7 @@ function sonucKatmani(c, t, sabit) {
     }
     if (!r.etiket) return;   // hiç görünmeyen (yeri bilinmeyen) oyuncu için kutu yok
     if (!r.yazi) {   // yazılar bir kez hazırlanır
-      r.yazi = r.durum === 'yok' ? '0' : r.puan > 0 ? `+${r.puan}` : `−${Math.abs(r.puan)}`;
+      r.yazi = (r.durum === 'yok' || r.durum === 'arkada') ? '0' : r.puan > 0 ? `+${r.puan}` : `−${Math.abs(r.puan)}`;
       r.altYazi = `${o.no}. oyuncu ${ETIKET[r.durum]}`; r.toplamYazi = `toplam ${r.toplam != null ? r.toplam : o.puan}`;
     }
     const olcek = sabit ? 1 : (a < 1 ? 0.6 + 0.4 * a + Math.sin(a * Math.PI) * 0.15 : 1);
@@ -2044,6 +2226,7 @@ function oyunBitti() {
   $('kazananYazi').textContent = baslik;
   $('zorlukYazi').innerHTML = `Zorluk: <b style="color:${Z.renk}">${Z.ad}</b> · ${bolum.ad}`;
   sonOyunYazi = hizSatiri(true); $('hizYazi').textContent = sonOyunYazi;
+  defterBitir(false);
   let yer = 0, onceki = null;
   const seviyeFarkli = oyuncular.some((o) => (o.seviye || ayar.zorluk) !== ayar.zorluk);   // oyuncuya özel seviye varsa satırda yazılır
   $('sira').innerHTML = sirali.map((o, i) => {
@@ -2064,6 +2247,7 @@ function fotolariGoster() {
   k.innerHTML = fotolar.map((f, i) => `<button type="button" data-i="${i}"><img src="${f.url}" alt="Tur ${f.tur}" loading="lazy"><span>Tur ${f.tur}</span></button>`).join('');
 }
 function menuyeDon() {
+  if (Defter.aktif) defterBitir(true);
   fotoBekle = null;
   durum = 'menu'; duraklatildi = false; donmaBasi = 0; buyukSayac(''); kameraUyari(false);
   Muzik.durdur(); Ses.ortamDur();
@@ -2139,7 +2323,7 @@ function yardim() {
       <span>Son anda kaçış</span><b class="arti">+5'ten başlar</b>
       <span>Engelin ucuna değme</span><b class="eksi">−10</b>
       <span>Engelin ortasına çarpma</span><b class="eksi">−50'ye kadar</b>
-      <span>Kameradan çıkma (kadraj dışı)</span><b class="eksi">−50</b>
+      <span>Kameradan çıkma (kadraj dışı)</span><b class="eksi">−100</b>
     </div>
     <p style="font-size:12px">Birden fazla engele çarpan, her biri için ayrı puan kaybeder.${Tel && Tel.surum ? ` · Sürüm ${Tel.surum()}` : ''}</p>
     <ul class="yardim-liste kucuk-liste">
@@ -2370,6 +2554,212 @@ function ortaBildir(baslik, alt = '', ms = 3200) {
   clearTimeout(obZaman); obZaman = setTimeout(() => $('ortaBildir').classList.add('gizli'), ms);
 }
 
+
+// ------------------------------------------------------------ Kayıtlar (yapımcı için)
+// Son oyunlar cihazda (IndexedDB) tutulur: ayarlar, hız satırı, kamera, kayıt bilgisi; her turda küçültülmüş sonuç fotoğrafı
+// ve puanın nasıl verildiği (kim kime eşlendi ve neden, maske/vücut noktası sayıları, süreler, hangi kural "görünmedi" ya da
+// "kadraj dışı" dedi), yakalanan hatalar. En çok 5 oyun ve ~14 MB. "Gönder" hepsini TEK bir HTML dosyası yapar ve paylaşır.
+const Defter = (() => {
+  const DB = 'engeldenKacKayitlar', DEPO = 'oyunlar', EN_COK_OYUN = 5, EN_COK_BAYT = 14e6, EN_COK_FOTO = 30;
+  let db = null, aktif = null, yazZaman = 0;
+  const genel = [];   // oyun dışındaki hatalar (menüde kamera açılamadı gibi)
+  const ac = () => (db ? Promise.resolve(db) : new Promise((ok, no) => {
+    if (typeof indexedDB === 'undefined') { no(new Error('depo yok')); return; }
+    const r = indexedDB.open(DB, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore(DEPO, { keyPath: 'id' });
+    r.onsuccess = () => { db = r.result; ok(db); };
+    r.onerror = () => no(r.error);
+  }));
+  const islem = (kip, fn) => ac().then((d) => new Promise((ok, no) => {
+    const tx = d.transaction(DEPO, kip), r = fn(tx.objectStore(DEPO));
+    tx.oncomplete = () => ok(r && r.result); tx.onerror = () => no(tx.error); tx.onabort = () => no(tx.error);
+  }));
+  const boyut = (k) => { let b = 4000; for (const x of k.turlar || []) b += 1500 + (x.foto ? x.foto.length : 0) + (x.ham ? x.ham.length : 0); return b; };
+  const hepsi = () => islem('readonly', (s) => s.getAll()).then((a) => (a || []).sort((x, y) => y.id - x.id)).catch(() => []);
+  async function budama() {
+    const a = await hepsi(); let top = 0; const sil = [];
+    a.forEach((k, i) => { top += k.boyut || 0; if (i >= EN_COK_OYUN || (i > 0 && top > EN_COK_BAYT)) sil.push(k.id); });
+    if (sil.length) await islem('readwrite', (s) => { for (const id of sil) s.delete(id); }).catch(() => {});
+  }
+  function yaz(hemen) {
+    if (!aktif) return;
+    clearTimeout(yazZaman);
+    const k = aktif, f = () => { k.boyut = boyut(k); islem('readwrite', (s) => s.put(k)).then(budama).catch(() => {}); };
+    if (hemen) f(); else yazZaman = setTimeout(f, 600);
+  }
+  return {
+    hepsi,
+    temizle: () => islem('readwrite', (s) => s.clear()),
+    get aktif() { return aktif; },
+    basla(bilgi) { aktif = { id: Date.now(), tarih: new Date().toISOString(), surum: SURUM, ...bilgi, turlar: [], hatalar: genel.splice(0) }; yaz(true); },
+    tur(x) {
+      if (!aktif) return;
+      if (aktif.turlar.filter((y) => y.foto).length >= EN_COK_FOTO) { delete x.foto; delete x.ham; }
+      aktif.turlar.push(x); yaz();
+    },
+    hata(m) {
+      const h = { t: new Date().toISOString().slice(11, 19), m: String(m).slice(0, 300) };
+      const l = aktif ? aktif.hatalar : genel;
+      if (l.length < 60 && !(l.length && l[l.length - 1].m === h.m)) l.push(h);
+      if (aktif) yaz();
+    },
+    bitir(ek) { if (!aktif) return; Object.assign(aktif, ek); yaz(true); aktif = null; },
+  };
+})();
+const kacis = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const yuvarla = (v, b = 3) => (typeof v === 'number' ? +v.toFixed(b) : v);
+/** Bir imzanın okunabilir özeti (renk çizelgesi yuvarlanmış). */
+const imzaOzet = (a) => (a ? { olcek: yuvarla(a.olcek), omuzOlcek: yuvarla(a.omuzOlcek), ayakta: !!a.ayakta, boy: yuvarla(a.boy), tam: !!a.tam, govde: a.govde && a.govde.map((v) => yuvarla(v, 2)), bacak: a.bacak && a.bacak.map((v) => yuvarla(v, 2)) } : null);
+const [dfT, dfC] = yeniTuval();
+/** Sonuç fotoğrafının küçük kopyası (etiketleriyle) ve etiketsiz ham kare: kayıt dosyası için JPEG. */
+function defterResim(etiketli, gen, kalite) {
+  try {
+    const h = Math.round(gen * H / W);
+    dfT.width = gen; dfT.height = h;
+    dfC.save(); dfC.scale(gen / W, h / H);
+    dfC.drawImage(fotoT, 0, 0);
+    if (etiketli) sonucKatmani(dfC, 9999, true);
+    dfC.restore();
+    return dfT.toDataURL('image/jpeg', kalite);
+  } catch (e) { return ''; }
+}
+function defterOyunBasla() {
+  try {
+    Defter.basla({
+      ayar: { sure: ayar.sure, oyuncu: ayar.oyuncu, zorluk: ayar.zorluk, zorlukAd: Z.ad, bolum: bolum.id, arkaPlan: ayar.arkaPlan },
+      kamera: { ...kameraBilgi, ayar: { ...ka() }, video: [video.videoWidth, video.videoHeight] },
+      tuval: [W, H], cihaz: navigator.userAgent, uygulama: Tel && Tel.surum ? Tel.surum() : 'tarayıcı',
+      algi: { isci: algi.isciAcik, gpu: algi.gpu, model: algi.model },
+      kayit: oyuncular.map((o) => ({ no: o.no, seviye: o.seviye, kayitli: !!o.imza, imza: imzaOzet(o.imza) })),
+      ayirt: { renk: yuvarla(renkAyirt), boy: yuvarla(boyAyirt), benzer: benzerCiftler.map((c) => c.map((i) => i + 1)) },
+      kayitAtlandi,
+    });
+  } catch (e) { /* kayıt tutulamazsa oyun yine oynanır */ }
+}
+function defterTur(b, r, ozetler, at, sonuc, now) {
+  try {
+    const nk = (n) => n && n.map((p) => [Math.round(p.x), Math.round(p.y), yuvarla(p.v, 2)]);
+    Defter.tur({
+      tur: turNo, T: TUR_MS, R: Math.round(SONUC_MS),
+      fotoMs: b.gonder ? Math.round(now - b.gonder) : null, sinir: Math.round(b.sinir), seritButce: b.butce, seritBakilan: r ? r.ikinci : null,
+      model: algi.model, maske: !!(r && r.seg), sonucGelmedi: !r, kisiSayisi: ozetler.length, kaynak: r && r.kaynak,
+      kisiler: ozetler.map((z) => ({ merkez: [Math.round(z.merkez.x), Math.round(z.merkez.y)], kutu: z.kutu && [z.kutu.x0, z.kutu.y0, z.kutu.x1, z.kutu.y1].map(Math.round), imza: imzaOzet(z.imza) })),
+      esleme: at.slice(), gerekce: sonEslesme, puanIz: puanIz && JSON.parse(JSON.stringify(puanIz)), siluetYedek: !!(sonSil && sonSil.yedek),
+      seri: turKayit[turNo - 1] && turKayit[turNo - 1].seri,
+      sonuclar: sonuc.map((x, i) => ({ oyuncu: i + 1, durum: x.durum, yazi: ETIKET[x.durum], puan: x.puan, toplam: x.toplam, neden: x.neden || '', hucre: x.hucre, etiket: x.etiket && [Math.round(x.etiket.x), Math.round(x.etiket.y)] })),
+      oyuncuYer: oyuncular.map((o) => o.merkez && [Math.round(o.merkez.x), Math.round(o.merkez.y), Math.round(now - o.gorulme)]),
+      engeller: engeller.map((e) => [Math.round(e.x), Math.round(e.y), Math.round(e.r), e.hedef]),
+      foto: defterResim(true, 560, 0.7), ham: defterResim(false, 400, 0.6),
+    });
+  } catch (e) { hataYaz('kayıt: ' + e.message); }
+}
+function defterBitir(yarida) {
+  Defter.bitir({
+    yarida: !!yarida, hizSatiri: hizSatiri(true), turKayit: turKayit.map((x) => ({ ...x })),
+    puanlar: oyuncular.map((o) => ({ no: o.no, puan: o.puan, kacis: o.kacis, carpma: o.carpma, kadraj: o.kadraj || 0, seviye: o.seviye })),
+    foto: { ortMs: fotoSure.say ? Math.round(fotoSure.top / fotoSure.say) : null, kacan: fotoYedekSay, siluetYedek: siluetYedekSay },
+    isinma: { sureler: isinma.sureler.map(Math.round), karar: fotoModelKarar, sebep: modelGecSebep },
+  });
+}
+/** Tek dosya: bilgisayarda açılır; okunur özet + her turun fotoğrafı + makine için tüm veri (JSON). */
+function raporHtml(oyunlar) {
+  const satir = (k, v) => `<tr><th>${kacis(k)}</th><td>${kacis(v)}</td></tr>`;
+  let h = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Engelden Kaç · kayıtlar</title>
+<style>body{font:14px/1.5 system-ui,sans-serif;background:#0B1020;color:#E2E8F0;margin:0;padding:16px}h1{font-size:22px}h2{font-size:18px;margin:28px 0 8px;color:#67E8F9}
+table{border-collapse:collapse;margin:6px 0}th,td{border:1px solid #1E293B;padding:3px 8px;text-align:left;vertical-align:top}th{color:#94A3B8;font-weight:600}
+.tur{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0;padding:10px;border:1px solid #1E293B;border-radius:10px}.tur img{max-width:560px;width:100%;border-radius:8px}
+.hiz{background:#0F172A;border:1px solid #155E75;border-radius:8px;padding:8px 10px;font-size:15px}.kotu{color:#FCA5A5}.iyi{color:#86EFAC}pre{white-space:pre-wrap;font-size:11px;color:#94A3B8}</style></head><body>
+<h1>Engelden Kaç · kayıtlar (yapımcı için)</h1><p>Oluşturma: ${kacis(new Date().toLocaleString('tr-TR'))} · sürüm ${kacis(SURUM)} · ${oyunlar.length} oyun</p>`;
+  for (const o of oyunlar) {
+    const a = o.ayar || {};
+    h += `<h2>${kacis(new Date(o.tarih).toLocaleString('tr-TR'))} · ${kacis(a.zorlukAd || '')} · ${a.oyuncu || '?'} oyuncu · ${kacis(a.arkaPlan || '')}${o.yarida ? ' · yarıda bırakıldı' : ''}</h2>`;
+    h += `<div class="hiz">${kacis(o.hizSatiri || '(oyun bitmeden kaydedildi)')}</div><table>`;
+    h += satir('Uygulama', o.uygulama) + satir('Kamera', JSON.stringify(o.kamera)) + satir('Ekran', (o.tuval || []).join('×')) + satir('Algılama', JSON.stringify(o.algi));
+    h += satir('Kayıt', (o.kayit || []).map((k) => `${k.no}. oyuncu: ${k.kayitli ? 'kayıtlı' : 'kayıtsız'}, seviye ${k.seviye}, büyüklük ${k.imza ? k.imza.olcek + ' / omuz ' + k.imza.omuzOlcek : '-'}`).join(' · '));
+    h += satir('Ayırt edicilik', JSON.stringify(o.ayirt)) + satir('Puanlar', JSON.stringify(o.puanlar)) + satir('Fotoğraf', JSON.stringify(o.foto)) + '</table>';
+    if (o.hatalar && o.hatalar.length) h += `<p class="kotu">Hatalar: ${o.hatalar.map((x) => kacis(x.t + ' ' + x.m)).join('<br>')}</p>`;
+    for (const r of o.turlar || []) {
+      h += `<div class="tur">${r.foto ? `<img src="${r.foto}" alt="">` : ''}<div><b>Tur ${r.tur}</b> · süre ${r.T} ms · fotoğraf işi ${r.fotoMs == null ? 'gelmedi' : r.fotoMs + ' ms'} (sınır ${r.sinir}) · model ${kacis(r.model)} · kişi ${r.kisiSayisi} (şerit ${r.seritBakilan || 0}/${r.seritButce == null ? '-' : r.seritButce})<table><tr><th>Oyuncu</th><th>Sonuç</th><th>Neden</th><th>Alan</th><th>Eşleşen kişi</th><th>Gerekçe</th></tr>`;
+      for (const x of r.sonuclar || []) {
+        const i = x.oyuncu - 1, e = r.esleme ? r.esleme[i] : -1;
+        h += `<tr><td>${x.oyuncu}</td><td class="${x.durum === 'kadraj' || x.durum === 'yok' ? 'kotu' : 'iyi'}">${kacis(x.yazi)} ${x.puan > 0 ? '+' : ''}${x.puan}</td><td>${kacis(x.neden)}</td><td>${x.hucre}</td><td>${e >= 0 ? '#' + e + (r.kaynak ? ' (' + r.kaynak[e] + ')' : '') : '-'}</td><td>${kacis(JSON.stringify(r.gerekce ? r.gerekce[i] : null))}</td></tr>`;
+      }
+      h += `</table><pre>${kacis(JSON.stringify({ puanIz: r.puanIz, kisiler: r.kisiler, oyuncuYer: r.oyuncuYer, engeller: r.engeller, seri: r.seri }))}</pre></div>${r.ham ? `<img src="${r.ham}" alt="" style="max-width:400px">` : ''}</div>`;
+    }
+  }
+  const veri = oyunlar.map((o) => ({ ...o, turlar: (o.turlar || []).map((r) => { const { foto, ham, ...g } = r; return g; }) }));
+  h += `<h2>Tüm veri</h2><script type="application/json" id="veri">${JSON.stringify(veri).replace(/</g, '\\u003c')}</script><p>Bu dosyadaki ham veri "veri" adlı JSON bölümündedir.</p></body></html>`;
+  return h;
+}
+let gonderiliyor = false;
+async function kayitlariGonder() {
+  if (gonderiliyor) return;
+  const oyunlar = await Defter.hepsi();
+  if (!oyunlar.length) { ortaBildir('Gönderilecek kayıt yok', 'Önce bir oyun oynayın.'); return; }
+  gonderiliyor = true;
+  pencere({ baslik: 'Kayıtlar hazırlanıyor', icerik: '<div class="gonder-pen"><div class="cubuk"><i id="gonderCubuk"></i></div><p id="gonderYazi" style="margin-top:10px">Dosya hazırlanıyor…</p></div>', zorunlu: true });
+  const bar = (v, y) => { const c = $('gonderCubuk'); if (c) c.style.width = `${Math.round(v * 100)}%`; if (y && $('gonderYazi')) $('gonderYazi').textContent = y; };
+  const bekle = () => new Promise((ok) => setTimeout(ok, 30));
+  try {
+    await bekle();
+    const html = raporHtml(oyunlar);
+    const t = new Date(), iki = (n) => String(n).padStart(2, '0');
+    const ad = `EngeldenKac_kayitlar_${t.getFullYear()}${iki(t.getMonth() + 1)}${iki(t.getDate())}_${iki(t.getHours())}${iki(t.getMinutes())}.html`;
+    const mb = (html.length / 1048576).toFixed(1);
+    bar(0.1, `Dosya hazır (${mb} MB). Paylaşıma aktarılıyor…`);
+    if (Tel && Tel.dosyaBasla) {
+      let s = Tel.dosyaBasla(ad);
+      if (s !== 'ok') throw new Error(s);
+      const P_ = 256 * 1024;
+      for (let i = 0; i < html.length; i += P_) {
+        s = Tel.dosyaEkle(html.slice(i, i + P_));
+        if (s !== 'ok') throw new Error(s);
+        bar(0.1 + 0.85 * Math.min(1, (i + P_) / html.length), `Aktarılıyor… %${Math.round(Math.min(1, (i + P_) / html.length) * 100)}`);
+        await bekle();
+      }
+      s = Tel.dosyaPaylas('Engelden Kaç kayıtları');
+      if (s !== 'ok') throw new Error(s);
+      bar(1, 'Paylaşım penceresi açılıyor…'); await bekle();
+      pencereKapat(true);
+      ortaBildir('Paylaşım penceresi açıldı', 'WhatsApp\'ı seçip yapımcıya gönderin.', 4000);
+    } else {
+      const dosya = new File([html], ad, { type: 'text/html' });
+      bar(0.9, 'Paylaşım penceresi açılıyor…'); await bekle();
+      pencereKapat(true);
+      if (navigator.canShare && navigator.canShare({ files: [dosya] })) {
+        try { await navigator.share({ files: [dosya], title: 'Engelden Kaç kayıtları' }); } catch (e) { if (e && e.name !== 'AbortError') throw e; }
+      } else {
+        const u = URL.createObjectURL(dosya), a = document.createElement('a');
+        a.href = u; a.download = ad; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 60000);
+        ortaBildir('Dosya indirildi', ad, 4000);
+      }
+    }
+  } catch (e) {
+    pencereKapat(true);
+    hataYaz('gönder: ' + ((e && e.message) || e));
+    ortaBildir('Gönderilemedi', 'Tekrar deneyin.', 4000);
+  } finally { gonderiliyor = false; }
+}
+window.paylasimHata = () => ortaBildir('Paylaşım açılamadı', 'Tekrar deneyin.', 4000);
+let kayitlarAcik = false;
+async function kayitlarAc() {
+  kayitlarAcik = true; $('kayitlarEkran').classList.add('acik');
+  const oyunlar = await Defter.hepsi();
+  $('klHiz').textContent = (oyunlar[0] && oyunlar[0].hizSatiri) || sonOyunYazi || hizSatiri(false);
+  if (!oyunlar.length) { $('klListe').innerHTML = '<div class="kl-bos">Henüz kayıt yok. Bir oyun oynayınca burada görünür.</div>'; return; }
+  let boy = 0; for (const o of oyunlar) boy += o.boyut || 0;
+  $('klListe').innerHTML = oyunlar.map((o) => {
+    const a = o.ayar || {}, tur = (o.turlar || []).length;
+    const kotu = (o.turlar || []).reduce((s, r) => s + (r.sonuclar || []).filter((x) => x.durum === 'kadraj' || x.durum === 'yok').length, 0);
+    const resim = (o.turlar || []).filter((r) => r.foto).slice(0, 8).map((r) => `<img src="${r.foto}" alt="">`).join('');
+    return `<div class="kl-oyun"><b>${kacis(new Date(o.tarih).toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }))}</b><span>${tur} tur</span>
+      <small>${kacis(a.zorlukAd || '')} · ${a.oyuncu || '?'} oyuncu · ${a.arkaPlan === 'bolum' ? 'Bölüm resmi' : 'Düz kamera'}${o.yarida ? ' · yarıda bırakıldı' : ''} · görünmedi/kadraj dışı: ${kotu}${o.hatalar && o.hatalar.length ? ' · hata: ' + o.hatalar.length : ''}</small>
+      <div class="kl-resimler">${resim}</div></div>`;
+  }).join('') + `<div class="kl-bos" style="padding:4px">Toplam yaklaşık ${(boy / 1048576).toFixed(1)} MB</div>`;
+}
+function kayitlarKapat() { kayitlarAcik = false; $('kayitlarEkran').classList.remove('acik'); }
+
 // ------------------------------------------------------------ yardımcılar
 function tamEkran() {
   if (Tel) return;
@@ -2387,7 +2777,7 @@ async function uyanikTut() {
 }
 let hataSon = '';
 function hataYaz(m) {
-  if (m) hataSon = m;
+  if (m) { hataSon = m; try { Defter.hata(m); } catch (e) { /* yok */ } }
   if (!HATA_GOSTER) return;
   let el = $('hataYazi');
   if (!el) { el = document.createElement('div'); el.id = 'hataYazi'; document.body.appendChild(el); }
@@ -2500,6 +2890,7 @@ window.geriTusu = () => {
   if ($('fotoBuyuk').classList.contains('acik')) { fotoKapat(); return true; }
   if (acikPencere) { if (acikPencere.zorunlu) return false; pencereKapat(); return true; }
   if (kamAyarAcik) { kamAyarKapat(); return true; }
+  if (kayitlarAcik) { kayitlarKapat(); return true; }
   if (durum === 'kayit') { if (kayitTek) kurulumBaslat(); else menuyeDon(); return true; }
   if (durum === 'kurulum') { menuyeDon(); return true; }
   if (durum === 'basliyor') { geriSayimIptal(); return true; }
@@ -2519,6 +2910,16 @@ $('kayitGeri').onclick = () => { Ses.dokun(); if (kayitTek) kurulumBaslat(); els
 $('kurAyna').onclick = () => { Ses.dokun(); kamAyarDegis('ayna', !ka().ayna); };
 $('kurGecikme').querySelectorAll('button').forEach((b) => { b.onclick = () => { Ses.dokun(); ayar.gecikme = Number(b.dataset.v); ayarKaydet(); gecikmeYaz(); }; });
 $('kaKapat').onclick = () => { Ses.dokun(); kamAyarKapat(); };
+$('kayitlarDugme').onclick = () => { Ses.dokun(); kayitlarAc(); };
+$('klKapat').onclick = () => { Ses.dokun(); kayitlarKapat(); };
+$('klGonder').onclick = () => { Ses.dokun(); kayitlariGonder(); };
+$('klSil').onclick = () => {
+  Ses.dokun();
+  pencere({ baslik: 'Kayıtlar silinsin mi?', yazi: 'Bu telefondaki bütün oyun kayıtları ve fotoğrafları silinir.', dugmeler: [
+    { yazi: 'Vazgeç' },
+    { yazi: 'Sil', tur: 'ana', is: () => Defter.temizle().then(() => { kayitlarAc(); ortaBildir('Kayıtlar silindi', '', 2200); }).catch(() => ortaBildir('Silinemedi', '', 2200)) },
+  ] });
+};
 $('kurKamera').onclick = kameraDegistir;
 $('kurGeri').onclick = () => { Ses.dokun(); menuyeDon(); };
 $('baslat').onclick = () => { Ses.hazirla(); Ses.dokun(); basliyor(performance.now()); };
@@ -2566,7 +2967,8 @@ window.__oyun = {
   get kayit() { return { durum, sira: kayitSira, mesaj: kayitMesaj, kayitli: kayitlar.map((k) => !!k), atlandi: kayitAtlandi, oyuncular: oyuncular.map((o) => ({ no: o.no, imza: !!o.imza, seviye: o.seviye, foto: !!o.foto, x: o.merkez && Math.round(o.merkez.x), adayId: o.adayId })) }; },
   kayitSimdi: () => kayitSimdi(),
   get seri() { return turKayit.map((t) => t.seri || null); }, get sil() { return sonSil; },
-  imzaMesafe, kayitlar,
+  get sonOz() { return sonOzetler.map((z) => z.imza && { x: Math.round(z.merkez.x), olcek: +(z.imza.olcek || 0).toFixed(2), omuz: +(z.imza.omuzOlcek || 0).toFixed(3), ayakta: z.imza.ayakta, tam: z.imza.tam }); },
+  imzaMesafe, kayitlar, defter: () => Defter.hepsi(), get benzer() { return { ciftler: benzerCiftler, renk: renkAyirt, boy: boyAyirt }; },
   /** deneme: verilen oyuncu yerleriyle engel kur, kaçış yeri kontrolü (yalnızca test) */
   engelDene(seviye, oyuncuKutulari, n) {
     const eZ = Z, eo = oyuncular, et = turNo;

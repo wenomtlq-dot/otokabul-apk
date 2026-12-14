@@ -195,6 +195,8 @@ svg { display: block; }
 .kur-gecikme button[aria-pressed="true"] { background: var(--vurgu); color: #062033; border-color: var(--vurgu); }
 #kurAyar { width: 44px; padding: 0; }
 .kur-ayak { color: #FDE68A !important; font-weight: 700; }
+.benzer-uyari { display: block; font-size: 13px; line-height: 1.35; }
+.benzer-uyari.gizli { display: none; }
 .cip { cursor: pointer; }
 .cip.resimli { padding-left: 3px; }
 .cip img { width: 30px; height: 36px; border-radius: 8px; object-fit: cover; border: 1px solid var(--cizgi); }
@@ -371,6 +373,29 @@ svg { display: block; }
   #baslaKutu { padding: 0 12px 12px; }
   .bolum span { padding: 5px 7px; font-size: 12px; }
 }
+
+/* Kayıtlar */
+.menu-ust-sag { display: flex; align-items: center; gap: 8px; flex: none; }
+.kayitlar-dugme { height: 44px; padding: 0 14px 0 12px; border-radius: 22px; border: 1px solid var(--cizgi); background: var(--panel); color: #E0F2FE; display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 14px; }
+.kayitlar-dugme svg { width: 18px; height: 18px; color: var(--vurgu); }
+#kayitlarEkran { z-index: 72; padding: 12px calc(12px + var(--sr)) 12px calc(12px + var(--sl)); }
+#kayitlarEkran.acik { display: flex; align-items: stretch; justify-content: center; }
+.kl-panel { width: min(760px, 100%); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.kl-aciklama { margin: 0; font-size: 13px; line-height: 1.45; color: #CBD5E1; }
+.kl-hiz { padding: 10px 12px; border-radius: 12px; background: #0B1328; border: 1px solid rgba(34,211,238,0.35); }
+.kl-hiz p { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: #E0F2FE; word-break: break-word; }
+.kl-liste { flex: 1; min-height: 60px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.kl-oyun { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid var(--cizgi); }
+.kl-oyun b { font-size: 14px; }
+.kl-oyun small { grid-column: 1 / -1; font-size: 12px; color: var(--soluk); line-height: 1.4; }
+.kl-resimler { grid-column: 1 / -1; display: flex; gap: 4px; overflow-x: auto; }
+.kl-resimler img { height: 44px; border-radius: 6px; border: 1px solid var(--cizgi); }
+.kl-bos { padding: 18px; text-align: center; color: var(--soluk); font-size: 14px; }
+.kl-alt { display: flex; gap: 10px; }
+.kl-alt .dugme { height: 52px; }
+.kl-gonder { flex: 1; font-size: 20px; }
+.kl-gonder svg { width: 22px; height: 22px; }
+.gonder-pen .cubuk { height: 14px; }
 </style>
 </head>
 <body>
@@ -399,7 +424,7 @@ svg { display: block; }
 <section id="menu" class="ekran izgara-zemin">
   <div class="kart sol">
     <div class="menu-ust"><div><div class="ust-yazi">Kamera oyunu</div><h1>Engelden Kaç</h1></div>
-      <button type="button" id="yardimDugme" class="yardim-dugme" aria-label="Nasıl oynanır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.4M12 17h.01"/></svg></button></div>
+      <div class="menu-ust-sag"><button type="button" id="kayitlarDugme" class="kayitlar-dugme" aria-label="Kayıtlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Kayıtlar</span></button><button type="button" id="yardimDugme" class="yardim-dugme" aria-label="Nasıl oynanır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.4M12 17h.01"/></svg></button></div></div>
     <div><div class="etiket">Süre</div>
       <div class="secenek" id="sureSec">
         <button type="button" data-v="2">2 dk</button><button type="button" data-v="3">3 dk</button><button type="button" data-v="5">5 dk</button>
@@ -442,6 +467,7 @@ svg { display: block; }
     <div class="ust-yazi">Oyuncu kaydı</div>
     <h2 id="kayitBaslik">1. oyuncu kameranın karşısına geçsin</h2>
     <p id="kayitAlt">Kameranın karşısına geçin, boydan görünün.</p>
+    <span id="kayitBenzer" class="kur-ayak benzer-uyari gizli"></span>
     <div class="cubuk"><i id="kayitCubuk" style="transition:width .12s"></i></div>
     <small>Tek başınıza, kıpırdamadan durun: kendiliğinden çekilir. Numaranız oyun boyunca giysinizden ve boyunuzdan tanınır.</small>
   </div>
@@ -457,7 +483,7 @@ svg { display: block; }
 
 <!-- KURULUM: canlı kamera, örnek engeller, BAŞLAT -->
 <section id="kurulum" class="ekran">
-  <div class="kur-ust hud-kutu"><b id="kurBaslik">Kameranın karşısına geçin</b><span>Telefonu yan çevirip dik koy. 2-3 adım geri çekilin, herkes boydan görünsün.</span><span id="kurDurdur" class="kur-durdur"></span><span id="kurAyak" class="kur-ayak gizli">Ayaklar görünmüyor — telefonu biraz geri ya da yukarı alın.</span><div class="oyuncu-cipleri kur-cipler" id="kurCipler"></div></div>
+  <div class="kur-ust hud-kutu"><b id="kurBaslik">Kameranın karşısına geçin</b><span>Telefonu yan çevirip dik koy. 2-3 adım geri çekilin, herkes boydan görünsün.</span><span id="kurDurdur" class="kur-durdur"></span><span id="kurAyak" class="kur-ayak gizli">Ayaklar görünmüyor — telefonu biraz geri ya da yukarı alın.</span><span id="kurBenzer" class="kur-ayak benzer-uyari gizli"></span><div class="oyuncu-cipleri kur-cipler" id="kurCipler"></div></div>
   <button class="baslat-dugme" id="baslat" type="button"><svg viewBox="0 0 24 24" fill="#062033" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>BAŞLAT</button>
   <div class="kur-gecikme hud-kutu" id="kurGecikme"><span>Başlama</span><button type="button" data-v="3">3 sn</button><button type="button" data-v="5">5 sn</button><button type="button" data-v="10">10 sn</button><button type="button" data-v="20">20 sn</button></div>
   <div class="kur-alt">
@@ -482,6 +508,17 @@ svg { display: block; }
 <div id="buyukSayac" class="gizli"></div>
 
 <!-- KAMERA AYARLARI (menüden ve kurulum ekranından) -->
+<!-- KAYITLAR: yapımcı için oyun kayıtları (fotoğraflar telefonda kalır; yalnızca Gönder'e basınca çıkar) -->
+<section id="kayitlarEkran" class="ekran izgara-zemin" role="dialog" aria-label="Kayıtlar">
+  <div class="kart kl-panel">
+    <div class="ka-ust"><div><div class="ust-yazi">Yapımcı için</div><h2>Kayıtlar</h2></div><button class="dugme" id="klKapat" type="button">Geri</button></div>
+    <p class="kl-aciklama">Son 5 oyunun kaydı bu telefonda durur: tur fotoğrafları, puanların nasıl verildiği ve hız bilgisi. Dosyada oyun fotoğrafları vardır; yalnızca <b>Gönder</b>'e basınca telefondan çıkar.</p>
+    <div class="kl-hiz"><div class="etiket">Yapımcı için · son oyun</div><p id="klHiz">Henüz oyun yok.</p></div>
+    <div id="klListe" class="kl-liste"></div>
+    <div class="kl-alt"><button class="dugme" id="klSil" type="button">Sil</button><button class="dugme ana kl-gonder" id="klGonder" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>Gönder</button></div>
+  </div>
+</section>
+
 <section id="kamAyar" class="ekran izgara-zemin" role="dialog" aria-label="Kamera ayarları">
   <div class="kart ka-onizleme"><canvas id="kaTuval"></canvas><div class="ka-bilgi" id="kaBilgi"></div></div>
   <div class="kart ka-panel">

@@ -247,8 +247,10 @@ export class Cekirdek {
   }
 
   /** Kaynaktaki kişilerin vücut noktaları: [[{x,y,v}*33], ...] (0..1 arası, tüm kareye göre).
-   *  foto: tek kare görevi + her kişinin ayrı silueti (varsa). imza: her kişinin giysi rengi ve boyu (kimlik için). */
-  _noktalar(kare, foto, imza, resim) {
+   *  foto: tek kare görevi + her kişinin ayrı silueti (varsa). imza: her kişinin giysi rengi ve boyu (kimlik için).
+   *  ek: { beklenen, serit } — bulunan kişi beklenenden azsa ikinci bakış: kare üç örtüşen dikey şeride bölünür, her şerit
+   *  büyütülerek yeniden aranır (uzaktaki küçük çocuk, loş/ters ışıklı oda). Fotoğrafta üç şerit birden, canlıda sırayla biri. */
+  _noktalar(kare, foto, imza, resim, ek) {
     const pw = Math.min(480, kare.width), ph = Math.max(16, Math.round(pw * kare.height / kare.width));
     if (this.pozTuval.width !== pw || this.pozTuval.height !== ph) { this.pozTuval.width = pw; this.pozTuval.height = ph; }
     this.pozC.drawImage(kare, 0, 0, pw, ph);
@@ -259,15 +261,80 @@ export class Cekirdek {
     if (fotoGorev && r.segmentationMasks && r.segmentationMasks.length === sonuc.length) {
       siluetler = r.segmentationMasks.map((m) => kucult(m.getAsFloat32Array(), m.width, m.height, 192));
     }
+    if (r.close) r.close();
+    const kaynak = sonuc.map(() => 'tam');
+    // ikinci bakış
+    const beklenen = ek && ek.beklenen ? ek.beklenen : 0;
+    this.ikinci = 0;
+    if (this.pozFoto && beklenen && sonuc.length < beklenen && (foto ? ek.butce !== 0 : true)) {
+      // bölgeler: fotoğrafta önce kayıp oyuncunun son görüldüğü yere dar bir pencere (çok büyütülür: uzaktaki küçük çocuk),
+      // sonra üç şerit; süre yetmezse (yavaş telefon) yalnızca bütçe kadarı. Canlıda sırayla bir şerit.
+      let liste;
+      if (foto) {
+        const dar = (ek.oncelik || []).slice(0, 2).map((x) => { const a = Math.max(0, Math.min(0.72, x - 0.14)); return [a, a + 0.28]; });
+        liste = dar.concat(SERITLER).slice(0, ek.butce == null ? 3 + dar.length : Math.max(0, ek.butce));
+      } else liste = [SERITLER[((ek.serit | 0) % 3 + 3) % 3]];
+      const yeni = [];
+      for (const [a, b] of liste) {
+        try { for (const y of this._serit(kare, a, b, foto)) yeni.push(y); } catch (e) { /* şerit olmadı */ }
+      }
+      this.ikinci = liste.length;
+      // aynı kişi iki şeritte ya da ilk bakışta da bulunduysa bir kez sayılır
+      yeni.sort((a, b) => b.puan - a.puan);
+      const kutular = sonuc.map(kutuL);
+      for (const y of yeni) {
+        const k = kutuL(y.l);
+        if (kutular.some((q) => ortusme(k, q) > 0.45)) continue;
+        if (!gecerli(y.l)) continue;
+        kutular.push(k); sonuc.push(y.l); kaynak.push('serit');
+        if (siluetler) siluetler.push(y.sil);
+        else if (foto && y.sil) siluetler = sonuc.map((_, i) => (i === sonuc.length - 1 ? y.sil : null));
+      }
+    }
     let imzalar = null;
     if (imza && sonuc.length) {
-      try { const d = this.pozC.getImageData(0, 0, pw, ph).data; imzalar = sonuc.map((l) => imzaCikar(d, pw, ph, l)); } catch (e) { imzalar = null; }
+      try { const d = this.pozC.getImageData(0, 0, pw, ph).data; imzalar = sonuc.map((l) => imzaCikar(d, pw, ph, l, kare.width / kare.height)); } catch (e) { imzalar = null; }
     }
     // kayıt için küçük resim: aynı kareden baş + gövde (sayfaya geç gelen sonuçla canlı görüntü kaymasın)
     let resimler = null;
     if (resim && sonuc.length) resimler = sonuc.map((l) => this._kirp(l, pw, ph));
+    return { noktalar: sonuc, siluetler, imzalar, resimler, kaynak };
+  }
+
+  /** Karenin bir dikey şeridini büyütüp vücut noktası arar; noktalar ve siluet tüm kareye çevrilir. */
+  _serit(kare, x0, x1, siluet) {
+    const kw = kare.width, kh = kare.height, sw = (x1 - x0) * kw;
+    const cw = 480, ch = Math.max(16, Math.min(960, Math.round(cw * kh / sw)));
+    if (!this.seritT) { this.seritT = tuval(); this.seritC = this.seritT.getContext('2d'); }
+    if (this.seritT.width !== cw || this.seritT.height !== ch) { this.seritT.width = cw; this.seritT.height = ch; }
+    this.seritC.drawImage(kare, x0 * kw, 0, sw, kh, 0, 0, cw, ch);
+    const r = this.pozFoto.detect(this.seritT);
+    const cik = [];
+    (r.landmarks || []).forEach((l, j) => {
+      const n = l.map((p) => ({ x: x0 + p.x * (x1 - x0), y: p.y, v: p.visibility == null ? 1 : p.visibility }));
+      let sil = null;
+      const m = siluet && r.segmentationMasks && r.segmentationMasks[j];
+      if (m) {
+        const a = m.getAsFloat32Array(), mw = m.width, mh = m.height;
+        const gw = 192, gh = Math.max(1, Math.round(gw * kh / kw)), o = new Float32Array(gw * gh);
+        const ga = Math.floor(x0 * gw), gb = Math.min(gw, Math.ceil(x1 * gw));
+        for (let gy = 0; gy < gh; gy++) {
+          const sy = Math.min(mh - 1, (((gy + 0.5) / gh) * mh) | 0);
+          for (let gx = ga; gx < gb; gx++) {
+            const u = ((gx + 0.5) / gw - x0) / (x1 - x0);
+            if (u < 0 || u >= 1) continue;
+            o[gy * gw + gx] = a[sy * mw + ((u * mw) | 0)];
+          }
+        }
+        sil = { veri: o, w: gw, h: gh };
+      }
+      // kenara değen (şeritte yarım kalmış) kişi daha az güvenilir: puanı düşük, öbür şeritteki tam hali seçilir
+      const k = kutuL(n), kenar = (k[0] - x0 < 0.01 && x0 > 0) || (x1 - k[2] < 0.01 && x1 < 1);
+      let v = 0; for (const p of l) v += p.visibility == null ? 1 : p.visibility;
+      cik.push({ l: n, sil, puan: v / l.length - (kenar ? 0.5 : 0) });
+    });
     if (r.close) r.close();
-    return { noktalar: sonuc, siluetler, imzalar, resimler };
+    return cik;
   }
 
   _kirp(l, pw, ph) {
@@ -305,8 +372,8 @@ export class Cekirdek {
     if (is.poz && this.poz) {
       const b = performance.now();
       try {
-        const n = this._noktalar(is.kare, !!is.foto, !!is.imza, !!is.resim && typeof OffscreenCanvas !== 'undefined');
-        s.poz = n.noktalar; s.siluetler = n.siluetler; s.imzalar = n.imzalar; s.resimler = n.resimler;
+        const n = this._noktalar(is.kare, !!is.foto, !!is.imza, !!is.resim && typeof OffscreenCanvas !== 'undefined', { beklenen: is.beklenen | 0, serit: is.serit | 0, butce: is.butce == null ? null : is.butce, oncelik: is.oncelik || [] });
+        s.poz = n.noktalar; s.siluetler = n.siluetler; s.imzalar = n.imzalar; s.resimler = n.resimler; s.kaynak = n.kaynak; s.ikinci = this.ikinci;
       } catch (e) { s.hata += ' poz: ' + ((e && e.message) || e); }
       s.pozMs = performance.now() - b;
     }
@@ -315,6 +382,33 @@ export class Cekirdek {
   }
 }
 
+const SERITLER = [[0, 0.45], [0.275, 0.725], [0.55, 1]];
+/** Görünür noktaların kutusu [x0, y0, x1, y1] (0..1). */
+function kutuL(l) {
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, n = 0;
+  for (const p of l) { if (p.v < 0.5) continue; n++; if (p.x < x0) x0 = p.x; if (p.x > x1) x1 = p.x; if (p.y < y0) y0 = p.y; if (p.y > y1) y1 = p.y; }
+  if (!n) for (const p of l) { if (p.x < x0) x0 = p.x; if (p.x > x1) x1 = p.x; if (p.y < y0) y0 = p.y; if (p.y > y1) y1 = p.y; }
+  return [x0, y0, x1, y1];
+}
+/** İki kutunun örtüşmesi: kesişim / küçük kutunun alanı. */
+function ortusme(a, b) {
+  const w = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), h = Math.min(a[3], b[3]) - Math.max(a[1], b[1]);
+  if (w <= 0 || h <= 0) return 0;
+  const aa = Math.max(1e-6, (a[2] - a[0]) * (a[3] - a[1])), bb = Math.max(1e-6, (b[2] - b[0]) * (b[3] - b[1]));
+  return (w * h) / Math.min(aa, bb);
+}
+/** İkinci bakışta bulunan kişi gerçek mi: yüz ve omuzlar net görünmeli (vazo, perde gölgesi gibi yanlışları eler). */
+function gecerli(l) {
+  const v = (i) => l[i].v;
+  const yuz = (v(0) + Math.max(v(2), v(5))) / 2, omuz = (v(11) + v(12)) / 2;
+  if (yuz < 0.7 || omuz < 0.6) return false;
+  // yerde duran (ya da oturan) kişinin en alt görünen noktası ufkun epey altındadır; masadaki vazo, raftaki süs değil
+  let alt = 0; for (const p of l) if (p.v > 0.5 && p.y > alt) alt = p.y;
+  if (alt < 0.55 || Math.max(v(23), v(24)) < 0.5) return false;
+  // omuz genişliği ile baş boyu makul oranda olmalı (çok yassı/uzun "kişi" değil)
+  const ow = Math.abs(l[11].x - l[12].x), kh = Math.abs((l[11].y + l[12].y) / 2 - l[0].y);
+  return ow > 0.004 && kh > 0.004 && kh / ow < 4 && ow / kh < 6;
+}
 /** Float32 maskeyi en çok gw genişliğe küçültür (en yakın komşu): fotoğraf siluetleri küçük taşınsın. */
 function kucult(a, w, h, gw) {
   if (w <= gw) return { veri: Float32Array.from(a), w, h };
@@ -346,7 +440,7 @@ function renkKutusu(d, pw, ph, noktalar) {
   for (let i = 0; i < 16; i++) h[i] /= top;
   return Array.from(h);
 }
-function imzaCikar(d, pw, ph, l) {
+function imzaCikar(d, pw, ph, l, oran = pw / ph) {
   const vis = (i) => l[i].v > 0.4;
   let govde = null, bacak = null;
   if (vis(11) && vis(12) && (vis(23) || vis(24))) {
@@ -367,8 +461,37 @@ function imzaCikar(d, pw, ph, l) {
   if (bn.length) bacak = renkKutusu(d, pw, ph, bn);
   // boy: baştan (yüz noktaları) ayak bileğine; bilek görünmüyorsa kalçaya kadar ve "tam" değil
   const bas = Math.min(...[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => l[i].y));
-  const tam = vis(27) || vis(28);
-  const alt = tam ? Math.max(vis(27) ? l[27].y : 0, vis(28) ? l[28].y : 0) : Math.max(l[23].y, l[24].y);
-  const omuz = vis(11) && vis(12) ? Math.hypot((l[11].x - l[12].x) * pw / ph, l[11].y - l[12].y) : 0;
-  return { govde, bacak, boy: Math.max(0, alt - bas), tam, omuz };
+  // ayak gerçekten görünüyor mu: bilekler net ve karenin alt kenarına yapışık değil (alttan kesik kişide model ayağı tahmin eder)
+  const ayakV = [27, 28].filter((i) => l[i].v > 0.65 && l[i].y < 0.985);
+  const tam = ayakV.length > 0;
+  const alt = tam ? Math.max(...ayakV.map((i) => l[i].y)) : Math.max(l[23].y, l[24].y);
+  const omuz = vis(11) && vis(12) ? Math.hypot((l[11].x - l[12].x) * oran, l[11].y - l[12].y) : 0;
+  // gerçek boy ölçüsü (uzaklıktan bağımsız): yerde duran kişinin ekrandaki boyu, ayağının ufuk çizgisine uzaklığına oranla
+  // (uzaktaki kişi hem küçük hem ufka yakın görünür). Ufuk kabaca karenin %45'inde. Baba ~1,8, 4 yaşında çocuk ~1,1 çıkar.
+  const UFUK = 0.45, boyH = Math.max(0, alt - bas + 0.03);
+  const zemin = alt - UFUK;
+  const olcek = tam && zemin > 0.06 ? boyH / zemin : 0;
+  // oturan/eğilen kişide boy kısalır ama omuz genişliği değişmez: ayakların yere değdiği yere göre omuz genişliği
+  const omuzOlcek = tam && zemin > 0.06 && omuz ? omuz / zemin : 0;
+  // dik duruyor mu (boy ölçüsü yalnızca o zaman güvenilir)
+  let ayakta = false;
+  if (tam && vis(11) && vis(12) && (vis(23) || vis(24)) && (vis(25) || vis(26))) {
+    const oy = (l[11].y + l[12].y) / 2, ky = vis(23) && vis(24) ? (l[23].y + l[24].y) / 2 : vis(23) ? l[23].y : l[24].y;
+    const dy = vis(25) && vis(26) ? (l[25].y + l[26].y) / 2 : vis(25) ? l[25].y : l[26].y, gv = ky - oy;
+    // gövde dik mi (öne eğilen kişide omuz kalçanın önüne düşer): gövde çizgisinin dikeyle açısı küçük olmalı
+    const ox = (l[11].x + l[12].x) / 2, kx = vis(23) && vis(24) ? (l[23].x + l[24].x) / 2 : vis(23) ? l[23].x : l[24].x;
+    const gl = Math.hypot((kx - ox) * oran, gv);
+    // dizler düz mü (çömelen, dizlerine eğilen kişide boy kısalır)
+    const diz = (k, d, b) => {
+      if (!vis(k) || !vis(d) || !vis(b)) return true;
+      const ax = (l[k].x - l[d].x) * oran, ay = l[k].y - l[d].y, bx = (l[b].x - l[d].x) * oran, by = l[b].y - l[d].y;
+      const c = (ax * bx + ay * by) / (Math.hypot(ax, ay) * Math.hypot(bx, by) || 1);
+      return c < -0.9;   // açı > ~155°
+    };
+    ayakta = gv > 0.02 && gv / gl > 0.88 && dy - ky > 0.6 * gv && alt - dy > 0.5 * gv && diz(23, 25, 27) && diz(24, 26, 28);
+  }
+  // baş / omuz oranı da uzaklıktan bağımsızdır: çocuklarda baş omuza göre büyüktür
+  const kulak = vis(7) && vis(8) ? Math.hypot((l[7].x - l[8].x) * oran, l[7].y - l[8].y) : 0;
+  const basOran = kulak && omuz ? kulak / omuz : 0;
+  return { govde, bacak, boy: boyH, tam, omuz, olcek, omuzOlcek, ayakta, basOran, alt };
 }

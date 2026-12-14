@@ -23,9 +23,9 @@ function isYap(m) {
   }
   let kare = null;
   if (m.geriVer) { kare = m.kare; aktar.push(kare); } else { try { m.kare.close(); } catch (e) { /* yok */ } }
-  if (r.siluetler) for (const x of r.siluetler) aktar.push(x.veri.buffer);
+  if (r.siluetler) for (const x of r.siluetler) if (x) aktar.push(x.veri.buffer);
   if (r.resimler) for (const x of r.resimler) if (x) aktar.push(x);
-  return { cevap: { tur: 'sonuc', id: m.id, seg, poz: r.poz, siluetler: r.siluetler, imzalar: r.imzalar, resimler: r.resimler, segMs: r.segMs, pozMs: r.pozMs, hata: r.hata, model: r.model, gpu: r.gpu, kare }, aktar };
+  return { cevap: { tur: 'sonuc', id: m.id, seg, poz: r.poz, siluetler: r.siluetler, imzalar: r.imzalar, resimler: r.resimler, kaynak: r.kaynak, ikinci: r.ikinci, segMs: r.segMs, pozMs: r.pozMs, hata: r.hata, model: r.model, gpu: r.gpu, kare }, aktar };
 }
 
 self.onmessage = async (e) => {
