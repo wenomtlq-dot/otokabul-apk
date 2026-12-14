@@ -265,20 +265,26 @@ export class Cekirdek {
     const kaynak = sonuc.map(() => 'tam');
     // ikinci bakış
     const beklenen = ek && ek.beklenen ? ek.beklenen : 0;
-    this.ikinci = 0;
-    if (this.pozFoto && beklenen && sonuc.length < beklenen && (foto ? ek.butce !== 0 : true)) {
-      // bölgeler: fotoğrafta önce kayıp oyuncunun son görüldüğü yere dar bir pencere (çok büyütülür: uzaktaki küçük çocuk),
-      // sonra üç şerit; süre yetmezse (yavaş telefon) yalnızca bütçe kadarı. Canlıda sırayla bir şerit.
-      let liste;
-      if (foto) {
-        const dar = (ek.oncelik || []).slice(0, 2).map((x) => { const a = Math.max(0, Math.min(0.72, x - 0.14)); return [a, a + 0.28]; });
-        liste = dar.concat(SERITLER).slice(0, ek.butce == null ? 3 + dar.length : Math.max(0, ek.butce));
-      } else liste = [SERITLER[((ek.serit | 0) % 3 + 3) % 3]];
+    this.ikinci = 0; this.bakilan = [];
+    if (this.pozFoto && beklenen && sonuc.length < beklenen) {
+      // Fotoğrafta: kayıp oyuncunun son görüldüğü yere dar pencere HER ZAMAN (süre bütçesi 0 olsa da), sonra üç şerit
+      // süre kaldıkça (iş başından ek.sure ms'ye kadar). Canlıda sırayla bir şerit.
+      // Hangi bölgelere bakıldığı geri verilir: sayfa "kare gerçekten arandı mı"yı buna göre bilir (aranmadıysa ceza yok).
+      // dar pencere: her oyuncunun son görüldüğü yer; ilk bakışta orada zaten biri bulunduysa gerek yok
+      const bulunanX = sonuc.map((l) => { const k = kutuL(l); return (k[0] + k[2]) / 2; });
+      const dar = foto ? (ek.oncelik || []).filter((x) => !bulunanX.some((c) => Math.abs(c - x) < 0.07)).slice(0, 3)
+        .map((x) => { const a = Math.max(0, Math.min(0.72, x - 0.14)); return [a, a + 0.28, 1]; }) : [];
+      const liste = foto ? dar.concat(SERITLER.map((s) => [s[0], s[1], 0])) : [SERITLER[((ek.serit | 0) % 3 + 3) % 3].concat([0])];
+      const bas = ek.bas || performance.now(), sure = ek.sure || 0;
       const yeni = [];
-      for (const [a, b] of liste) {
-        try { for (const y of this._serit(kare, a, b, foto)) yeni.push(y); } catch (e) { /* şerit olmadı */ }
+      let sonMs = 0;
+      for (const [a, b, zorunlu] of liste) {
+        if (foto && !zorunlu && sure && performance.now() - bas + sonMs * 1.1 > sure) break;   // süre bitti
+        const t0 = performance.now();
+        try { for (const y of this._serit(kare, a, b, foto)) yeni.push(y); this.bakilan.push([a, b]); } catch (e) { /* şerit olmadı */ }
+        sonMs = performance.now() - t0;
       }
-      this.ikinci = liste.length;
+      this.ikinci = this.bakilan.length;
       // aynı kişi iki şeritte ya da ilk bakışta da bulunduysa bir kez sayılır
       yeni.sort((a, b) => b.puan - a.puan);
       const kutular = sonuc.map(kutuL);
@@ -356,6 +362,7 @@ export class Cekirdek {
    * Dönen: { seg: { alfa, golge, ham, w, h, roi } | null, poz: [...] | null, segMs, pozMs, hata }
    */
   isle(is) {
+    if (!is.bas) is.bas = performance.now();
     const s = { seg: null, poz: null, segMs: 0, pozMs: 0, hata: '' };
     const roi = is.foto ? null : is.roi || null;
     if (is.seg && this.seg) {
@@ -372,8 +379,8 @@ export class Cekirdek {
     if (is.poz && this.poz) {
       const b = performance.now();
       try {
-        const n = this._noktalar(is.kare, !!is.foto, !!is.imza, !!is.resim && typeof OffscreenCanvas !== 'undefined', { beklenen: is.beklenen | 0, serit: is.serit | 0, butce: is.butce == null ? null : is.butce, oncelik: is.oncelik || [] });
-        s.poz = n.noktalar; s.siluetler = n.siluetler; s.imzalar = n.imzalar; s.resimler = n.resimler; s.kaynak = n.kaynak; s.ikinci = this.ikinci;
+        const n = this._noktalar(is.kare, !!is.foto, !!is.imza, !!is.resim && typeof OffscreenCanvas !== 'undefined', { beklenen: is.beklenen | 0, serit: is.serit | 0, sure: is.sure | 0, bas: is.bas, oncelik: is.oncelik || [] });
+        s.poz = n.noktalar; s.siluetler = n.siluetler; s.imzalar = n.imzalar; s.resimler = n.resimler; s.kaynak = n.kaynak; s.ikinci = this.ikinci; s.bakilan = this.bakilan;
       } catch (e) { s.hata += ' poz: ' + ((e && e.message) || e); }
       s.pozMs = performance.now() - b;
     }

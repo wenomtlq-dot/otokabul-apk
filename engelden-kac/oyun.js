@@ -19,7 +19,7 @@ const Tel = window.Tel || null;
 const P = new URLSearchParams(location.search);
 const TEST_SN = Number(P.get('sure')) || 0;
 const HATA_GOSTER = P.has('hata');
-const SURUM = '1.6';
+const SURUM = '1.6.1';
 // Deneme: ?isci=yok (arka işçi kapalı, sayfada çalışır), ?isci=404 (olmayan işçi dosyası), ?olcek=sabit (çözünürlük düşürme kapalı)
 const ISCI_PARAM = P.get('isci');
 const OLCEK_SABIT = P.get('olcek') === 'sabit';
@@ -974,7 +974,7 @@ function gorAlan() {
   return { x0: Math.max(0, k.ox), y0: Math.max(0, k.oy), x1: Math.min(W, k.ox + k.vw * k.s), y1: Math.min(H, k.oy + k.vh * k.s) };
 }
 let engelZorla = null;
-let puanIz = null, siluetYedekSay = 0;   // son puanlamanın sayıları (hız satırı/deneme için)   // yalnızca deneme: engelleri sabit yerlere koy
+let puanIz = null, siluetYedekSay = 0, aramaBilgi = null;   // son puanlamanın sayıları (hız satırı/deneme için)   // yalnızca deneme: engelleri sabit yerlere koy
 function engelleriKur() {
   if (engelZorla) { engeller = engelZorla.map(([x, y, r]) => { const e = { x: x * W, y: y * H, r: r * H, tur: bolum.tumEngeller[0], yon: 1, faz: 0, hedef: -1 }; engelHazirla(e, Z.bel); return e; }); karartYolu = null; okHazirla(); return; }
   const N = oyuncular.length, A = gorAlan();
@@ -1370,6 +1370,32 @@ function puanla(maske, mw, mh, k, iskeletler, roi = null, digerleri = [], sil = 
   }
   const enAzHucre = 24, veriVar = !!maske || varIsk.length > 0;
   return oyuncular.map((o, i) => Object.assign(oyuncuPuan(o, i), { hucre: hucreler[i].length / 2 }));
+  /** Vücut noktası ve kişi bölgesi bulunamayan oyuncu: ceza yalnızca kare onun için gerçekten arandıysa. */
+  function kayipKarar(o, i) {
+    const yed = etiketIceri(o.bas || { x: W * (0.5 + (i - (oyuncular.length - 1) / 2) * 0.25), y: H * 0.35 }, A);
+    const m = o.merkez, kt = o.kutu, ab = aramaBilgi, t0 = ab ? ab.t0 : performance.now();
+    // önünde duran birinin arkasında (son kutusu başka bir kişininkiyle örtüşüyordu): ceza yok
+    if (kt && t0 - o.gorulme < 3000 && iskeletler.concat(digerleri).some((q, j) => q && j !== i && kutuOrtusme(kt, noktaKutu(q)) > 0.3)) {
+      return { durum: 'arkada', puan: 0, carpismalar: [], etiket: yed, neden: 'önünde duran birinin arkasında kaldı' };
+    }
+    const kenarda = (m && (m.x < A.x0 + W * 0.15 || m.x > A.x1 - W * 0.15)) || (kt && (kt.x0 < A.x0 + W * 0.03 || kt.x1 > A.x1 - W * 0.03));
+    // canlıda fotoğraftan hemen önce kadrajda (kenarda değil) görüldü: ceza yok
+    if (m && t0 - o.gorulme < 1500 && !kenarda) return { durum: 'yok', puan: 0, carpismalar: [], etiket: yed, neden: `canlıda ${Math.round(t0 - o.gorulme)} ms önce kadrajdaydı, fotoğrafta bulunamadı` };
+    // kare onun için arandı mı: son yerine dar pencere + şeritler tüm genişliği kapladı
+    let arandi = false, eksik = ab ? ab.sebep : 'arama bilgisi yok';
+    if (ab && ab.bakilan) {
+      const bl = ab.bakilan.slice().sort((x, y) => x[0] - y[0]);
+      let uc = 0; for (const [a, b] of bl) { if (a > uc + 0.01) break; uc = Math.max(uc, b); }
+      const tum = uc >= 0.99;
+      const xn = m ? ekrandanNorma(ab.k, m.x, m.y)[0] : null;
+      // son yerine dar pencere bakıldı ya da orada zaten biri (başka oyuncu) bulundu: o bölge incelenmiş demektir
+      const dar = xn == null || bl.some(([a, b]) => b - a < 0.3 && xn >= a && xn <= b) || (ab.bulunanX || []).some((c) => Math.abs(c - xn) < 0.07);
+      arandi = tum && dar;
+      if (!arandi) eksik = `kare tam aranamadı (${bl.length} bölge${tum ? '' : ', genişliğin tamamı değil'}${dar ? '' : ', son yerine dar pencere yok'})`;
+    }
+    if (arandi) return { durum: 'kadraj', puan: -KADRAJ_CEZA, carpismalar: [], etiket: yed, neden: `kare arandı, yok (${ab.bakilan.length} bölge)${kenarda ? ', en son kenardaydı' : ''}` };
+    return { durum: 'yok', puan: 0, carpismalar: [], etiket: yed, neden: eksik || 'arama tamamlanamadı' };
+  }
   function oyuncuPuan(o, i) {
     const h = hucreler[i], say = h.length / 2, kisi = ZORLUK[o.seviye || ayar.zorluk].kisi;
     const n = iskeletler[i];
@@ -1384,15 +1410,7 @@ function puanla(maske, mw, mh, k, iskeletler, roi = null, digerleri = [], sil = 
     }
     if (say < enAzHucre) {
       if (!veriVar) return { durum: 'yok', puan: 0, carpismalar: [], etiket: etiket || o.bas, neden: 'fotoğraf verisi yok' };
-      if (!n) {
-        // en son birinin hemen arkasında görüldüyse (önünde duran kişi onu kapatıyor): ceza yok, "arkada kaldı"
-        const m = o.merkez;
-        if (m && performance.now() - o.gorulme < 3000) {
-          const onunde = iskeletler.concat(digerleri).find((q, j) => q && j !== i && (() => { const kt = noktaKutu(q), pay = (kt.x1 - kt.x0) * 0.15; return m.x > kt.x0 - pay && m.x < kt.x1 + pay; })());
-          if (onunde) return { durum: 'arkada', puan: 0, carpismalar: [], etiket: etiketIceri(yedekEtiket(), A), neden: 'önünde duran birinin arkasında kaldı' };
-        }
-        return { durum: 'kadraj', puan: -KADRAJ_CEZA, carpismalar: [], etiket: etiketIceri(yedekEtiket(), A), neden: 'vücut noktası yok ve açıklanamayan kişi bölgesi yok' };
-      }
+      if (!n) return kayipKarar(o, i);
       // iskeleti var ama alanı çok küçük (çok uzakta/çoğu kapalı): iskeletin kendisiyle puanlanır
       const c = kapsulHazirla(n);
       for (let gy = 0; gy < GY; gy++) for (let gx = 0; gx < GX; gx++) { const X = (gx + 0.5) * cw, Y = (gy + 0.5) * ch; if (kapsulIcinde(c, X, Y)) h.push(X, Y); }
@@ -1574,6 +1592,9 @@ function kayitGuncelle(now) {
     const ayniKisi = (kk) => {
       const f = boyFark(kk.imza, z.imza);
       if (kk.adayId != null && kk.adayId === z.id && f && f.g === 1 && f.d < 0.22) return true;
+      // iz kopsa da (yavaş telefonda) boyu aynı ve giysisi çok farklı değilse aynı kişi say (aynı boylu iki kişi "Şimdi çek"le kaydolur)
+      const r = renkMesafe(kk.imza, z.imza);
+      if (f && f.g === 1 && f.d < 0.1 && (r == null || r < 0.4)) return true;
       const d = imzaMesafe(kk.imza, z.imza);
       return d != null && d < 0.18;
     };
@@ -1786,23 +1807,20 @@ function fotoCek(now) {
   SAYAC.kutu.classList.add('gizli');
   Ses.deklansor(); Muzik.egil();
   const id = ++fotoNo, bu = oturum;
-  fotoBekle = { id, k, t0: now, sinir: Math.min(FOTO_SINIR, SONUC_MS * 0.8) };
-  // ikinci bakış (şeritler): süre sınırına sığdığı kadar. Kayıp oyuncunun son görüldüğü yer önce bakılır.
-  const sb = seritButce(fotoBekle.sinir), onc = [];
-  for (const o of oyuncular) if (!(o.merkez && now - o.gorulme < 700) && o.merkez) onc.push(ekrandanNorma(k, o.merkez.x, o.merkez.y)[0]);
+  // fotoğraf işinin süresi: o turun sonuç ekranı süresine bağlı (en az 1,5 sn); ikinci bakış bu süre içinde yapılır
+  fotoBekle = { id, k, t0: now, sinir: FOTO_SINIR || Math.max(1500, SONUC_MS * 0.8) };
+  // ikinci bakış: her oyuncunun son görüldüğü yere dar pencere (her zaman), sonra şeritler (süre kaldıkça)
+  const onc = [];
+  for (const o of oyuncular.slice().sort((a, c) => a.gorulme - c.gorulme)) if (o.merkez) onc.push(ekrandanNorma(k, o.merkez.x, o.merkez.y)[0]);
+  const sb = Math.max(0, Math.round(fotoBekle.sinir * 0.8 - 100));
   fotoBekle.butce = sb;
   gonderilen.foto++;
   kareAl(kaynakT, kaynakT.width, kaynakT.height)
-    .then((bm) => { if (fotoBekle && fotoBekle.id === id) fotoBekle.gonder = performance.now(); return algi.is(bm, { seg: true, poz: true, foto: true, imza: imzaGerek(), beklenen: oyuncular.length, butce: sb, oncelik: onc }); })
+    .then((bm) => { if (fotoBekle && fotoBekle.id === id) fotoBekle.gonder = performance.now(); return algi.is(bm, { seg: true, poz: true, foto: true, imza: imzaGerek(), beklenen: oyuncular.length, sure: sb, oncelik: onc }); })
     .then((r) => { if (fotoBekle && fotoBekle.id === id && bu === oturum) fotoSonuc(r, performance.now()); else kapatSonuc(r); })
     .catch((e) => hataYaz('foto: ' + ((e && e.message) || e)));
 }
-const FOTO_SINIR = Number(P.get('fotoSinir')) || 1500;   // deneme: yavaş test makinesinde fotoğraf işine daha çok süre
-/** Fotoğraf işinde kaç şerit (ikinci bakış) sığar: vücut noktası süresine ve fotoğraf işinin olağan süresine göre. */
-function seritButce(sinir) {
-  const poz = algi.pozMs || 60, foto = fotoSure.say ? fotoSure.top / fotoSure.say : poz * 1.6 + (algi.segMs || 30);
-  return Math.max(0, Math.min(5, Math.floor((sinir * 0.75 - foto) / (poz * 1.3))));
-}
+const FOTO_SINIR = Number(P.get('fotoSinir')) || 0;   // deneme: yavaş test makinesinde fotoğraf işine daha çok süre
 function fotoSonuc(r, now) {
   const b = fotoBekle; fotoBekle = null;
   if (!b) { kapatSonuc(r); return; }
@@ -1849,6 +1867,8 @@ function fotoSonuc(r, now) {
   const sil = r && r.siluetler && r.siluetler.length === ozetler.length && ozetler.length ? { siluetler: r.siluetler, sahip: ozetler.map((z, d) => at.indexOf(d)) } : null;
   sonSil = { var: !!sil, kisi: ozetler.length, seg: !!(r && r.seg), yedek: !!mroi, at: at.slice() };
   // puan ham maskeden (fotoğraf karesinin kendisi, 0,5 eşik)
+  // kare kayıp oyuncu için gerçekten arandı mı (ikinci bakışta bakılan bölgeler); aranmadıysa kimseye kadraj cezası yok
+  aramaBilgi = { t0: b.t0, k, bulunanX: ozetler.map((z) => ekrandanNorma(k, z.merkez.x, z.merkez.y)[0]), bakilan: r && r.poz ? r.bakilan || [] : null, sebep: !r ? 'fotoğraf işi süre içinde bitmedi' : !r.poz ? 'vücut noktası sonucu yok' : '' };
   const veri = maske || ozetler.length || iskeletler.some(Boolean);
   let sonuc = veri ? puanla(maske, mw, mh, mk, iskeletler, mroi, digerleri, mroi ? null : sil) : oyuncular.map((o) => ({ durum: 'yok', puan: 0, carpismalar: [], etiket: o.bas, neden: 'fotoğraf verisi yok' }));
   // güvence: kişi siluetleri bir oyuncuyu kaçırdıysa (iskeleti var ama hücresi yok) iskelete göre bölmeye dönülür
@@ -2641,7 +2661,7 @@ function defterTur(b, r, ozetler, at, sonuc, now) {
     const nk = (n) => n && n.map((p) => [Math.round(p.x), Math.round(p.y), yuvarla(p.v, 2)]);
     Defter.tur({
       tur: turNo, T: TUR_MS, R: Math.round(SONUC_MS),
-      fotoMs: b.gonder ? Math.round(now - b.gonder) : null, sinir: Math.round(b.sinir), seritButce: b.butce, seritBakilan: r ? r.ikinci : null,
+      fotoMs: b.gonder ? Math.round(now - b.gonder) : null, sinir: Math.round(b.sinir), seritSure: b.butce, seritBakilan: r ? r.ikinci : null, bakilan: r && r.bakilan, aramaSebep: aramaBilgi && aramaBilgi.sebep,
       model: algi.model, maske: !!(r && r.seg), sonucGelmedi: !r, kisiSayisi: ozetler.length, kaynak: r && r.kaynak,
       kisiler: ozetler.map((z) => ({ merkez: [Math.round(z.merkez.x), Math.round(z.merkez.y)], kutu: z.kutu && [z.kutu.x0, z.kutu.y0, z.kutu.x1, z.kutu.y1].map(Math.round), imza: imzaOzet(z.imza) })),
       esleme: at.slice(), gerekce: sonEslesme, puanIz: puanIz && JSON.parse(JSON.stringify(puanIz)), siluetYedek: !!(sonSil && sonSil.yedek),
@@ -2679,7 +2699,7 @@ table{border-collapse:collapse;margin:6px 0}th,td{border:1px solid #1E293B;paddi
     h += satir('Ayırt edicilik', JSON.stringify(o.ayirt)) + satir('Puanlar', JSON.stringify(o.puanlar)) + satir('Fotoğraf', JSON.stringify(o.foto)) + '</table>';
     if (o.hatalar && o.hatalar.length) h += `<p class="kotu">Hatalar: ${o.hatalar.map((x) => kacis(x.t + ' ' + x.m)).join('<br>')}</p>`;
     for (const r of o.turlar || []) {
-      h += `<div class="tur">${r.foto ? `<img src="${r.foto}" alt="">` : ''}<div><b>Tur ${r.tur}</b> · süre ${r.T} ms · fotoğraf işi ${r.fotoMs == null ? 'gelmedi' : r.fotoMs + ' ms'} (sınır ${r.sinir}) · model ${kacis(r.model)} · kişi ${r.kisiSayisi} (şerit ${r.seritBakilan || 0}/${r.seritButce == null ? '-' : r.seritButce})<table><tr><th>Oyuncu</th><th>Sonuç</th><th>Neden</th><th>Alan</th><th>Eşleşen kişi</th><th>Gerekçe</th></tr>`;
+      h += `<div class="tur">${r.foto ? `<img src="${r.foto}" alt="">` : ''}<div><b>Tur ${r.tur}</b> · süre ${r.T} ms · fotoğraf işi ${r.fotoMs == null ? 'gelmedi' : r.fotoMs + ' ms'} (sınır ${r.sinir}) · model ${kacis(r.model)} · kişi ${r.kisiSayisi} (ikinci bakış: ${r.seritBakilan || 0} bölge, süre ${r.seritSure == null ? '-' : r.seritSure} ms)<table><tr><th>Oyuncu</th><th>Sonuç</th><th>Neden</th><th>Alan</th><th>Eşleşen kişi</th><th>Gerekçe</th></tr>`;
       for (const x of r.sonuclar || []) {
         const i = x.oyuncu - 1, e = r.esleme ? r.esleme[i] : -1;
         h += `<tr><td>${x.oyuncu}</td><td class="${x.durum === 'kadraj' || x.durum === 'yok' ? 'kotu' : 'iyi'}">${kacis(x.yazi)} ${x.puan > 0 ? '+' : ''}${x.puan}</td><td>${kacis(x.neden)}</td><td>${x.hucre}</td><td>${e >= 0 ? '#' + e + (r.kaynak ? ' (' + r.kaynak[e] + ')' : '') : '-'}</td><td>${kacis(JSON.stringify(r.gerekce ? r.gerekce[i] : null))}</td></tr>`;
