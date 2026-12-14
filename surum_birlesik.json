@@ -1,6 +1,6 @@
 {
-  "kod": 94,
-  "ad": "7.2",
-  "enAz": 94,
-  "not": "• Asistanın işi artık Oto Mesaj'a kaybolmadan gidiyor; gitmezse kendisi yeniden gönderiyor ve sana haber veriyor.\n• Şoföre iş verildikten 2 dakika sonra “işi aldın mı” diye soruyor; cevap yoksa iki kez daha soruyor, sonra sorumluluğu şoföre bırakıyor. Şoför bıraktıysa işi başkasına veriyor, “yolcu iptal etti” derse müşteriye soruyor.\n• Müşterinin sonradan yazdığı not (araç özelliği, acele, kapı) Oto Mesaj'daki işe yazılıyor ve şoföre gidiyor.\n• Fiyat artınca ya da alan çıkmayınca iş yeni fiyatla hemen yeniden paylaşılıyor; önce komisyon düşürülüyor.\n• Şehir dışı ve aynı adlı yerlerde fiyat daha doğru; emin değilse müşteriye soruyor.\n• Gidemeyen gruplara gönderim sonunda bir kez daha deniyor.\n• Açık işler arasında belirgin çizgi; numara yazarak verirken hazır “Yapıştır” düğmesi."
+  "kod": 95,
+  "ad": "7.3",
+  "enAz": 95,
+  "not": "• Şoför işi 20 saniyede okumadıysa ona birkaç kısa mesajla haber veriyor; okuyunca ya da yazınca hemen susuyor.\n• Şoför “tamam” deyince “Tamam abi, hayırlı yolculuklar”; iş iptal olunca şoföre de haber gidiyor. “Bende değil” diyene önce soruyor.\n• Özelden alıntısız “duruyor mu”, “SAW İHL duruyor mu” yazan şoföre hangi işi istediğini soruyor; iş gitmişse “verildi / iptal oldu” diyor.\n• İptal edilen işe yazana “Bu iş iptal oldu abi”; verilmiş işi soran başkasına “Bu iş verildi abi”.\n• Yanlışlıkla İptal'e basarsan 1 dakika “Geri al” düğmesi.\n• Açık işler arasındaki çizgi artık görünüyor.\n• Yabancı numaralar “+” ile yazılıyor, dokununca aranıyor.\n• İlanda “Esenyurt, Zafer Mah.” gibi ilçe ve mahalle ayrı; küçük işte zam +100.\n• Bundan sonraki güncellemeler gönderim sürerken kurulmuyor; yarım kalan gönderim kaldığı yerden sürüyor."
 }
