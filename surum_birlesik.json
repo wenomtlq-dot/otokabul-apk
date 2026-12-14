@@ -1,6 +1,6 @@
 {
-  "kod": 93,
-  "ad": "7.1",
-  "enAz": 93,
-  "not": "• Uygulamanın adı artık Oto Birleşik; simgesi yenilendi. Güncellemeleri kendi kanalından arkada kendisi kurar, gönderim ya da açık iş bitince.\n• Asistan bir işi paylaşmadan önce Oto Mesaj'a bakar: aynı müşterinin işini sen İş ver'den paylaştıysan yeniden paylaşmaz, o işi takip eder.\n• Numarası gizli müşterinin yazdığı numara işe yazılır, bir daha sorulmaz; numara gelmeden iş paylaşılmaz.\n• Asistanın Oto Mesaj'dan paylaştığı işler yalnız İş ver'de görünür.\n• Komisyon hatırlatmasını asistan kendisi yapar (gece yok, en çok 2 kez); şoför dekont ya da “gönderdim” yollayınca durur.\n• Analiz artık tek dosya: asistan ve Oto Mesaj birlikte. Son yapılanlar'da da Analiz düğmesi var."
+  "kod": 94,
+  "ad": "7.2",
+  "enAz": 94,
+  "not": "• Asistanın işi artık Oto Mesaj'a kaybolmadan gidiyor; gitmezse kendisi yeniden gönderiyor ve sana haber veriyor.\n• Şoföre iş verildikten 2 dakika sonra “işi aldın mı” diye soruyor; cevap yoksa iki kez daha soruyor, sonra sorumluluğu şoföre bırakıyor. Şoför bıraktıysa işi başkasına veriyor, “yolcu iptal etti” derse müşteriye soruyor.\n• Müşterinin sonradan yazdığı not (araç özelliği, acele, kapı) Oto Mesaj'daki işe yazılıyor ve şoföre gidiyor.\n• Fiyat artınca ya da alan çıkmayınca iş yeni fiyatla hemen yeniden paylaşılıyor; önce komisyon düşürülüyor.\n• Şehir dışı ve aynı adlı yerlerde fiyat daha doğru; emin değilse müşteriye soruyor.\n• Gidemeyen gruplara gönderim sonunda bir kez daha deniyor.\n• Açık işler arasında belirgin çizgi; numara yazarak verirken hazır “Yapıştır” düğmesi."
 }
