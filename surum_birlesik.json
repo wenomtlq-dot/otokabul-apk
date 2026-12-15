@@ -1,6 +1,6 @@
 {
-  "kod": 95,
-  "ad": "7.3",
-  "enAz": 95,
-  "not": "• Şoför işi 20 saniyede okumadıysa ona birkaç kısa mesajla haber veriyor; okuyunca ya da yazınca hemen susuyor.\n• Şoför “tamam” deyince “Tamam abi, hayırlı yolculuklar”; iş iptal olunca şoföre de haber gidiyor. “Bende değil” diyene önce soruyor.\n• Özelden alıntısız “duruyor mu”, “SAW İHL duruyor mu” yazan şoföre hangi işi istediğini soruyor; iş gitmişse “verildi / iptal oldu” diyor.\n• İptal edilen işe yazana “Bu iş iptal oldu abi”; verilmiş işi soran başkasına “Bu iş verildi abi”.\n• Yanlışlıkla İptal'e basarsan 1 dakika “Geri al” düğmesi.\n• Açık işler arasındaki çizgi artık görünüyor.\n• Yabancı numaralar “+” ile yazılıyor, dokununca aranıyor.\n• İlanda “Esenyurt, Zafer Mah.” gibi ilçe ve mahalle ayrı; küçük işte zam +100.\n• Bundan sonraki güncellemeler gönderim sürerken kurulmuyor; yarım kalan gönderim kaldığı yerden sürüyor."
+  "kod": 96,
+  "ad": "7.4",
+  "enAz": 96,
+  "not": "• Asistan, ortak grubunuz olan şoförlere kendi hattından artık cevap yazmıyor; sana tek bildirim geliyor.\n• Bir sohbete sen yazınca asistan o sohbette 60 dakika susuyor (şoför tarafında).\n• Şoför işi okuduysa artık dikkat çekme mesajı gitmiyor; “Tamdır / tmm / eyv / 👍” da onay sayılıyor.\n• Özelden “yok saw” gibi yazana doğru iş söyleniyor (iptal oldu / verildi); emin değilse “Hangi iş abi?”.\n• Şoför mesajında yer adı iki kez yazılmıyor, yarım parantez kalmıyor.\n• İş kartında şoförün ya da müşterinin numarasına dokununca WhatsApp sohbeti açılıyor.\n• Alıcılar'da yeni “Yoğunluğa göre sırala”: ilk sıraların senin sıranla kalır, gerisi en yoğun gruptan başlar; istersen geri alırsın.\n• “Tamam bekliyorum” yazan müşteri için sana hatırlatma gitmiyor."
 }
