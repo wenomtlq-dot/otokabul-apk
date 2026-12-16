@@ -1,6 +1,6 @@
 {
-  "kod": 98,
-  "ad": "7.6",
-  "enAz": 98,
-  "not": "• İki yerde olan adlarda (Arnavutköy, Yeniköy, Ortaköy) asistan fiyat vermeden önce soruyor: “Beşiktaş Arnavutköy mü, havalimanı tarafındaki Arnavutköy mü?”. Siteden gelen hızlı çağrıda da.\n• Site yanlış Arnavutköy'ü bulursa o fiyat kullanılmıyor, doğru mesafeden hesaplanıyor.\n• Müşteri art arda sesli mesaj atınca fiyat cümlesi artık kaybolmuyor: fiyat ilk mesajda gidiyor, iki kez de gitmiyor."
+  "kod": 99,
+  "ad": "7.7",
+  "enAz": 99,
+  "not": "• Saatli işlerin ilanında alış saati rakamla yazıyor (“Saat 06.30 (25 dk sonra)”); sabah erken ve havalimanı işleri 45 dakika önce atılıyor.\n• Müşteri araç tipini değiştirince (Doblo, Vito) iş iptal olmuyor, fiyat yenilenip yeniden paylaşılıyor.\n• Cevapsız aramada (numarası gizli olanlar dahil) asistan yazıyor; yazamazsa sana bildirim geliyor.\n• Canlı destekten gelen müşteriye şoför ayarlanınca bilgi mesajı gidiyor.\n• İş verildikten hemen sonra gelen fotoğraf komisyon belgesi sayılmıyor; şoföre “Ne oldu abi, iptal mi?” soruluyor.\n• Silivri Merkez gibi geniş ilçelerde mesafe ilçe merkezinden ölçülüyor; site kısa ölçtüyse doğru fiyat kullanılıyor."
 }
