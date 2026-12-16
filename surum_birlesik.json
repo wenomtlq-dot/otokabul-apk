@@ -1,6 +1,6 @@
 {
-  "kod": 96,
-  "ad": "7.4",
-  "enAz": 96,
-  "not": "• Asistan, ortak grubunuz olan şoförlere kendi hattından artık cevap yazmıyor; sana tek bildirim geliyor.\n• Bir sohbete sen yazınca asistan o sohbette 60 dakika susuyor (şoför tarafında).\n• Şoför işi okuduysa artık dikkat çekme mesajı gitmiyor; “Tamdır / tmm / eyv / 👍” da onay sayılıyor.\n• Özelden “yok saw” gibi yazana doğru iş söyleniyor (iptal oldu / verildi); emin değilse “Hangi iş abi?”.\n• Şoför mesajında yer adı iki kez yazılmıyor, yarım parantez kalmıyor.\n• İş kartında şoförün ya da müşterinin numarasına dokununca WhatsApp sohbeti açılıyor.\n• Alıcılar'da yeni “Yoğunluğa göre sırala”: ilk sıraların senin sıranla kalır, gerisi en yoğun gruptan başlar; istersen geri alırsın.\n• “Tamam bekliyorum” yazan müşteri için sana hatırlatma gitmiyor."
+  "kod": 97,
+  "ad": "7.5",
+  "enAz": 97,
+  "not": "• Müşterinin attığı konum artık yalnız işi alan şoföre gidiyor (alış ve varış ayrı, altında açıklamasıyla); gruptaki ilana konum yazılmıyor.\n• Kimse işi almazsa şoför payı 100 artırılıp yeniden paylaşılıyor; müşteriye yeni fiyat ancak şoför kesinleşince söyleniyor, kabul etmezse eski fiyat geçerli.\n• Şoför “kayıtlı mı” diye sorunca cevap gidiyor; “numara çıkmıyor” diyene doğru cevap veriliyor, şoförün mesajı 2 dakika cevapsız kalırsa sana haber geliyor.\n• Şoför sesli mesaj atarsa yazıya çevriliyor (kısa sesler, sınırlı).\n• Yer belli değilse (yalnız “çarşı / merkez” gibi) asistan fiyat vermeden önce “tam neresi” ya da “yaklaşık X dakika, doğru mu?” diye soruyor.\n• Yanlış fiyat söylendiyse o mesaj siliniyor, müşteriden özür dilenip doğru fiyat yazılıyor.\n• Siteden gelen işte fiyat çok farklıysa bizim fiyatla paylaşılıyor; numara hatalıysa iş açılmıyor, sana haber geliyor.\n• “15 dakikada oradayım ver” gibi isteyenler: 15 dakikaya kadar hemen, 30 dakikaya kadar başka isteyen yoksa veriliyor."
 }
