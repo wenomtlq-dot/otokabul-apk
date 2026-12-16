@@ -1,6 +1,6 @@
 {
-  "kod": 97,
-  "ad": "7.5",
-  "enAz": 97,
-  "not": "• Müşterinin attığı konum artık yalnız işi alan şoföre gidiyor (alış ve varış ayrı, altında açıklamasıyla); gruptaki ilana konum yazılmıyor.\n• Kimse işi almazsa şoför payı 100 artırılıp yeniden paylaşılıyor; müşteriye yeni fiyat ancak şoför kesinleşince söyleniyor, kabul etmezse eski fiyat geçerli.\n• Şoför “kayıtlı mı” diye sorunca cevap gidiyor; “numara çıkmıyor” diyene doğru cevap veriliyor, şoförün mesajı 2 dakika cevapsız kalırsa sana haber geliyor.\n• Şoför sesli mesaj atarsa yazıya çevriliyor (kısa sesler, sınırlı).\n• Yer belli değilse (yalnız “çarşı / merkez” gibi) asistan fiyat vermeden önce “tam neresi” ya da “yaklaşık X dakika, doğru mu?” diye soruyor.\n• Yanlış fiyat söylendiyse o mesaj siliniyor, müşteriden özür dilenip doğru fiyat yazılıyor.\n• Siteden gelen işte fiyat çok farklıysa bizim fiyatla paylaşılıyor; numara hatalıysa iş açılmıyor, sana haber geliyor.\n• “15 dakikada oradayım ver” gibi isteyenler: 15 dakikaya kadar hemen, 30 dakikaya kadar başka isteyen yoksa veriliyor."
+  "kod": 98,
+  "ad": "7.6",
+  "enAz": 98,
+  "not": "• İki yerde olan adlarda (Arnavutköy, Yeniköy, Ortaköy) asistan fiyat vermeden önce soruyor: “Beşiktaş Arnavutköy mü, havalimanı tarafındaki Arnavutköy mü?”. Siteden gelen hızlı çağrıda da.\n• Site yanlış Arnavutköy'ü bulursa o fiyat kullanılmıyor, doğru mesafeden hesaplanıyor.\n• Müşteri art arda sesli mesaj atınca fiyat cümlesi artık kaybolmuyor: fiyat ilk mesajda gidiyor, iki kez de gitmiyor."
 }
