@@ -1,6 +1,6 @@
 {
-  "kod": 99,
-  "ad": "7.7",
-  "enAz": 99,
-  "not": "• Saatli işlerin ilanında alış saati rakamla yazıyor (“Saat 06.30 (25 dk sonra)”); sabah erken ve havalimanı işleri 45 dakika önce atılıyor.\n• Müşteri araç tipini değiştirince (Doblo, Vito) iş iptal olmuyor, fiyat yenilenip yeniden paylaşılıyor.\n• Cevapsız aramada (numarası gizli olanlar dahil) asistan yazıyor; yazamazsa sana bildirim geliyor.\n• Canlı destekten gelen müşteriye şoför ayarlanınca bilgi mesajı gidiyor.\n• İş verildikten hemen sonra gelen fotoğraf komisyon belgesi sayılmıyor; şoföre “Ne oldu abi, iptal mi?” soruluyor.\n• Silivri Merkez gibi geniş ilçelerde mesafe ilçe merkezinden ölçülüyor; site kısa ölçtüyse doğru fiyat kullanılıyor."
+  "kod": 100,
+  "ad": "7.8",
+  "enAz": 100,
+  "not": "• Fiyatlar sitedeki yeni kurallarla aynı: trafikte fazla dakika, Karadeniz kıyısı, Vito fiyatı, gidiş-dönüşte %10 indirim.\n• İlanda işi ayıran şart (Vito, saat, acil, uçak durumu) en üst satırda; açık adres ilana yazılmıyor, yalnız işi alan şoföre gidiyor.\n• İş şoföre verilince müşteriye “Aracınızı ayarladım, şoför arkadaş sizinle iletişime geçecek” gidiyor.\n• Müşteri “kalsın” deyince ısrar yok, tek kapanış; kısa mesafede “taksi daha ucuz” diyene açıklama.\n• Şoförün parça parça yazdıkları birlikte okunuyor; “müşteri çıkmadı” gibi gerekçeyle pas kabul ediliyor.\n• İş ver kartındaki Aldım / İptal kimseye mesaj atmıyor; aynı işi yeniden paylaşınca eskisi kendiliğinden kapanıyor."
 }
