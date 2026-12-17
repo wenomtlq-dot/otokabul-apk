@@ -1,6 +1,6 @@
 {
-  "kod": 100,
-  "ad": "7.8",
-  "enAz": 100,
-  "not": "• Fiyatlar sitedeki yeni kurallarla aynı: trafikte fazla dakika, Karadeniz kıyısı, Vito fiyatı, gidiş-dönüşte %10 indirim.\n• İlanda işi ayıran şart (Vito, saat, acil, uçak durumu) en üst satırda; açık adres ilana yazılmıyor, yalnız işi alan şoföre gidiyor.\n• İş şoföre verilince müşteriye “Aracınızı ayarladım, şoför arkadaş sizinle iletişime geçecek” gidiyor.\n• Müşteri “kalsın” deyince ısrar yok, tek kapanış; kısa mesafede “taksi daha ucuz” diyene açıklama.\n• Şoförün parça parça yazdıkları birlikte okunuyor; “müşteri çıkmadı” gibi gerekçeyle pas kabul ediliyor.\n• İş ver kartındaki Aldım / İptal kimseye mesaj atmıyor; aynı işi yeniden paylaşınca eskisi kendiliğinden kapanıyor."
+  "kod": 101,
+  "ad": "7.9",
+  "enAz": 101,
+  "not": "• Resim okuma: müşterinin attığı adres, harita, uçuş ve yazışma görüntüleri okunuyor; şoförün attığı iptal görüntüsü ve dekont tutarı denetleniyor.\n• Şoför müşteriye ulaşamayınca asistan araya giriyor: müşteriye kısa mesaj, şoföre yedek numara, cevaplar karşılıklı iletiliyor.\n• Saat değişince canlı ilan kapatılıp doğru saatle yeniden atılıyor; gidiş-dönüş işi ilanın en üstünde yazıyor.\n• Aynı yolculuğu iki kişi yazınca ilk kayıt kendiliğinden kapanıyor; yolcu başkasıysa şoföre yolcunun numarası, yazanın numarası yedek gidiyor.\n• Uzun yol fiyatında kısa yol denetimi; müşterinin sorusu şoför notuna karışmıyor.\n• “Yok” diyen müşteriye ısrar yok; emoji / teşekkür şoför cevapsız uyarısı vermiyor; güncelleme sonrası servis daha hızlı açılıyor."
 }
