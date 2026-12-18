@@ -1,6 +1,6 @@
 {
-  "kod": 101,
-  "ad": "7.9",
-  "enAz": 101,
-  "not": "• Resim okuma: müşterinin attığı adres, harita, uçuş ve yazışma görüntüleri okunuyor; şoförün attığı iptal görüntüsü ve dekont tutarı denetleniyor.\n• Şoför müşteriye ulaşamayınca asistan araya giriyor: müşteriye kısa mesaj, şoföre yedek numara, cevaplar karşılıklı iletiliyor.\n• Saat değişince canlı ilan kapatılıp doğru saatle yeniden atılıyor; gidiş-dönüş işi ilanın en üstünde yazıyor.\n• Aynı yolculuğu iki kişi yazınca ilk kayıt kendiliğinden kapanıyor; yolcu başkasıysa şoföre yolcunun numarası, yazanın numarası yedek gidiyor.\n• Uzun yol fiyatında kısa yol denetimi; müşterinin sorusu şoför notuna karışmıyor.\n• “Yok” diyen müşteriye ısrar yok; emoji / teşekkür şoför cevapsız uyarısı vermiyor; güncelleme sonrası servis daha hızlı açılıyor."
+  "kod": 102,
+  "ad": "8.0",
+  "enAz": 102,
+  "not": "• Şoför \"misafirleri bıraktım\" deyince iş bırakılmış sayılmıyor; \"geçiyorum\", \"görüştüm\" onay sayılıyor. İşi bırakmak gibi duran cevapta önce şoföre soruluyor.\n• Yolculuğu biten ya da komisyonu ödenen iş yeniden açılmıyor.\n• Şoföre uyarı gidemezse müşteriye \"şoför işi aldı, sizinle iletişime geçecek\" deniyor.\n• \"Kayıtlı\" kelimesi yalnız soru olarak sorulunca kayıt cevabı veriliyor, aynı cevap iki kez gitmiyor.\n• Müşterinin konumu her işte şoföre gidiyor; grup ilanında alış yeri ilçe ve mahalleyle yazılıyor.\n• Sabiha Gökçen ve İstanbul Havalimanı işlerinde fiyata havalimanı farkı ekleniyor.\n• Pazarlıkta aynı sözler tekrar tekrar kullanılmıyor, konuşma daha doğal."
 }
