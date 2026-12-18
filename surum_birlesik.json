@@ -1,6 +1,6 @@
 {
-  "kod": 102,
-  "ad": "8.0",
-  "enAz": 102,
-  "not": "• Şoför \"misafirleri bıraktım\" deyince iş bırakılmış sayılmıyor; \"geçiyorum\", \"görüştüm\" onay sayılıyor. İşi bırakmak gibi duran cevapta önce şoföre soruluyor.\n• Yolculuğu biten ya da komisyonu ödenen iş yeniden açılmıyor.\n• Şoföre uyarı gidemezse müşteriye \"şoför işi aldı, sizinle iletişime geçecek\" deniyor.\n• \"Kayıtlı\" kelimesi yalnız soru olarak sorulunca kayıt cevabı veriliyor, aynı cevap iki kez gitmiyor.\n• Müşterinin konumu her işte şoföre gidiyor; grup ilanında alış yeri ilçe ve mahalleyle yazılıyor.\n• Sabiha Gökçen ve İstanbul Havalimanı işlerinde fiyata havalimanı farkı ekleniyor.\n• Pazarlıkta aynı sözler tekrar tekrar kullanılmıyor, konuşma daha doğal."
+  "kod": 103,
+  "ad": "8.1",
+  "enAz": 103,
+  "not": "• Açık işteki şoförün yazdığı iyi anlaşılıyor; \"yanlış okudum\", \"uzaktayım\" gibi cevaplarda şoföre ne demek istediği soruluyor, anlaşılmayan yazıda asistan susmuyor.\n• Şoför işin bilgisini sorarsa (saat, yer, fiyat) cevap veriliyor.\n• İş Ver'den elle verilen işte müşterinin konumu mahalle ve ilçesiyle şoföre gidiyor; asistan işi takip edip müşteriyle konuşmaya devam ediyor.\n• Köprü ve otoyol ücretleri sorulmadıkça söylenmiyor, sorulursa \"dahil\" deniyor. Osmangazi Köprüsü yolunda ücret fiyata kendiliğinden ekleniyor; Avrasya Tüneli yalnız müşteri isterse ekleniyor (gece yarı fiyat). Eklenen ücret ilanın altına not olarak yazılıyor.\n• Komisyon \"Aldım\" tuşunda önce \"Komisyon alındı mı?\" diye soruluyor."
 }
