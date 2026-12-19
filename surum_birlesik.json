@@ -1,6 +1,6 @@
 {
-  "kod": 103,
-  "ad": "8.1",
-  "enAz": 103,
-  "not": "• Açık işteki şoförün yazdığı iyi anlaşılıyor; \"yanlış okudum\", \"uzaktayım\" gibi cevaplarda şoföre ne demek istediği soruluyor, anlaşılmayan yazıda asistan susmuyor.\n• Şoför işin bilgisini sorarsa (saat, yer, fiyat) cevap veriliyor.\n• İş Ver'den elle verilen işte müşterinin konumu mahalle ve ilçesiyle şoföre gidiyor; asistan işi takip edip müşteriyle konuşmaya devam ediyor.\n• Köprü ve otoyol ücretleri sorulmadıkça söylenmiyor, sorulursa \"dahil\" deniyor. Osmangazi Köprüsü yolunda ücret fiyata kendiliğinden ekleniyor; Avrasya Tüneli yalnız müşteri isterse ekleniyor (gece yarı fiyat). Eklenen ücret ilanın altına not olarak yazılıyor.\n• Komisyon \"Aldım\" tuşunda önce \"Komisyon alındı mı?\" diye soruluyor."
+  "kod": 104,
+  "ad": "8.2",
+  "enAz": 104,
+  "not": "• Şoförün yazdıkları artık okunuyor; fiyat, saat, \"kayıtlı mı\" gibi sorulara cevap veriliyor.\n• Şoför \"konum var mı, yakınsa alırım\" derse konum gidiyor, \"kaç dakikada alırsın?\" soruluyor; uygun süreyse iş doğrudan ona veriliyor.\n• Şoför \"uzak kaldım, yetişemem\" derse iş hemen geri alınıp yeniden paylaşılıyor.\n• Müşteri saati değiştirirse iş şoförden alınıyor, yeni saatten 25 dakika önce yeniden paylaşılıyor.\n• Fiyat söylenip müşteri onay vermeden iş açılmıyor; bilinmeyen süre ya da araç söylenmiyor.\n• Hiçbir iş müşteriye yazılmadan kapanmıyor.\n• Eski ilana yazan şoföre \"iptal oldu\" denmiyor; kapanan işe \"Bu iş kapandı abi\" gidiyor."
 }
