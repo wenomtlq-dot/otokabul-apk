@@ -1,6 +1,6 @@
 {
-  "kod": 104,
-  "ad": "8.2",
-  "enAz": 104,
-  "not": "• Şoförün yazdıkları artık okunuyor; fiyat, saat, \"kayıtlı mı\" gibi sorulara cevap veriliyor.\n• Şoför \"konum var mı, yakınsa alırım\" derse konum gidiyor, \"kaç dakikada alırsın?\" soruluyor; uygun süreyse iş doğrudan ona veriliyor.\n• Şoför \"uzak kaldım, yetişemem\" derse iş hemen geri alınıp yeniden paylaşılıyor.\n• Müşteri saati değiştirirse iş şoförden alınıyor, yeni saatten 25 dakika önce yeniden paylaşılıyor.\n• Fiyat söylenip müşteri onay vermeden iş açılmıyor; bilinmeyen süre ya da araç söylenmiyor.\n• Hiçbir iş müşteriye yazılmadan kapanmıyor.\n• Eski ilana yazan şoföre \"iptal oldu\" denmiyor; kapanan işe \"Bu iş kapandı abi\" gidiyor."
+  "kod": 105,
+  "ad": "8.3",
+  "enAz": 105,
+  "not": "• Müşterinin yeni sorusu cevapsız kalmıyor; fiyat yol adıyla söyleniyor.\n• Yolcu ile şoför ayrımı yeni kurala göre: 2 ortak grup şoför, araç isteyen her zaman yolcu.\n• Müşteri iptal derse iş hemen kapanıyor, şoföre de iptal gidiyor.\n• Müşteri zammı kabul etmezse şoförün payı komisyondan artırılıp ilan yeniden çıkıyor.\n• Fiyat koruması yalnız aynı yol ve kabul edilmiş fiyat için; aynı ilçede fiyat farkı 100 TL'yi geçmiyor.\n• Havalimanı, otogar gibi yerlerde konum istenmiyor; satıcı ağzı cümle yok.\n• Yeni: Ayarlar > Fiyat ve pazarlık > Fiyat sor. Bir numaraya yol fiyatlarını tek tek sorar, öğrendiği fiyatı kullanır."
 }
