@@ -1,6 +1,6 @@
 {
-  "kod": 106,
-  "ad": "8.4",
-  "enAz": 106,
-  "not": "• İşi alan şoförün pas'ı cümle içinde de anlaşılır; belirsizde \"Pas mı abi?\" diye sorulur\n• Okunamayan ilk mesaj ve cevapsız arama kaybolmaz\n• Şoföre yalnız alış konumu gider\n• Zam önce komisyondan; müşteri onayı olmadan toplam aşılmaz\n• Dekont PDF'ine \"iptal mi\" sorulmaz; dekont gelince ekran ortasında kart\n• İş kartında \"Pas geçir\" ve \"Fiyat güncelle\" düğmeleri\n• İşler sekmesinde komisyon gün gün\n• Site fiyat bağlantısı (gizli anahtar)"
+  "kod": 107,
+  "ad": "8.5",
+  "enAz": 107,
+  "not": "• Asistanın aldığı işler yeniden gruplara gidiyor (köprü takılması giderildi)\n• İş gruplara gidemezse ekranda uyarı çıkar: \"elle aç\"\n• Müşterinin attığı konum alış olarak yazılır\n• Dekont kartı için izin bir kez istenir\n• Acil müşteride ilk zam daha hızlı"
 }
