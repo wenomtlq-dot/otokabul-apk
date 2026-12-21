@@ -1,6 +1,6 @@
 {
-  "kod": 105,
-  "ad": "8.3",
-  "enAz": 105,
-  "not": "• Müşterinin yeni sorusu cevapsız kalmıyor; fiyat yol adıyla söyleniyor.\n• Yolcu ile şoför ayrımı yeni kurala göre: 2 ortak grup şoför, araç isteyen her zaman yolcu.\n• Müşteri iptal derse iş hemen kapanıyor, şoföre de iptal gidiyor.\n• Müşteri zammı kabul etmezse şoförün payı komisyondan artırılıp ilan yeniden çıkıyor.\n• Fiyat koruması yalnız aynı yol ve kabul edilmiş fiyat için; aynı ilçede fiyat farkı 100 TL'yi geçmiyor.\n• Havalimanı, otogar gibi yerlerde konum istenmiyor; satıcı ağzı cümle yok.\n• Yeni: Ayarlar > Fiyat ve pazarlık > Fiyat sor. Bir numaraya yol fiyatlarını tek tek sorar, öğrendiği fiyatı kullanır."
+  "kod": 106,
+  "ad": "8.4",
+  "enAz": 106,
+  "not": "• İşi alan şoförün pas'ı cümle içinde de anlaşılır; belirsizde \"Pas mı abi?\" diye sorulur\n• Okunamayan ilk mesaj ve cevapsız arama kaybolmaz\n• Şoföre yalnız alış konumu gider\n• Zam önce komisyondan; müşteri onayı olmadan toplam aşılmaz\n• Dekont PDF'ine \"iptal mi\" sorulmaz; dekont gelince ekran ortasında kart\n• İş kartında \"Pas geçir\" ve \"Fiyat güncelle\" düğmeleri\n• İşler sekmesinde komisyon gün gün\n• Site fiyat bağlantısı (gizli anahtar)"
 }
