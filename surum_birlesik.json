@@ -1,6 +1,6 @@
 {
-  "kod": 110,
-  "ad": "8.8",
-  "enAz": 110,
-  "not": "• Şoför bütün konuşmayla birlikte anlaşılır; emin olunmazsa işe dokunulmaz, sana haber gelir\n• Şoför cevap vermedi diye iş ondan alınmaz\n• Şoföre yazdığın görülür, o işte asistan susar\n• Yolcu araçtayken bırakma sorusu sorulmaz, iş alınmaz\n• Ödeme sorunu ve seni arayan şoför sana sesli bildirilir\n• Şoför bırakınca iş hemen yeniden ilana çıkar\n• Şoförün numarası sorulmadan verilmez\n• \"Vv\", \"Tut\", \"Bnde\" anlaşılır"
+  "kod": 111,
+  "ad": "8.9",
+  "enAz": 111,
+  "not": "• Fiyat siteden gelir, uygulama düşüremez\n• Site yeri bulamazsa doğru ilçeyle yeniden sorulur\n• \"Oky\" gibi yazım hataları onay sayılır\n• \"Ne demek istedin?\" sorusu kalktı; anlaşılmazsa iş şoförde kalır, sana haber gelir\n• Anlaşılmayan yazı daha akıllı seviyeye sorulur\n• Sen yazışırken şoför açıkça pas derse iş yeniden ilana çıkar"
 }
