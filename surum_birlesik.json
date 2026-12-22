@@ -1,6 +1,6 @@
 {
-  "kod": 107,
-  "ad": "8.5",
-  "enAz": 107,
-  "not": "• Asistanın aldığı işler yeniden gruplara gidiyor (köprü takılması giderildi)\n• İş gruplara gidemezse ekranda uyarı çıkar: \"elle aç\"\n• Müşterinin attığı konum alış olarak yazılır\n• Dekont kartı için izin bir kez istenir\n• Acil müşteride ilk zam daha hızlı"
+  "kod": 108,
+  "ad": "8.6",
+  "enAz": 108,
+  "not": "• Oto Mesaj çalışmazsa iş asistanın kendi gruplarından paylaşılır\n• İzin eksikse Asistan ana ekranında \"İzin ver\" düğmesi\n• İlana V, B, C, nokta ya da artı yazan istemiş sayılır\n• Siteden gelen iş ilanında kaynak yazmaz\n• Şoför çıkartması onay sayılır; teyitsiz \"yola çıktı\" denmez\n• Sen devralınca da müşteri notu şoföre gider\n• Site iş anahtarı ekranda gizli"
 }
