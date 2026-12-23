@@ -1,6 +1,6 @@
 {
-  "kod": 111,
-  "ad": "8.9",
-  "enAz": 111,
-  "not": "• Fiyat siteden gelir, uygulama düşüremez\n• Site yeri bulamazsa doğru ilçeyle yeniden sorulur\n• \"Oky\" gibi yazım hataları onay sayılır\n• \"Ne demek istedin?\" sorusu kalktı; anlaşılmazsa iş şoförde kalır, sana haber gelir\n• Anlaşılmayan yazı daha akıllı seviyeye sorulur\n• Sen yazışırken şoför açıkça pas derse iş yeniden ilana çıkar"
+  "kod": 112,
+  "ad": "9.0",
+  "enAz": 112,
+  "not": "• İleri saatli işte alışa 2 saat kala şoför yoksa sesli haber\n• \"Araç ayarladım\" denmiş iş iptal edilirse ekranda uyarı: müşteri bilmiyor\n• Müşteri \"şoför gelmedi\" ya da \"başka yerde\" derse sesli haber\n• Birkaç ilde olan yer adlarında (Ereğli) hangisi diye sorulur\n• Uyarılar yalnız sana gelir"
 }
