@@ -1,7 +1,7 @@
 {
-  "kod": 44,
-  "ad": "1.9.33",
-  "enAz": 44,
+  "kod": 45,
+  "ad": "1.9.34",
+  "enAz": 45,
   "apk": "https://raw.githubusercontent.com/wenomtlq-dot/otokabul-apk/main/VIPSTARPanel.apk",
-  "not": "1.9.33:\n• Şoför varış yerini yazınca, gittiği yerin yakınında bekleyen müşteri varsa şoföre haber verilir; yolcuyu bırakıp konum + boş yazınca ilk ona sorulur.\n• Bekleyen müşteriye \"Size doğru gelen bir aracımız var\" denir.\n• Yakında boş şoför çıkarsa iş yine hemen ona gider.\n• Şoför \"Kepez\", \"Lara\" gibi geniş yer yerine mahalle ya da yer adı yazarsa daha iyi çalışır."
+  "not": "1.9.34:\n• Araç bulunamayan müşteriye 20 dakika sonra \"Hâlâ araca ihtiyacınız var mı?\" sorulur; cevap yoksa iş 25. dakikada kapanır, şoföre gitmez.\n• Süre müşterinin son yazısından sayılır; saat söyleyen müşteride o saatten başlar.\n• Ayarlar > Duyurular ve zaman'da \"Cevap yoksa iş kapanır\" ayarı eklendi."
 }
