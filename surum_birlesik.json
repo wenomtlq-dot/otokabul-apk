@@ -1,6 +1,6 @@
 {
-  "kod": 113,
-  "ad": "9.1",
-  "enAz": 113,
-  "not": "• İlanda ilçenin yanında mahalle de yazar (Avcılar, Tahtakale)\n• Asistanın ayarlarına \"Komisyonsuz iş grubu\" geldi: alan çıkmayan iş seçtiğin gruba komisyonsuz atılır\n• Kara liste botunun cevabı tanınır, kayıt varsa sebebi okunur\n• Elle açtığın iş 35 dakika isteyen çıkmazsa kapanır\n• Müşteriye erken zam sorulmaz, şoförün söylediği dakika müşteriye iletilir\n• İşi olmayana \"iş için mi aradın\" yazılmaz\n• Grup seçme penceresi hemen açılır"
+  "kod": 114,
+  "ad": "9.2",
+  "enAz": 114,
+  "not": "• Müşterinin konumu ve açık adresi hiçbir gruba yazılmaz\n• \"Tekrar bakıyorum\" denince iş gruplara gerçekten yeniden atılır\n• \"Verdin mi bunu\" diyen şoföre \"Duruyor, alıyor musun?\" denir\n• Şoförle konuşurken müşteriye zam sorulmaz, şoförün yer sorusuna cevap verilir\n• \"Yap, nolur, lütfen\" kabul sayılır; müşterinin kabul ettiği fiyat düşmez\n• Atılmış konum yeniden istenmez, 5. dakika bilgisi gider\n• Müşteri \"araç uzak kalmış\" derse sesli haber\n• Aksaray otogarı ilanda Emniyet Otogarı yazar"
 }
