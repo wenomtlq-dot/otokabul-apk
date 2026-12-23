@@ -1,6 +1,6 @@
 {
-  "kod": 112,
-  "ad": "9.0",
-  "enAz": 112,
-  "not": "• İleri saatli işte alışa 2 saat kala şoför yoksa sesli haber\n• \"Araç ayarladım\" denmiş iş iptal edilirse ekranda uyarı: müşteri bilmiyor\n• Müşteri \"şoför gelmedi\" ya da \"başka yerde\" derse sesli haber\n• Birkaç ilde olan yer adlarında (Ereğli) hangisi diye sorulur\n• Uyarılar yalnız sana gelir"
+  "kod": 113,
+  "ad": "9.1",
+  "enAz": 113,
+  "not": "• İlanda ilçenin yanında mahalle de yazar (Avcılar, Tahtakale)\n• Asistanın ayarlarına \"Komisyonsuz iş grubu\" geldi: alan çıkmayan iş seçtiğin gruba komisyonsuz atılır\n• Kara liste botunun cevabı tanınır, kayıt varsa sebebi okunur\n• Elle açtığın iş 35 dakika isteyen çıkmazsa kapanır\n• Müşteriye erken zam sorulmaz, şoförün söylediği dakika müşteriye iletilir\n• İşi olmayana \"iş için mi aradın\" yazılmaz\n• Grup seçme penceresi hemen açılır"
 }
