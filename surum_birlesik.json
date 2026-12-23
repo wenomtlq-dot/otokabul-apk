@@ -1,6 +1,6 @@
 {
-  "kod": 114,
-  "ad": "9.2",
-  "enAz": 114,
-  "not": "• Müşterinin konumu ve açık adresi hiçbir gruba yazılmaz\n• \"Tekrar bakıyorum\" denince iş gruplara gerçekten yeniden atılır\n• \"Verdin mi bunu\" diyen şoföre \"Duruyor, alıyor musun?\" denir\n• Şoförle konuşurken müşteriye zam sorulmaz, şoförün yer sorusuna cevap verilir\n• \"Yap, nolur, lütfen\" kabul sayılır; müşterinin kabul ettiği fiyat düşmez\n• Atılmış konum yeniden istenmez, 5. dakika bilgisi gider\n• Müşteri \"araç uzak kalmış\" derse sesli haber\n• Aksaray otogarı ilanda Emniyet Otogarı yazar"
+  "kod": 115,
+  "ad": "9.3",
+  "enAz": 115,
+  "not": "• \"Aksaray otogar\" diyene önce İstanbul'daki mi, Aksaray ili mi diye sorulur\n• Şehir dışı işe İstanbul fiyatı verilmez\n• Komisyon için IBAN isteyen şoför yüzünden müşteriye ödeme yazısı gitmez\n• \"Hızlı gelir mi\" acil sayılmaz, fiyat yükseltilmez\n• Bulunamayan yer başka ilçeye kaymaz\n• 30 dakikadan uzun süre yazan şoföre iş verilmez\n• İşi alan şoförün \"ulaşılmıyor\" yazısı görülür\n• Uçağa yetişecek yolcu için \"uçak indi\" yazılmaz\n• \"Tm\" kabul sayılır"
 }
