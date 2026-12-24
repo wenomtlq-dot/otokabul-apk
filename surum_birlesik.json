@@ -1,6 +1,6 @@
 {
-  "kod": 115,
-  "ad": "9.3",
-  "enAz": 115,
-  "not": "• \"Aksaray otogar\" diyene önce İstanbul'daki mi, Aksaray ili mi diye sorulur\n• Şehir dışı işe İstanbul fiyatı verilmez\n• Komisyon için IBAN isteyen şoför yüzünden müşteriye ödeme yazısı gitmez\n• \"Hızlı gelir mi\" acil sayılmaz, fiyat yükseltilmez\n• Bulunamayan yer başka ilçeye kaymaz\n• 30 dakikadan uzun süre yazan şoföre iş verilmez\n• İşi alan şoförün \"ulaşılmıyor\" yazısı görülür\n• Uçağa yetişecek yolcu için \"uçak indi\" yazılmaz\n• \"Tm\" kabul sayılır"
+  "kod": 116,
+  "ad": "9.4",
+  "enAz": 116,
+  "not": "• Asistan susmaz: anlamazsa sorar, sen 2 dakika yazmazsan sohbeti sürdürür\n• Müşteri \"arayan yok\" derse işi alana sorulur, 5 dakika ses çıkmazsa başka araç aranır\n• \"İlettim\" ancak gerçekten gittiyse denir\n• Yer yazıp \"beklerse v\" diyen şoför kaçmaz\n• Yalnız gidişi onaylayana gidiş dönüş açılmaz\n• \"İptal edebilir miyiz\" iptaldir, şoföre sebebi yazılır\n• Vito fiyatı sorana fiyat söylenir, her cevapsız arama sana haber verilir\n• Komisyonlu gruplarda asistanın ilanının altında \"Otomatik ilan\" yazar\n• Komisyonsuz grupta 10 saniye beklenir, silene iş verilmez, özelden sorulur"
 }
