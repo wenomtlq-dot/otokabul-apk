@@ -1,6 +1,6 @@
 {
-  "kod": 118,
-  "ad": "9.6",
-  "enAz": 118,
-  "not": "• \"Verildi\" dediğin işi asistan artık biliyor: aramayı bırakır, müşteriye \"araç çıkmadı\" yazmaz\n• İlanı herkesten silince iş kimseye kendiliğinden verilmez\n• Karttan İptal'de müşteriye hiçbir şey yazılmaz\n• İlk \"acil\"de tek fiyat; fiyattan sonra yine acil derse hızlı fiyat sorulur\n• Duraktan 3 dakika ses çıkmazsa iş komisyonlu gruplara komisyonsuz atılır\n• Bekleyen müşteri 10 dakikadan uzun habersiz kalmaz\n• Durak ilanında metrobüs / metro adı yazılır\n• \"1 dk\" yazan şoföre cevap verilir\n• Siteden konumla gelen müşterinin yeri okunur\n• Teşekkür edip vazgeçene yeniden \"ayarlıyım mı\" sorulmaz"
+  "kod": 119,
+  "ad": "9.7",
+  "enAz": 119,
+  "not": "• Müşterinin açık işi varsa ona yalnız o işin fiyatı söylenir\n• Şoföre bıraktığın tepki (👍 ❤️) cevap sayılır, asistan üstüne yazmaz\n• Yolcu yarı yolda inerse sana kart gelir, tam komisyon hatırlatılmaz\n• Bitmiş işte şoföre \"Pas mı?\" sorulmaz\n• Müşterinin attığı konum alışa açıkça yakınsa sorulmadan şoföre gider\n• Müşteri mesajını silerse veya \"yanlış yazdım\" derse asistan o konuyu bırakır\n• \"Kiminle görüşüyorum\" sorusu cevapsız kalmaz\n• Şoföre \"Abi\" yazılmaz"
 }
