@@ -1,6 +1,6 @@
 {
-  "kod": 117,
-  "ad": "9.5",
-  "enAz": 117,
-  "not": "• Asistanın grupları ekranı: birden çok durak ve Vito grubu, sıra ve ara süre senden\n• Vito işi açılır açılmaz Vito gruplarına da net fiyatla yazılır, komisyon özelden konuşulur\n• Durak grubuna 11. dakikada, büyük harf iki satır yazılır; hatlar karışmaz\n• Acil diyen müşteriye iki seçenek sunulur, iş hemen komisyonsuz atılmaz\n• Pazarlıkta %10 içindeki rakam ikinci kez söylenirse kabul edilir\n• Araç fotoğrafı istenince şoförden alınıp müşteriye iletilir\n• Sesle \"pas\" diyen ve \"Ver reis\" yazan şoför anlaşılır\n• Sen müşteriye yazınca ilan durmaz\n• Önümüzdeki saatlerdeki işe \"yarın\" denmez, sabah işine \"sabah\" denir\n• \"Otomatik ilan\" yazısı sağa yaslı"
+  "kod": 118,
+  "ad": "9.6",
+  "enAz": 118,
+  "not": "• \"Verildi\" dediğin işi asistan artık biliyor: aramayı bırakır, müşteriye \"araç çıkmadı\" yazmaz\n• İlanı herkesten silince iş kimseye kendiliğinden verilmez\n• Karttan İptal'de müşteriye hiçbir şey yazılmaz\n• İlk \"acil\"de tek fiyat; fiyattan sonra yine acil derse hızlı fiyat sorulur\n• Duraktan 3 dakika ses çıkmazsa iş komisyonlu gruplara komisyonsuz atılır\n• Bekleyen müşteri 10 dakikadan uzun habersiz kalmaz\n• Durak ilanında metrobüs / metro adı yazılır\n• \"1 dk\" yazan şoföre cevap verilir\n• Siteden konumla gelen müşterinin yeri okunur\n• Teşekkür edip vazgeçene yeniden \"ayarlıyım mı\" sorulmaz"
 }
