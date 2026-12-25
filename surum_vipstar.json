@@ -1,7 +1,7 @@
 {
-  "kod": 45,
-  "ad": "1.9.34",
-  "enAz": 45,
+  "kod": 46,
+  "ad": "1.9.35",
+  "enAz": 46,
   "apk": "https://raw.githubusercontent.com/wenomtlq-dot/otokabul-apk/main/VIPSTARPanel.apk",
-  "not": "1.9.34:\n• Araç bulunamayan müşteriye 20 dakika sonra \"Hâlâ araca ihtiyacınız var mı?\" sorulur; cevap yoksa iş 25. dakikada kapanır, şoföre gitmez.\n• Süre müşterinin son yazısından sayılır; saat söyleyen müşteride o saatten başlar.\n• Ayarlar > Duyurular ve zaman'da \"Cevap yoksa iş kapanır\" ayarı eklendi."
+  "not": "1.9.35:\n• Şoför hakkındaki şikâyet o şoföre iletilmez, abiye bildirilir.\n• Adresini yazıyla veren müşteri cevapsız kalmaz; semt, sokak ya da site yazan uzun adresle de araç aranır.\n• Müşterinin gideceği yerin konumu alış yeri sayılmaz.\n• \"Hâlâ araca ihtiyacınız var mı?\" sorusuna \"hayır\" diyen müşterinin işi, şoföre verilmiş olsa da kapanır.\n• İptal etmediğini söyleyen müşteriye \"iptal ettim\" denmez.\n• Şoförlerin ve müşterilerin kısa ya da yanlış yazılmış sözleri daha iyi anlaşılır."
 }
