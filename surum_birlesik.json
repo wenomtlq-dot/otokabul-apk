@@ -1,6 +1,6 @@
 {
-  "kod": 120,
-  "ad": "9.8",
-  "enAz": 120,
-  "not": "• İş, eski şoförün geç gelen yazısı yüzünden yeni şoförden geri alınmaz\n• \"Ayarlıyım mı?\" sorusuna \"bekliyorum / acil / hazırım / he\" evet sayılır\n• İptalden sonra \"gelsin\" yazan müşterinin işi yeniden açılır\n• Şoför değişince müşteriye \"şoför gelemiyor\" yazılmaz\n• Gidiş-dönüş indirimi yalnız 2.000 TL üstünde\n• Durak ve Vito ilanına açık adres yazılmaz; adres yalnız işi alana gider\n• \"Çok teşekkür ederim\" yüzünden iş şoförden alınmaz; \"iptal değil\" iptal sayılmaz\n• Geç görülen mesaja \"araç hâlâ lazım mı?\" diye sorulur\n• Aynı yazıyı tekrar yazan müşteri saatlerce susturulmaz\n• Saat değişince ilan yeni saatle yenilenir"
+  "kod": 121,
+  "ad": "9.9",
+  "enAz": 121,
+  "not": "• Fiyatın yanına \"kapora\" yazınca fiyat yok sayılmaz\n• Müşterinin \"tamam 800 acil gelsin\" teklifi adres sanılmaz; büyük harfli \"22 KM 800\" plaka sanılmaz\n• \"İptal yok, 40 dakikadır kapıdayım\" diyen şoförden iş alınmaz\n• \"Hazır olunca yazın\"dan sonra \"hazırım\" diyenin işi açılır\n• \"Vito için de bakayım mı?\" sorusuna \"tabi\" normal iş açtırmaz\n• \"Hangi konuma gideceksiniz\" cevabı alış sayılmaz; yeniden atılan konum şoföre gider\n• \"Vito harici yazmasın\" doğru okunur; \"3 numaralı peron\" gibi notlar silinmez\n• \"VIP 1500 TL\", \"28 Ara 900 TL\" plaka sanılmaz, iş açılır\n• Cevap verilmiş soruya 2 dakika sonra ikinci cevap yazılmaz\n• \"Araç hâlâ lazım mı?\" sorusu senin yazdığın müşteriye gitmez"
 }
