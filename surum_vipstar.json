@@ -1,7 +1,7 @@
 {
-  "kod": 46,
-  "ad": "1.9.35",
-  "enAz": 46,
+  "kod": 47,
+  "ad": "1.9.36",
+  "enAz": 47,
   "apk": "https://raw.githubusercontent.com/wenomtlq-dot/otokabul-apk/main/VIPSTARPanel.apk",
-  "not": "1.9.35:\n• Şoför hakkındaki şikâyet o şoföre iletilmez, abiye bildirilir.\n• Adresini yazıyla veren müşteri cevapsız kalmaz; semt, sokak ya da site yazan uzun adresle de araç aranır.\n• Müşterinin gideceği yerin konumu alış yeri sayılmaz.\n• \"Hâlâ araca ihtiyacınız var mı?\" sorusuna \"hayır\" diyen müşterinin işi, şoföre verilmiş olsa da kapanır.\n• İptal etmediğini söyleyen müşteriye \"iptal ettim\" denmez.\n• Şoförlerin ve müşterilerin kısa ya da yanlış yazılmış sözleri daha iyi anlaşılır."
+  "not": "1.9.36:\n• WhatsApp durum paylaşımıyla ilgili bağlantı düzeltmesi yapıldı.\n• İnternet kopunca kartı gitmeyen iş, şoförün başka yazıya verdiği \"tamam\" ile kabul edilmiş sayılmaz.\n• Şoförün iptalini ya da süre sözünü aktaran müşterinin işi kapanmaz.\n• Başka araca bindiğini söyleyen müşterinin işi kapanır, şoför boşuna gitmez.\n• Aracı sonradan gelen müşterinin yolculuğu iptal sayılmaz.\n• Şoförlerin varış, yön değişikliği ve \"aradım\" yazıları daha iyi anlaşılır."
 }
