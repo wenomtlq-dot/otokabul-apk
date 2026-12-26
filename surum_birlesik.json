@@ -1,6 +1,6 @@
 {
-  "kod": 119,
-  "ad": "9.7",
-  "enAz": 119,
-  "not": "• Müşterinin açık işi varsa ona yalnız o işin fiyatı söylenir\n• Şoföre bıraktığın tepki (👍 ❤️) cevap sayılır, asistan üstüne yazmaz\n• Yolcu yarı yolda inerse sana kart gelir, tam komisyon hatırlatılmaz\n• Bitmiş işte şoföre \"Pas mı?\" sorulmaz\n• Müşterinin attığı konum alışa açıkça yakınsa sorulmadan şoföre gider\n• Müşteri mesajını silerse veya \"yanlış yazdım\" derse asistan o konuyu bırakır\n• \"Kiminle görüşüyorum\" sorusu cevapsız kalmaz\n• Şoföre \"Abi\" yazılmaz"
+  "kod": 120,
+  "ad": "9.8",
+  "enAz": 120,
+  "not": "• İş, eski şoförün geç gelen yazısı yüzünden yeni şoförden geri alınmaz\n• \"Ayarlıyım mı?\" sorusuna \"bekliyorum / acil / hazırım / he\" evet sayılır\n• İptalden sonra \"gelsin\" yazan müşterinin işi yeniden açılır\n• Şoför değişince müşteriye \"şoför gelemiyor\" yazılmaz\n• Gidiş-dönüş indirimi yalnız 2.000 TL üstünde\n• Durak ve Vito ilanına açık adres yazılmaz; adres yalnız işi alana gider\n• \"Çok teşekkür ederim\" yüzünden iş şoförden alınmaz; \"iptal değil\" iptal sayılmaz\n• Geç görülen mesaja \"araç hâlâ lazım mı?\" diye sorulur\n• Aynı yazıyı tekrar yazan müşteri saatlerce susturulmaz\n• Saat değişince ilan yeni saatle yenilenir"
 }
