@@ -1,6 +1,6 @@
 {
-  "kod": 121,
-  "ad": "9.9",
-  "enAz": 121,
-  "not": "• Fiyatın yanına \"kapora\" yazınca fiyat yok sayılmaz\n• Müşterinin \"tamam 800 acil gelsin\" teklifi adres sanılmaz; büyük harfli \"22 KM 800\" plaka sanılmaz\n• \"İptal yok, 40 dakikadır kapıdayım\" diyen şoförden iş alınmaz\n• \"Hazır olunca yazın\"dan sonra \"hazırım\" diyenin işi açılır\n• \"Vito için de bakayım mı?\" sorusuna \"tabi\" normal iş açtırmaz\n• \"Hangi konuma gideceksiniz\" cevabı alış sayılmaz; yeniden atılan konum şoföre gider\n• \"Vito harici yazmasın\" doğru okunur; \"3 numaralı peron\" gibi notlar silinmez\n• \"VIP 1500 TL\", \"28 Ara 900 TL\" plaka sanılmaz, iş açılır\n• Cevap verilmiş soruya 2 dakika sonra ikinci cevap yazılmaz\n• \"Araç hâlâ lazım mı?\" sorusu senin yazdığın müşteriye gitmez"
+  "kod": 122,
+  "ad": "10.0",
+  "enAz": 122,
+  "not": "• Sen \"800 olur mu\" yazıp müşteri \"olur gelsin\" deyince müşteri cevapsız kalmaz, sana sesli haber gelir\n• \"Tamam gelsin, tek valiz var\" / \"kapıda bekliyorum\" diyen müşteri cevapsız kalmaz\n• \"Kolay gelsin\", \"tamam not aldım\", \"tamam vazgeçtim\" iş açtırmaz\n• \"Bu konuma gelin\" yazınca konum alış yeri sayılır\n• Dünkü \"geniş araç\" isteği bugünkü işe taşınmaz\n• \"Başka iş var mı\", \"35 dakikadır kapıdayım\", \"müşteri fiş istemiyor\" yazan şoförden iş alınmaz\n• \"Bıraktım müşteriyi, iyi akşamlar\" yazınca biten iş yeniden ilana çıkmaz\n• Müşteri \"çok sağ olun\" deyince iş şoförden alınmaz\n• Konumla gelen işte durak ilanına semt yazılır; adreste ilçe kaybolmaz\n• Durak \"1 dk soruyorum\" / \"gönderemiyoruz\" deyince iş ona verilmez; \"gidemiyoruz\" duyulur\n• Uğramaya yazılan telefon numarası gruba gitmez"
 }
