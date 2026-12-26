@@ -1,6 +1,6 @@
 {
-  "kod": 122,
-  "ad": "10.0",
-  "enAz": 122,
-  "not": "• Sen \"800 olur mu\" yazıp müşteri \"olur gelsin\" deyince müşteri cevapsız kalmaz, sana sesli haber gelir\n• \"Tamam gelsin, tek valiz var\" / \"kapıda bekliyorum\" diyen müşteri cevapsız kalmaz\n• \"Kolay gelsin\", \"tamam not aldım\", \"tamam vazgeçtim\" iş açtırmaz\n• \"Bu konuma gelin\" yazınca konum alış yeri sayılır\n• Dünkü \"geniş araç\" isteği bugünkü işe taşınmaz\n• \"Başka iş var mı\", \"35 dakikadır kapıdayım\", \"müşteri fiş istemiyor\" yazan şoförden iş alınmaz\n• \"Bıraktım müşteriyi, iyi akşamlar\" yazınca biten iş yeniden ilana çıkmaz\n• Müşteri \"çok sağ olun\" deyince iş şoförden alınmaz\n• Konumla gelen işte durak ilanına semt yazılır; adreste ilçe kaybolmaz\n• Durak \"1 dk soruyorum\" / \"gönderemiyoruz\" deyince iş ona verilmez; \"gidemiyoruz\" duyulur\n• Uğramaya yazılan telefon numarası gruba gitmez"
+  "kod": 123,
+  "ad": "10.1",
+  "enAz": 123,
+  "not": "• Sen işi elle verince Oto Mesaj aynı işi ikinci şoföre vermez\n• Müşteri iptal edince canlı destek işi ve senin açtığın ilan da kapanır\n• \"Bi sorayım, hemen döneceğim\" diyen müşterinin işi cevabı gelene kadar şoföre verilmez\n• \"Bir tane de şuradan\" diyen müşterinin ilk işi kapanmaz, ikinci araç ayrı açılır\n• İki işi olan müşteri iptal deyince hangi iş olduğu sorulur\n• Müşteri yolu değiştirince iş aynı şoförde yeni yolla sürer\n• Alan çıkmayan saatli iş 2 saatte bir yeniden paylaşılır (gece 00:00-04:45 arası paylaşılmaz)\n• Şoförün \"kapıya gelemiyorum, köşede bekliyorum\" sözü işi bırakma sayılmaz\n• Şoförün \"ps\", \"bırakıyırom\" yazısı anlaşılır\n• Durağın \"AT\" yazısı evet sayılır, aynı bilgi üst üste yazılmaz\n• Müşterinin sildiği ya da \"buraya\" dediği konum yanlış yere yazılmaz"
 }
