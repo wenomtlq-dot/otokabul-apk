@@ -1,6 +1,6 @@
 {
-  "kod": 123,
-  "ad": "10.1",
-  "enAz": 123,
-  "not": "• Sen işi elle verince Oto Mesaj aynı işi ikinci şoföre vermez\n• Müşteri iptal edince canlı destek işi ve senin açtığın ilan da kapanır\n• \"Bi sorayım, hemen döneceğim\" diyen müşterinin işi cevabı gelene kadar şoföre verilmez\n• \"Bir tane de şuradan\" diyen müşterinin ilk işi kapanmaz, ikinci araç ayrı açılır\n• İki işi olan müşteri iptal deyince hangi iş olduğu sorulur\n• Müşteri yolu değiştirince iş aynı şoförde yeni yolla sürer\n• Alan çıkmayan saatli iş 2 saatte bir yeniden paylaşılır (gece 00:00-04:45 arası paylaşılmaz)\n• Şoförün \"kapıya gelemiyorum, köşede bekliyorum\" sözü işi bırakma sayılmaz\n• Şoförün \"ps\", \"bırakıyırom\" yazısı anlaşılır\n• Durağın \"AT\" yazısı evet sayılır, aynı bilgi üst üste yazılmaz\n• Müşterinin sildiği ya da \"buraya\" dediği konum yanlış yere yazılmaz"
+  "kod": 124,
+  "ad": "10.2",
+  "enAz": 124,
+  "not": "• Gruplardan sildiğin ilan durur, kalan gruplara gitmez\n• Sildiğin mesaj bir daha kimseye gönderilmez\n• Asistana \"herkesten sil\" ya da \"ilanı durdur\" yazınca ilan hemen durur\n• Kapanan ya da şoföre verilen işin ilanı yeniden gönderilmez\n• Müşteri \"iptal et\" yazınca ilan hemen durur, araya \"aracınızı ayarlıyorum\" yazısı girmez"
 }
