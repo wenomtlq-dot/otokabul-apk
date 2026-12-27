@@ -1,6 +1,6 @@
 {
-  "kod": 124,
-  "ad": "10.2",
-  "enAz": 124,
-  "not": "• Gruplardan sildiğin ilan durur, kalan gruplara gitmez\n• Sildiğin mesaj bir daha kimseye gönderilmez\n• Asistana \"herkesten sil\" ya da \"ilanı durdur\" yazınca ilan hemen durur\n• Kapanan ya da şoföre verilen işin ilanı yeniden gönderilmez\n• Müşteri \"iptal et\" yazınca ilan hemen durur, araya \"aracınızı ayarlıyorum\" yazısı girmez"
+  "kod": 125,
+  "ad": "10.3",
+  "enAz": 125,
+  "not": "• Sildiğin ilanı düzeltip yeniden paylaşabilirsin\n• Telefondan \"Herkesten sil\" yaptığın ilan Oto Mesaj hattında da durur\n• \"Havalimanına bıraktım\", \"başka iş aldım\", \"valizim gelmedi\" gibi sözler doğru anlaşılır, iş yanlış yere gitmez\n• Fiyata 👍 atan müşterinin işi açılır, \"çok ya\" diyen kabul sayılmaz\n• Müşterinin attığı konumlarda alış ve varış karışmaz\n• Ana ekran kartı kişi başına bir kez çıkar, 30 dakika tekrarlamaz\n• Komisyonu ana ekrandan onaylayınca şoföre \"Kesenize bereket\" gider"
 }
