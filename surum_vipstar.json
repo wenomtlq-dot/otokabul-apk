@@ -1,7 +1,7 @@
 {
-  "kod": 48,
-  "ad": "1.9.37",
-  "enAz": 48,
+  "kod": 49,
+  "ad": "1.9.38",
+  "enAz": 49,
   "apk": "https://raw.githubusercontent.com/wenomtlq-dot/otokabul-apk/main/VIPSTARPanel.apk",
-  "not": "1.9.37:\n• Sıradaki iş: gittiği yer yeni müşteriye yakın olan şoföre iş hemen verilir. Şoför müşteriyi arar, yolcusunu bırakıp \"boş\" yazınca bu müşteriye geçer.\n• Müşteriye \"Size doğru gelen bir aracımız var\" yazılır, beklerken iptal etmesi azalır.\n• Şoförün \"iptal\" ya da \"açmıyor\" yazısı hangi müşteri için belli değilse şoföre sorulur.\n• Durum paylaş ekranı: iki hattın WhatsApp durumu uygulamanın içinden paylaşılır. İlk seferde her hat bir kez bağlanır."
+  "not": "1.9.38:\n• Durum paylaşma: telefondan paylaşılan durum için bağlantı düzeltmesi yapıldı.\n• Durum paylaş ekranı arkada daha uzun açık kalır, giden durum yarıda kesilmez.\n• Durum paylaş girişinde yanlış yazıya basınca yardım sayfası açılmaz."
 }
