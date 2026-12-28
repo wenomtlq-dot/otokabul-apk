@@ -1,6 +1,6 @@
 {
-  "kod": 125,
-  "ad": "10.3",
-  "enAz": 125,
-  "not": "• Sildiğin ilanı düzeltip yeniden paylaşabilirsin\n• Telefondan \"Herkesten sil\" yaptığın ilan Oto Mesaj hattında da durur\n• \"Havalimanına bıraktım\", \"başka iş aldım\", \"valizim gelmedi\" gibi sözler doğru anlaşılır, iş yanlış yere gitmez\n• Fiyata 👍 atan müşterinin işi açılır, \"çok ya\" diyen kabul sayılmaz\n• Müşterinin attığı konumlarda alış ve varış karışmaz\n• Ana ekran kartı kişi başına bir kez çıkar, 30 dakika tekrarlamaz\n• Komisyonu ana ekrandan onaylayınca şoföre \"Kesenize bereket\" gider"
+  "kod": 126,
+  "ad": "10.4",
+  "enAz": 126,
+  "not": "• \"Kapıdayım telefonu açmıyor\" diyen müşteride şoföre sorulur, 5 dakika ses yoksa yeni araç aranır\n• Müşteri saati değiştirince iki araç çıkmaz; ikinci araç isteyene ayrı iş açılır\n• İşi bırakan şoför ile yolcuyu indiren şoför ayrılır, biten iş yeniden gruba gitmez\n• Durak işi aldıktan sonra yazınca ikinci iş ona verilmez\n• \"Araç yolda biraz daha bekleyin\" yazınca ilan durur\n• Mahalle biliniyorsa durak ve Vito ilanında da yazar\n• \"Dönüş için mi\" günler sonra sorulmaz"
 }
