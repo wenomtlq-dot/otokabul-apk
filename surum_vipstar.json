@@ -1,7 +1,7 @@
 {
-  "kod": 49,
-  "ad": "1.9.38",
-  "enAz": 49,
+  "kod": 50,
+  "ad": "1.9.39",
+  "enAz": 50,
   "apk": "https://raw.githubusercontent.com/wenomtlq-dot/otokabul-apk/main/VIPSTARPanel.apk",
-  "not": "1.9.38:\n• Durum paylaşma: telefondan paylaşılan durum için bağlantı düzeltmesi yapıldı.\n• Durum paylaş ekranı arkada daha uzun açık kalır, giden durum yarıda kesilmez.\n• Durum paylaş girişinde yanlış yazıya basınca yardım sayfası açılmaz."
+  "not": "1.9.39:\n• Sıradaki iş: \"Geçtin mi?\" sorusuna 👍, \"evet geldim\" ya da geç yazılan \"evet\" artık doğru sayılır; boş şoför biraz geç \"aldım\" yazsa da iş onun olur.\n• Şoför yazıları: \"alındı\", \"bas\", \"halletmiş\", \"varış noktası…\", \"müşteri inmedi yön…\" anlaşılır.\n• Vazgeçen müşteri (yazım hatalı \"hallettim\", \"ben gidiyorum\", \"acelem vardı\", \"başka biri aldı\") doğru anlaşılır, şoför boşa gitmez.\n• Saatler: \"17 değil 05.00\" ve \"saat 7'de gideceğim\" doğru okunur; ileri saat isteyen \"şimdi gelsin\" derse araç hemen aranır.\n• Rezervasyon, saatine daha vakit varken \"müşteri açmıyor\" diye kapanmaz, size haber gelir.\n• Şoförlük için yazanlar ve ilan bağlantıları araç isteği ya da sizi soran müşteri sanılmaz."
 }
