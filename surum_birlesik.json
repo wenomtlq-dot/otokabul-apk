@@ -1,6 +1,6 @@
 {
-  "kod": 126,
-  "ad": "10.4",
-  "enAz": 126,
-  "not": "• \"Kapıdayım telefonu açmıyor\" diyen müşteride şoföre sorulur, 5 dakika ses yoksa yeni araç aranır\n• Müşteri saati değiştirince iki araç çıkmaz; ikinci araç isteyene ayrı iş açılır\n• İşi bırakan şoför ile yolcuyu indiren şoför ayrılır, biten iş yeniden gruba gitmez\n• Durak işi aldıktan sonra yazınca ikinci iş ona verilmez\n• \"Araç yolda biraz daha bekleyin\" yazınca ilan durur\n• Mahalle biliniyorsa durak ve Vito ilanında da yazar\n• \"Dönüş için mi\" günler sonra sorulmaz"
+  "kod": 127,
+  "ad": "10.5",
+  "enAz": 127,
+  "not": "• Müşteri yalnız ilçe yazarsa mahallesi ya da konumu sorulur, gelince ilan çıkar\n• \"Bilmiyorum\", \"şoföre tarif ederim\" diyenin işi ilçe adıyla hemen çıkar\n• Vazgeçen müşteriye \"iptal edeyim mi\" diye ısrar edilmez\n• İptal istemeyen müşterinin işi kapanmaz, hemen yeni araç aranır\n• \"İşe aldım doldum\" diyen şoförden iş alınır, sıradakine geçer\n• \"Pas\" yeni verilen iş için sayılır, \"Hangi iş?\" sorulmaz\n• Alan çıkmayan iş aynı fiyatla bir kez daha atılır\n• Durak \"Tahtakale mi\" diye sorarsa mahalle yazılır"
 }
