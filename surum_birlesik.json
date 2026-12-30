@@ -1,6 +1,6 @@
 {
-  "kod": 127,
-  "ad": "10.5",
-  "enAz": 127,
-  "not": "• Müşteri yalnız ilçe yazarsa mahallesi ya da konumu sorulur, gelince ilan çıkar\n• \"Bilmiyorum\", \"şoföre tarif ederim\" diyenin işi ilçe adıyla hemen çıkar\n• Vazgeçen müşteriye \"iptal edeyim mi\" diye ısrar edilmez\n• İptal istemeyen müşterinin işi kapanmaz, hemen yeni araç aranır\n• \"İşe aldım doldum\" diyen şoförden iş alınır, sıradakine geçer\n• \"Pas\" yeni verilen iş için sayılır, \"Hangi iş?\" sorulmaz\n• Alan çıkmayan iş aynı fiyatla bir kez daha atılır\n• Durak \"Tahtakale mi\" diye sorarsa mahalle yazılır"
+  "kod": 128,
+  "ad": "10.6",
+  "enAz": 128,
+  "not": "• Saatli iş gruba saatinden 25 dk önce, yoğun saatte 35 dk önce çıkar\n• İlanın üstünde hem saat hem kaç dakika sonra hazır olduğu yazar\n• Fiyat yüzünden vazgeçene bir kez %10 daha uygun fiyat söylenir, şoför payı düşmez\n• İşi soran şoföre kişi, yer, ödeme cevabı verilir, \"Alıyor musun?\" diye sorulur\n• İlanı alıntılayıp \"duruyor mu\" diyene iş sorulmadan verilir\n• Sen müşteriyle yazışırken müşteri vazgeçerse ilan durur, sesli haber gelir\n• Üyeliğinin bitmesine 1 gün kalan üyeye mesaj gider\n• Hata düzeltmeleri"
 }
