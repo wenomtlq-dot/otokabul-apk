@@ -1,6 +1,6 @@
 {
-  "kod": 128,
-  "ad": "10.6",
-  "enAz": 128,
-  "not": "• Saatli iş gruba saatinden 25 dk önce, yoğun saatte 35 dk önce çıkar\n• İlanın üstünde hem saat hem kaç dakika sonra hazır olduğu yazar\n• Fiyat yüzünden vazgeçene bir kez %10 daha uygun fiyat söylenir, şoför payı düşmez\n• İşi soran şoföre kişi, yer, ödeme cevabı verilir, \"Alıyor musun?\" diye sorulur\n• İlanı alıntılayıp \"duruyor mu\" diyene iş sorulmadan verilir\n• Sen müşteriyle yazışırken müşteri vazgeçerse ilan durur, sesli haber gelir\n• Üyeliğinin bitmesine 1 gün kalan üyeye mesaj gider\n• Hata düzeltmeleri"
+  "kod": 129,
+  "ad": "10.7",
+  "enAz": 129,
+  "not": "• Fiyat güncelle, yazdığın ilanı olduğu gibi alır, yalnız fiyat değişir\n• Müşteri \"tel atın\" yazınca şoförün numarası gider; şoför belli değilse belli olunca bir kez yazılır\n• Durak işi alıp bırakırsa ilan yine komisyonlu çıkar\n• Oto Mesaj hattı kopukken müşteri hattından en çok 30 gruba ilan gider, iş bitene kadar böyle kalır\n• Hat kopukken şoförün ve müşterinin sözü karşı tarafa iletilir\n• \"İş bitti\" diyen şoföre \"Yola çıktınız mı\" diye sorulmaz\n• Hata düzeltmeleri"
 }
