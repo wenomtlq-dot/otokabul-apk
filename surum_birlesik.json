@@ -1,6 +1,6 @@
 {
-  "kod": 130,
-  "ad": "10.8",
-  "enAz": 130,
-  "not": "• İş ver'de iki sekme: ⚡ Hızlı ver (tek kutuya yaz) ve 📝 Detaylı ver\n• Üstteki sekmeler basılı tutup taşınır, − ile menüye gizlenir\n• Dekont gelince tek kart çıkar; kararan ekran düzeltildi\n• Dönüşü başka gün olan iş ikiye ayrılır: gidiş alınınca dönüş ayrı iş olur\n• Müşteri saati değiştirince iş şoförden alınmaz, yeni saat sorulur\n• Müşteri şoförü önceden öğrenmek isterse ilan hemen çıkar\n• Hata düzeltmeleri"
+  "kod": 131,
+  "ad": "10.9",
+  "enAz": 131,
+  "not": "• Özel gün fiyat artışı: Ayarlar > Fiyat (%10, %20, %30, %50, %100)\n• Gidiş-dönüşte %10 indirim kalktı\n• Sitede Vito ve Doblo olmasa da fiyat verir\n• Ödeme yapmaz / dolandırıcı kaydı olan müşteriye araç ayarlanmaz\n• Kara liste sorgusu artık atlanmaz; şoföre uyarı gider\n• Elle aç kartının kapanıp açılması düzeldi\n• Fiyat artınca şoföre yazılır; bugünkü analizdeki hatalar düzeltildi"
 }
