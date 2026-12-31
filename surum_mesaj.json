@@ -1,6 +1,6 @@
 {
-  "kod": 67,
-  "ad": "6.6",
+  "kod": 68,
+  "ad": "6.7",
   "enAz": 67,
-  "not": "Yeni: İş ver sekmesinin en altında 📌 Açık işler. Henüz verilmemiş, verilip 15 dakikası dolmamış ya da komisyonu beklenen işler burada durur; oradan Verildi, Birine ver / Başkasına ver, 📩 Hatırlat, ✅ Aldım ve 🚫 İptal yapabilirsin. Komisyonu gelince ya da iptal olunca iş buradan kalkar, İşler sekmesinde durur. Verilmemiş işi de artık İptal edebilirsin."
+  "not": "• İş ver'de iki sekme: ⚡ Hızlı ver (işi tek kutuya yaz) ve 📝 Detaylı ver\n• 💲 Fiyat güncelle: aynı iş yeni fiyatla yeniden paylaşılır\n• ↩ Pas geçir: iş şoförden alınır, sıradakine geçer\n• Yanlışlıkla iptal edilen iş 1 dakika içinde geri alınır\n• İşler'de gün ve tarih aralığı, komisyon toplamı\n• Dekont gelince ekranda kart çıkar: komisyon geldi mi?\n• Numaraya basınca WhatsApp sohbeti açılır\n• Üstteki sekmeler basılı tutup taşınır, − ile menüye gizlenir\n• Alıcılar yoğunluğa göre sıralanabilir\n• Gidemeyen gruba yeniden denenir, yarıda kalan gönderim kaldığı yerden sürer\n• \"Vv\", \"tut\", \"duruyormu\" ve cümle içindeki PAS da anlaşılır\n• İlanı WhatsApp'tan silersen iş durur; 35 dakika isteyeni çıkmayan iş kapanır"
 }
