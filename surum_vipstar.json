@@ -1,7 +1,7 @@
 {
-  "kod": 50,
-  "ad": "1.9.39",
-  "enAz": 50,
+  "kod": 51,
+  "ad": "1.9.40",
+  "enAz": 51,
   "apk": "https://raw.githubusercontent.com/wenomtlq-dot/otokabul-apk/main/VIPSTARPanel.apk",
-  "not": "1.9.39:\n• Sıradaki iş: \"Geçtin mi?\" sorusuna 👍, \"evet geldim\" ya da geç yazılan \"evet\" artık doğru sayılır; boş şoför biraz geç \"aldım\" yazsa da iş onun olur.\n• Şoför yazıları: \"alındı\", \"bas\", \"halletmiş\", \"varış noktası…\", \"müşteri inmedi yön…\" anlaşılır.\n• Vazgeçen müşteri (yazım hatalı \"hallettim\", \"ben gidiyorum\", \"acelem vardı\", \"başka biri aldı\") doğru anlaşılır, şoför boşa gitmez.\n• Saatler: \"17 değil 05.00\" ve \"saat 7'de gideceğim\" doğru okunur; ileri saat isteyen \"şimdi gelsin\" derse araç hemen aranır.\n• Rezervasyon, saatine daha vakit varken \"müşteri açmıyor\" diye kapanmaz, size haber gelir.\n• Şoförlük için yazanlar ve ilan bağlantıları araç isteği ya da sizi soran müşteri sanılmaz."
+  "not": "1.9.40:\n• Şoförün \"aradım aldım\", \"işi aldım\", \"aradım açtı\" ve sıradaki işe geçtikten sonraki \"geçtim\" yazıları doğru anlaşılır; yolcusu olan şoför yanlışlıkla boş görünmez.\n• Müşterinin \"iptal mi oldu?\" sorusu iptal sayılmaz; \"buldum\", \"arkadaşı çağırdım\" gibi vazgeçmeler anlaşılır, şoför boşa gitmez.\n• \"Bu gece saat 2'de araç lazım\" rezervasyon olarak not alınır; araç bekleyen müşterinin sorusuna yalnız doğru bilgi verilir."
 }
