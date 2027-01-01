@@ -1,6 +1,6 @@
 {
-  "kod": 133,
-  "ad": "10.11",
-  "enAz": 133,
-  "not": "• Ayarlar > Fiyat: Bölgesel yoğunluk. Haritadan daire, elle çizim ya da semt adıyla bölge seç, yüzdesini ver, işin bitince kapat\n• “Sıradan çıkar” dediğin iş sende kalır: gruplara atılmaz, müşteriye yazılmaz\n• İlan gruplara çıkmadan komisyon düşmez\n• İş kapanınca müşteriye “araç bulamadık” yazılmaz; sorarsa anlatır, anlaşılan fiyat korunur\n• Müşteri “telefonda konuştuk” derse fiyat tartışılmaz, sana sesli haber gelir\n• Şoför “kara liste” ya da “paramı vermedi” yazarsa sesli haber gelir, iş yeniden paylaşılmaz\n• Şoföre “iptal” yazınca iş asistanda da kapanır"
+  "kod": 134,
+  "ad": "10.12",
+  "enAz": 134,
+  "not": "• Açık işler kartında bütün açık işlerin görünür, yalnız İptal ve Aldım dediklerin kalkar\n• Şoförün “pas”ı yanlış yazılsa da anlaşılır, pas olmayan söz pas sanılmaz\n• Şoför müşterinin numarasını isteyince hemen verilir; iş mesajında numara en üstte\n• Açıkta iş varken iş soran şoföre cevap verilir\n• Rehberinde kayıtlı olan “Kayıtlı yolcum”, en az 2 yolculuk tamamlayan “Sorunsuz yolcu” diye çıkar\n• Asistanın işleri her zaman Liste 1'e gider\n• Şoför “göçmen” ya da “kimliksiz” yazarsa iş durur, sesli haber gelir\n• Şoför yeni dakika yazınca müşteriye de söylenir"
 }
