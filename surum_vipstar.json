@@ -1,7 +1,7 @@
 {
-  "kod": 51,
-  "ad": "1.9.40",
-  "enAz": 51,
+  "kod": 52,
+  "ad": "1.9.41",
+  "enAz": 52,
   "apk": "https://raw.githubusercontent.com/wenomtlq-dot/otokabul-apk/main/VIPSTARPanel.apk",
-  "not": "1.9.40:\n• Şoförün \"aradım aldım\", \"işi aldım\", \"aradım açtı\" ve sıradaki işe geçtikten sonraki \"geçtim\" yazıları doğru anlaşılır; yolcusu olan şoför yanlışlıkla boş görünmez.\n• Müşterinin \"iptal mi oldu?\" sorusu iptal sayılmaz; \"buldum\", \"arkadaşı çağırdım\" gibi vazgeçmeler anlaşılır, şoför boşa gitmez.\n• \"Bu gece saat 2'de araç lazım\" rezervasyon olarak not alınır; araç bekleyen müşterinin sorusuna yalnız doğru bilgi verilir."
+  "not": "1.9.41:\n• Müşterinin \"iptal değil\" yazısı iptal sayılmaz; süresi dolan işten hemen sonra \"var\" ya da \"burdan\" yazan müşteriye araç aynı konumla yeniden aranır.\n• Müşteri geniş araç isteyince iş normal araca verilmez; şoförün \"geçiyorum\", \"alıyorum\", \"tel kapalı\" gibi yazıları doğru anlaşılır.\n• \"20 30\" ve \"1.30 da\" gibi saatler doğru okunur; Antalya dışından yazana araç aranmaz; araç bekleyen müşteriye yalnız doğru bilgi verilir."
 }
