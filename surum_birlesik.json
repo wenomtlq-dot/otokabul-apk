@@ -1,6 +1,6 @@
 {
-  "kod": 132,
-  "ad": "10.10",
-  "enAz": 132,
-  "not": "• Şoför “iş olursa bana pasla” yazınca iş ondan alınmaz; iş istediği sana haber gelir\n• “Pas”, “iş pas abi” eskisi gibi çalışır"
+  "kod": 133,
+  "ad": "10.11",
+  "enAz": 133,
+  "not": "• Ayarlar > Fiyat: Bölgesel yoğunluk. Haritadan daire, elle çizim ya da semt adıyla bölge seç, yüzdesini ver, işin bitince kapat\n• “Sıradan çıkar” dediğin iş sende kalır: gruplara atılmaz, müşteriye yazılmaz\n• İlan gruplara çıkmadan komisyon düşmez\n• İş kapanınca müşteriye “araç bulamadık” yazılmaz; sorarsa anlatır, anlaşılan fiyat korunur\n• Müşteri “telefonda konuştuk” derse fiyat tartışılmaz, sana sesli haber gelir\n• Şoför “kara liste” ya da “paramı vermedi” yazarsa sesli haber gelir, iş yeniden paylaşılmaz\n• Şoföre “iptal” yazınca iş asistanda da kapanır"
 }
