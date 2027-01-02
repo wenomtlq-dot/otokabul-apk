@@ -1,6 +1,6 @@
 {
-  "kod": 134,
-  "ad": "10.12",
-  "enAz": 134,
-  "not": "• Açık işler kartında bütün açık işlerin görünür, yalnız İptal ve Aldım dediklerin kalkar\n• Şoförün “pas”ı yanlış yazılsa da anlaşılır, pas olmayan söz pas sanılmaz\n• Şoför müşterinin numarasını isteyince hemen verilir; iş mesajında numara en üstte\n• Açıkta iş varken iş soran şoföre cevap verilir\n• Rehberinde kayıtlı olan “Kayıtlı yolcum”, en az 2 yolculuk tamamlayan “Sorunsuz yolcu” diye çıkar\n• Asistanın işleri her zaman Liste 1'e gider\n• Şoför “göçmen” ya da “kimliksiz” yazarsa iş durur, sesli haber gelir\n• Şoför yeni dakika yazınca müşteriye de söylenir"
+  "kod": 135,
+  "ad": "10.13",
+  "enAz": 135,
+  "not": "• “Bana uzak” diyen durağa iş verilmez\n• Müşterinin “şoför fazla istiyor”, “şu numarayı arasın” gibi yazıları doğru anlaşılır\n• Şoförün “almayayım mı” sorusu pas sayılmaz\n• Şoförün “10 dk bekleyin” sözü müşteriye söylenir\n• Soruya “tamam geliyorum”, “evet alıyorum” diyen şoföre iş verilir\n• Konum iş açılmadan atılmış ve uzaktaysa müşteriye sorulur, sana sesli haber gelir\n• Asistan işinin tekrarı da hep Liste 1'e gider"
 }
